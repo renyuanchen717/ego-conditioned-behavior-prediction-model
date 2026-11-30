@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "checkpoint_strict_load": true,
+  "original_model_tensor_exact_parity": true,
+  "real_cache_input": true,
+  "gt_not_in_inference_inputs": true,
+  "native_bypass_exact": true,
+  "reactor_routing_exact": true,
+  "prediction_shape": [
+    1,
+    62,
+    6,
+    80,
+    2
+  ],
+  "data_exported": false
+}

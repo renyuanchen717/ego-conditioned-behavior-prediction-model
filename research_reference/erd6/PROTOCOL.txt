@@ -1,0 +1,45 @@
+ERD-6: frozen NDPNet features + independently trained conditional six-mode decoder.
+
+Data: exactly 59,307 eligible manifests (51,072 influencer-as-ego augmentations
+and 8,235 eligible native-ego influencer samples); all existing 7,776 validation
+samples unchanged. Scene/group disjointness audited. Features are reused, not
+recomputed or modified; labels are stored separately. Native agents remain
+scene context; only annotated outgoing reactor targets contribute training loss.
+Local M2I-style geometry annotations are NOT official learned predictor outputs.
+
+Architecture: original D_m2i context/ego-plan/agent-interaction feature path,
+NDPNet-inspired staged decoder (four 2-second stages, not identical to original
+NDPNet 3s/5s staging), independent proposal/refinement scales and mode logits.
+Frozen native trajectories are context and baseline only, not concatenated into
+the six outputs. Full plan tokens enter proposal stages and refinement.
+History-only is identical except ego future is never read; same batches/budget.
+Both models are DDP trained on GPUs 0 and 1; no checkpoint initialization of new
+modules. Cached NDPNet embeddings and predictions never receive gradients.
+
+Loss: exact local NDPNet Laplace proposal/refine NLL, best refined-mode masked
+sum-L2 assignment, sigmoid focal (alpha=-1, gamma=2, factor=10), exact original
+is_match alternative masking. Motion consistency exactly preserves local source
+with checkpoint pose/head flags and weights. IMPORTANT: native output_head=False
+heading loss compares a computed heading expression with scale_x. This legacy
+behavior is preserved for equivalence, NOT asserted to be a correct physical
+heading objective. Any correction must be a separate explicitly named ablation.
+Only reactor rows enter loss or normalization. DDP denominators are globally
+reduced to match a single global batch's native loss semantics.
+
+Training: 30 epochs, AdamW lr 2e-4, weight decay .1, cosine schedule, clip 2,
+global batch 4, seed 3407. Shuffled root-scene round-robin uses every sample once
+per epoch (no oversampling/dropping). Final batch is unevenly split with exact
+global normalization. Checkpoints selected on validation reactor 8s minADE@6.
+No test data consulted.
+
+Validation: frozen NDPNet, conditional decoder and history-only on identical
+reactor targets; 3/5/8s top1 ADE/FDE and minADE/minFDE@6. Additional annotation-
+gated all-target metrics are OFFLINE DIAGNOSTICS, not learned-router deployment
+scores. Non-reactor output is bit-identical native baseline in this diagnostic.
+src/routing.py accepts only inference-time M2I pair classes; this training run
+does not claim to have run the official M2I predictor over all scenes.
+
+Start: supervise.py -> full data audit -> native loss implementation audit ->
+two-GPU backward/validation smoke -> full training of both models.
+Resume from runs/last.pt (epoch boundary). No edits to existing datasets, models,
+or prior benchmark results. Paths/logs/progress are all under D:/nuPlan/ERD6.

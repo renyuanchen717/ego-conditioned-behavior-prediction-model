@@ -1,12 +1,25 @@
-# D_m2i architecture
-Frozen NDPNet encodes history and map and returns six native trajectories, probabilities, agent embeddings and map embeddings. Its weights never receive gradients.
-D_m2i adapts these features, encodes the full supplied ego future, applies two agent-interaction layers, and decodes six **direct** proposals in each target-local frame. These are not CV-based residual trajectories and there is no impact router.
+# E-NDPNet and planner workflow
 
-`FrozenContextAdapter -> EgoPlanEncoder -> AgentInteraction x2 -> DirectDecoder`
+Given scene history H, map M and an 8s ego candidate E, frozen NDPNet computes six native agent modes, native mode probabilities and scene embeddings. History is 11 states at 10Hz (1 second plus the current state). Future is 80 states at 10Hz.
 
-Outputs: `new [B,A,6,80,2]`, `pool [B,A,12,80,2]`. `pool[:,:,:6]` equals the input native trajectories exactly. The six new proposals in D_m2i itself have **no learned mode probabilities**.
+M2I's learned relation network predicts ordered pair classes: smaller-ID influencer, larger-ID influencer, or no relation. The online adapter deterministically constructs pair ordering; unsupported agent types and unavailable histories fall back to native NDPNet. Routing is predicted from history/map; offline relation labels are never inference inputs.
 
-The objective is group-balanced `L_pool + L_new + L_displacement` (endpoint weight zero). New-mode winner is minimum masked ADE; displacement supervision applies to consecutive valid timestamps. Selection is validation group-balanced 8s Pool12 minADE. See `losses.py` for the exact reductions.
-Training: seed 0, AdamW lr 2e-4, weight decay .01, clipping 2, global batch 4, 30 epochs; best epoch 26. Frozen encoder caches use 1s history and 8s future. 61,975 training and 7,776 independent validation samples.
+ERD-6 uses frozen agent/map embeddings, the supplied full ego plan, target-relative geometry and agent–agent attention. Its six learned queries produce four recurrent 2s stages; spatial map attention and full-path refinement produce six 8s trajectories, scales and logits. Softmax yields six probabilities. No new modes are concatenated with native modes: **each target uses six native modes OR six conditional modes**.
 
-Optional D_m2i-P learns one distribution over all 12 modes with frozen trajectories (best epoch 1). D_m2i-P2 preserves native6 probabilities and separately normalizes new6 probabilities (best epoch 2). The two P2 distributions cannot be interpreted as a single normalized Pool12 distribution without an additional group weight.
+For target i:
+
+    P_i = P_ERD6(Y_i | H,M,E)  if predicted ego→i relation
+          P_NDPNet(Y_i | H,M) otherwise
+
+The planner uses each target's highest-probability trajectory. These are marginal predictions; there is no learned joint distribution across agents. M2I is a pairwise relation classifier, not a causal oracle and not an explicit multi-hop propagation module.
+
+RTV/RTV-G steps:
+1. Generate the native 15 PDM candidates, bounded timing refinements, topology-expanded proposals and 128 vocabulary proposals.
+2. Track candidate references with the PDM simulator. Transform ego center paths into the conditional model's scene frame.
+3. Extract frozen NDPNet features once per planning step; predict relations, then conditional Top-1 forecasts per ego candidate.
+4. Construct occupancy and score collision, TTC, progress, drivable area, direction and comfort. Additional observed/CV/native stress checks can rerank candidates.
+5. Apply the existing official emergency-brake mechanism and issue a trajectory. Replan at 10Hz simulation time.
+
+RTV-G changes occupancy geometry compared with RTV; it does not change trained weights. Historical RTV/RTV-G execute the tracked references as their original implementation did. Later single-pass execution fixes belong to the separate experimental lineage, not these reported 8s runs. This limitation is preserved for honest reproduction rather than silently patched while retaining old scores.
+
+The explicit Euclidean distance-to-goal term is absent in published RTV/RTV-G 8s scores. Only the experimental centerline4 variant adds a clipped distance-reduction reward (weight 0.1, scale 20m, 4s endpoint); it is not mathematically identical to the RAD paper's linear goal cost.

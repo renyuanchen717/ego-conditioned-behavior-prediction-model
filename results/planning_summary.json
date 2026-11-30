@@ -1,0 +1,134 @@
+{
+  "time_definition": "Mean elapsed_s logged inside planner compute, completed runs only; not isolated network forward latency. CPU/GPU load differs between runs.",
+  "results": [
+    {
+      "path": "interplan80_PDM_ENDPNetRADExpansion_r1/RTV",
+      "expected": 80,
+      "completed": 80,
+      "status_completed": 80,
+      "errors": [],
+      "step_n": 20617,
+      "step_mean_s": 2.8319095410448147,
+      "step_median_s": 2.4154744148254395,
+      "step_p90_s": 4.829925298690796,
+      "horizon": 8,
+      "prediction": "E-NDPNet: M2I learned relation; ERD6 Top1 for ego-influenced reactors, native Top1 otherwise",
+      "metrics": {
+        "score": 62.11895130843512,
+        "no_ego_at_fault_collisions": 96.25,
+        "time_to_collision_within_bound": 71.25,
+        "ego_progress_along_expert_route": 56.45185469689401
+      },
+      "metric_count": 80,
+      "metric_issues": []
+    },
+    {
+      "path": "interplan80_PDM_ENDPNetRTV_G_r1/RTV",
+      "expected": 80,
+      "completed": 80,
+      "status_completed": 80,
+      "errors": [],
+      "step_n": 20617,
+      "step_mean_s": 2.8415687781633343,
+      "step_median_s": 2.39847993850708,
+      "step_p90_s": 4.822841167449951,
+      "horizon": 8,
+      "prediction": "E-NDPNet: M2I learned relation; ERD6 Top1 for ego-influenced reactors, native Top1 otherwise",
+      "metrics": {
+        "score": 62.68507377943106,
+        "no_ego_at_fault_collisions": 98.75,
+        "time_to_collision_within_bound": 72.5,
+        "ego_progress_along_expert_route": 56.24041488800342
+      },
+      "metric_count": 80,
+      "metric_issues": []
+    },
+    {
+      "path": "test14hard_CLR_PDMClosed_r1/PDM",
+      "expected": 272,
+      "completed": 272,
+      "status_completed": 272,
+      "errors": [],
+      "step_n": 0,
+      "step_mean_s": null,
+      "step_median_s": null,
+      "step_p90_s": null,
+      "horizon": 4,
+      "prediction": null,
+      "metrics": {
+        "score": 75.187778999955,
+        "no_ego_at_fault_collisions": 95.22058823529412,
+        "time_to_collision_within_bound": 84.19117647058823,
+        "ego_progress_along_expert_route": 75.47842269827763
+      },
+      "metric_count": 272,
+      "metric_issues": [],
+      "matched_PDM_score": 75.18777899995499
+    },
+    {
+      "path": "test14hard_CLR_RAD_centerline_rules_4s_full_r1/RTV",
+      "expected": 272,
+      "completed": 24,
+      "status_completed": 24,
+      "errors": [
+        {
+          "token": "03d25c49fbc6550e",
+          "arm": "RTV",
+          "error": "AssertionError()"
+        },
+        {
+          "token": "070345fd69165e11",
+          "arm": "RTV",
+          "error": "AssertionError()"
+        },
+        {
+          "token": "0795bcd734235cf5",
+          "arm": "RTV",
+          "error": "AssertionError()"
+        },
+        {
+          "token": "0cd6cff135c25fa9",
+          "arm": "RTV",
+          "error": "AssertionError()"
+        }
+      ],
+      "step_n": 3580,
+      "step_mean_s": 16.59541433503508,
+      "step_median_s": 15.283272624015808,
+      "step_p90_s": 26.729649543762207,
+      "horizon": 4,
+      "prediction": "E-NDPNet: M2I learned relation; ERD6 Top1 for ego-influenced reactors, native Top1 otherwise",
+      "metrics": {
+        "score": 70.01346040495622,
+        "no_ego_at_fault_collisions": 91.66666666666667,
+        "time_to_collision_within_bound": 66.66666666666667,
+        "ego_progress_along_expert_route": 72.39352472513998
+      },
+      "metric_count": 24,
+      "metric_issues": [],
+      "matched_PDM_score": 81.98259919959526
+    },
+    {
+      "path": "test14hard_CLR_RTV_G_r1/RTV",
+      "expected": 272,
+      "completed": 272,
+      "status_completed": 272,
+      "errors": [],
+      "step_n": 40562,
+      "step_mean_s": 4.869010517955867,
+      "step_median_s": 4.149516820907593,
+      "step_p90_s": 7.9675633907318115,
+      "horizon": 8,
+      "prediction": "E-NDPNet: M2I learned relation; ERD6 Top1 for ego-influenced reactors, native Top1 otherwise",
+      "metrics": {
+        "score": 68.53772798236655,
+        "no_ego_at_fault_collisions": 96.32352941176471,
+        "time_to_collision_within_bound": 80.51470588235294,
+        "ego_progress_along_expert_route": 75.18156753201191
+      },
+      "metric_count": 272,
+      "metric_issues": [],
+      "matched_PDM_score": 75.18777899995499
+    }
+  ]
+}

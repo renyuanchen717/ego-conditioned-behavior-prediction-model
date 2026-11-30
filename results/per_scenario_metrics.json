@@ -1,0 +1,4435 @@
+[
+  {
+    "path": "interplan80_PDM_ENDPNetRADExpansion_r1/RTV",
+    "count": 80,
+    "means": {
+      "score": 62.11895130843512,
+      "no_ego_at_fault_collisions": 96.25,
+      "time_to_collision_within_bound": 71.25,
+      "ego_progress_along_expert_route": 56.45185469689401
+    },
+    "per_run": {
+      "RTV_168c4e592f1b5984-s0": {
+        "score": 55.75701348306927,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 54.17945662889095
+      },
+      "RTV_168c4e592f1b5984-s1": {
+        "score": 89.09034681640262,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 54.179456628890954
+      },
+      "RTV_168c4e592f1b5984-s2": {
+        "score": 65.28082300687879,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 54.17945662889095
+      },
+      "RTV_2d62c3139aa95007-s0": {
+        "score": 49.55110322085109,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 28.114633527574558
+      },
+      "RTV_2d62c3139aa95007-s1": {
+        "score": 50.54293759480007,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 32.280337898160326
+      },
+      "RTV_2d62c3139aa95007-s10": {
+        "score": 99.91803794239894,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 99.67215176959579
+      },
+      "RTV_2d62c3139aa95007-s11": {
+        "score": 99.786535312235,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 99.14614124893998
+      },
+      "RTV_2d62c3139aa95007-s12": {
+        "score": 77.67113277204761,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 46.218757642599975
+      },
+      "RTV_2d62c3139aa95007-s13": {
+        "score": 99.80145502206851,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 99.16611109268776
+      },
+      "RTV_2d62c3139aa95007-s14": {
+        "score": 73.42627309344897,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 88.39034699248569
+      },
+      "RTV_2d62c3139aa95007-s2": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 27.186523175538508
+      },
+      "RTV_2d62c3139aa95007-s3": {
+        "score": 99.9540654515881,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 99.80707489666999
+      },
+      "RTV_2d62c3139aa95007-s4": {
+        "score": 99.96616977133235,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 99.85791303959587
+      },
+      "RTV_2d62c3139aa95007-s5": {
+        "score": 99.81847598175109,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 99.2375991233546
+      },
+      "RTV_2d62c3139aa95007-s6": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 28.233208857321518
+      },
+      "RTV_2d62c3139aa95007-s7": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 53.81760254183714
+      },
+      "RTV_2d62c3139aa95007-s8": {
+        "score": 64.79115792729111,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 99.16463170916445
+      },
+      "RTV_2d62c3139aa95007-s9": {
+        "score": 74.87371324800586,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 99.49485299202344
+      },
+      "RTV_5016a2a4ad1350d6-s0": {
+        "score": 99.53551133978165,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 98.04914762708292
+      },
+      "RTV_5016a2a4ad1350d6-s1": {
+        "score": 99.4860129446565,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 97.8412543675573
+      },
+      "RTV_5016a2a4ad1350d6-s2": {
+        "score": 99.62316208479206,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 98.41728075612667
+      },
+      "RTV_5016a2a4ad1350d6-s3": {
+        "score": 89.85478514808139,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 97.39009762194183
+      },
+      "RTV_6dd2064204c654b7-s0": {
+        "score": 90.30983190971392,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 99.30129402079847
+      },
+      "RTV_6dd2064204c654b7-s1": {
+        "score": 66.0987253535102,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 57.614646484742835
+      },
+      "RTV_6dd2064204c654b7-s2": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 21.79876045853859
+      },
+      "RTV_71f182558ee95100-s0": {
+        "score": 88.70806072943911,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 54.83224291775643
+      },
+      "RTV_71f182558ee95100-s1": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 0.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 54.83224291775643
+      },
+      "RTV_71f182558ee95100-s2": {
+        "score": 89.24577212327533,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 54.83224291775643
+      },
+      "RTV_71f182558ee95100-s3": {
+        "score": 89.24577212327533,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 54.83224291775643
+      },
+      "RTV_71f182558ee95100-s4": {
+        "score": 89.24577212327533,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 54.83224291775643
+      },
+      "RTV_71f182558ee95100-s5": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 18.321557080757653
+      },
+      "RTV_71f182558ee95100-s6": {
+        "score": 89.24577212327533,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 54.83224291775643
+      },
+      "RTV_71f182558ee95100-s7": {
+        "score": 88.70806072943911,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 54.83224291775643
+      },
+      "RTV_71f182558ee95100-s8": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 0.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 24.36657462592848
+      },
+      "RTV_71f182558ee95100-s9": {
+        "score": 79.88232126339273,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 59.52928505357089
+      },
+      "RTV_7bc92573f75d5a4c-dhgrom": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 15.19377162314886
+      },
+      "RTV_7bc92573f75d5a4c-dlgrom": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 16.078898887906835
+      },
+      "RTV_7bc92573f75d5a4c-dmgrom": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 15.734556128399612
+      },
+      "RTV_81f400b414215325-s0": {
+        "score": 66.53281430413355,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 99.4378200773609
+      },
+      "RTV_81f400b414215325-s1": {
+        "score": 75.90818443600129,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 98.81437463120545
+      },
+      "RTV_948201ecfe2c560a-s0": {
+        "score": 90.25309437006973,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 99.06299635429284
+      },
+      "RTV_948201ecfe2c560a-s1": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 52.16430400350745
+      },
+      "RTV_948201ecfe2c560a-s2": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 99.22380212767533
+      },
+      "RTV_9e7581ef72155c9f-s0": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 56.49817042330677
+      },
+      "RTV_9e7581ef72155c9f-s1": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 59.1156026256934
+      },
+      "RTV_c710330e5114501c-s0": {
+        "score": 58.56014382297951,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 25.952604056513955
+      },
+      "RTV_c710330e5114501c-s1": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 7.632719128698505
+      },
+      "RTV_c710330e5114501c-s2": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 16.17618689645462
+      },
+      "RTV_c710330e5114501c-s3": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_c710330e5114501c-s4": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_cd0e827efbe85a8f-s0": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 0.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 86.93050776174299
+      },
+      "RTV_cd0e827efbe85a8f-s1": {
+        "score": 66.46795502399466,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 99.16541110077759
+      },
+      "RTV_cd0e827efbe85a8f-s2": {
+        "score": 58.64840016198468,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 66.32328068033564
+      },
+      "RTV_d480a5d2b0fe5fe6-dhgloa": {
+        "score": 63.016453997376296,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 32.06581598950517
+      },
+      "RTV_d480a5d2b0fe5fe6-dhgloc": {
+        "score": 63.016453997376296,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 32.06581598950517
+      },
+      "RTV_d480a5d2b0fe5fe6-dhglom": {
+        "score": 63.016453997376296,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 32.06581598950517
+      },
+      "RTV_d480a5d2b0fe5fe6-dlgloa": {
+        "score": 63.526835053807886,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 34.10734021523154
+      },
+      "RTV_d480a5d2b0fe5fe6-dlgloc": {
+        "score": 63.52725924173212,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 34.10903696692844
+      },
+      "RTV_d480a5d2b0fe5fe6-dlglom": {
+        "score": 63.526835053807886,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 34.10734021523154
+      },
+      "RTV_d480a5d2b0fe5fe6-dmgloa": {
+        "score": 71.29748102336299,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 33.18992409345193
+      },
+      "RTV_d480a5d2b0fe5fe6-dmgloc": {
+        "score": 71.38576871402134,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 33.543074856085354
+      },
+      "RTV_d480a5d2b0fe5fe6-dmglom": {
+        "score": 71.18527187170412,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 32.74108748681648
+      },
+      "RTV_feb82815b92a5512-dhgloa": {
+        "score": 69.30776045352714,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 36.37504181410851
+      },
+      "RTV_feb82815b92a5512-dhgloc": {
+        "score": 71.53136038844646,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 39.458774887119134
+      },
+      "RTV_feb82815b92a5512-dhglom": {
+        "score": 64.75423184539255,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 39.01692738157021
+      },
+      "RTV_feb82815b92a5512-dhgroa": {
+        "score": 87.0512544770612,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 48.20501790824482
+      },
+      "RTV_feb82815b92a5512-dhgroc": {
+        "score": 87.01869342520439,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 48.07477370081754
+      },
+      "RTV_feb82815b92a5512-dhgrom": {
+        "score": 87.06275079801648,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 48.2510031920659
+      },
+      "RTV_feb82815b92a5512-dlgloa": {
+        "score": 85.13599960788554,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 40.54399843154216
+      },
+      "RTV_feb82815b92a5512-dlgloc": {
+        "score": 69.95557257293157,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 38.96629029172633
+      },
+      "RTV_feb82815b92a5512-dlglom": {
+        "score": 85.24921352962117,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 40.99685411848467
+      },
+      "RTV_feb82815b92a5512-dlgroa": {
+        "score": 87.63743023605649,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 50.54972094422592
+      },
+      "RTV_feb82815b92a5512-dlgroc": {
+        "score": 87.20060844192119,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 48.80243376768472
+      },
+      "RTV_feb82815b92a5512-dlgrom": {
+        "score": 87.45124052744873,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 49.80496210979488
+      },
+      "RTV_feb82815b92a5512-dmgloa": {
+        "score": 54.12744889299192,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 36.50979557196771
+      },
+      "RTV_feb82815b92a5512-dmgloc": {
+        "score": 61.03926139287835,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 37.49037890484673
+      },
+      "RTV_feb82815b92a5512-dmglom": {
+        "score": 54.752623191751226,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 39.01049276700491
+      },
+      "RTV_feb82815b92a5512-dmgroa": {
+        "score": 86.9970616035046,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 47.98824641401841
+      },
+      "RTV_feb82815b92a5512-dmgroc": {
+        "score": 86.97462002645491,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 47.89848010581967
+      },
+      "RTV_feb82815b92a5512-dmgrom": {
+        "score": 86.98076755390936,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 47.923070215637445
+      }
+    },
+    "issues": []
+  },
+  {
+    "path": "interplan80_PDM_ENDPNetRTV_G_r1/RTV",
+    "count": 80,
+    "means": {
+      "score": 62.68507377943106,
+      "no_ego_at_fault_collisions": 98.75,
+      "time_to_collision_within_bound": 72.5,
+      "ego_progress_along_expert_route": 56.24041488800342
+    },
+    "per_run": {
+      "RTV_168c4e592f1b5984-s0": {
+        "score": 55.75701348306927,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 54.17945662889095
+      },
+      "RTV_168c4e592f1b5984-s1": {
+        "score": 89.09034681640262,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 54.179456628890954
+      },
+      "RTV_168c4e592f1b5984-s2": {
+        "score": 65.28082300687879,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 54.17945662889095
+      },
+      "RTV_2d62c3139aa95007-s0": {
+        "score": 49.55110322085109,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 28.114633527574558
+      },
+      "RTV_2d62c3139aa95007-s1": {
+        "score": 50.54293759480007,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 32.280337898160326
+      },
+      "RTV_2d62c3139aa95007-s10": {
+        "score": 99.91803794239894,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 99.67215176959579
+      },
+      "RTV_2d62c3139aa95007-s11": {
+        "score": 99.786535312235,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 99.14614124893998
+      },
+      "RTV_2d62c3139aa95007-s12": {
+        "score": 77.67113277204761,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 46.218757642599975
+      },
+      "RTV_2d62c3139aa95007-s13": {
+        "score": 99.80145502206851,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 99.16611109268776
+      },
+      "RTV_2d62c3139aa95007-s14": {
+        "score": 73.42627309344897,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 88.39034699248569
+      },
+      "RTV_2d62c3139aa95007-s2": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 27.15687369532196
+      },
+      "RTV_2d62c3139aa95007-s3": {
+        "score": 99.9540654515881,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 99.80707489666999
+      },
+      "RTV_2d62c3139aa95007-s4": {
+        "score": 99.96616977133235,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 99.85791303959587
+      },
+      "RTV_2d62c3139aa95007-s5": {
+        "score": 99.81847598175109,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 99.2375991233546
+      },
+      "RTV_2d62c3139aa95007-s6": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 28.233208857321518
+      },
+      "RTV_2d62c3139aa95007-s7": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 53.81760254183714
+      },
+      "RTV_2d62c3139aa95007-s8": {
+        "score": 64.79115792729111,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 99.16463170916445
+      },
+      "RTV_2d62c3139aa95007-s9": {
+        "score": 74.87371324800586,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 99.49485299202344
+      },
+      "RTV_5016a2a4ad1350d6-s0": {
+        "score": 99.53551133978165,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 98.04914762708292
+      },
+      "RTV_5016a2a4ad1350d6-s1": {
+        "score": 99.4860129446565,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 97.8412543675573
+      },
+      "RTV_5016a2a4ad1350d6-s2": {
+        "score": 99.62316208479206,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 98.41728075612667
+      },
+      "RTV_5016a2a4ad1350d6-s3": {
+        "score": 89.85478514808139,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 97.39009762194183
+      },
+      "RTV_6dd2064204c654b7-s0": {
+        "score": 90.30983190971392,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 99.30129402079847
+      },
+      "RTV_6dd2064204c654b7-s1": {
+        "score": 66.0987253535102,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 57.614646484742835
+      },
+      "RTV_6dd2064204c654b7-s2": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 21.79876045853859
+      },
+      "RTV_71f182558ee95100-s0": {
+        "score": 88.70806072943911,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 54.83224291775643
+      },
+      "RTV_71f182558ee95100-s1": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 0.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 54.83224291775643
+      },
+      "RTV_71f182558ee95100-s2": {
+        "score": 89.24577212327533,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 54.83224291775643
+      },
+      "RTV_71f182558ee95100-s3": {
+        "score": 89.24577212327533,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 54.83224291775643
+      },
+      "RTV_71f182558ee95100-s4": {
+        "score": 89.24577212327533,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 54.83224291775643
+      },
+      "RTV_71f182558ee95100-s5": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 18.321557080757653
+      },
+      "RTV_71f182558ee95100-s6": {
+        "score": 89.24577212327533,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 54.83224291775643
+      },
+      "RTV_71f182558ee95100-s7": {
+        "score": 88.70806072943911,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 54.83224291775643
+      },
+      "RTV_71f182558ee95100-s8": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 4.763059527151159
+      },
+      "RTV_71f182558ee95100-s9": {
+        "score": 79.88232126339273,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 59.52928505357089
+      },
+      "RTV_7bc92573f75d5a4c-dhgrom": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 15.19377162314886
+      },
+      "RTV_7bc92573f75d5a4c-dlgrom": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 16.078898887906835
+      },
+      "RTV_7bc92573f75d5a4c-dmgrom": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 15.734556128399612
+      },
+      "RTV_81f400b414215325-s0": {
+        "score": 66.53281430413355,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 99.4378200773609
+      },
+      "RTV_81f400b414215325-s1": {
+        "score": 75.90818443600129,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 98.81437463120545
+      },
+      "RTV_948201ecfe2c560a-s0": {
+        "score": 90.25309437006973,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 99.06299635429284
+      },
+      "RTV_948201ecfe2c560a-s1": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 52.16430400350745
+      },
+      "RTV_948201ecfe2c560a-s2": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 99.22380212767533
+      },
+      "RTV_9e7581ef72155c9f-s0": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 56.49817042330677
+      },
+      "RTV_9e7581ef72155c9f-s1": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 59.1156026256934
+      },
+      "RTV_c710330e5114501c-s0": {
+        "score": 58.56014382297951,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 25.952604056513955
+      },
+      "RTV_c710330e5114501c-s1": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 7.632719128698505
+      },
+      "RTV_c710330e5114501c-s2": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 16.17618689645462
+      },
+      "RTV_c710330e5114501c-s3": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_c710330e5114501c-s4": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_cd0e827efbe85a8f-s0": {
+        "score": 64.33981788722681,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 90.2272351263526
+      },
+      "RTV_cd0e827efbe85a8f-s1": {
+        "score": 66.46795502399466,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 99.16541110077759
+      },
+      "RTV_cd0e827efbe85a8f-s2": {
+        "score": 58.64840016198468,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 66.32328068033564
+      },
+      "RTV_d480a5d2b0fe5fe6-dhgloa": {
+        "score": 67.0539640441303,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 32.21585617652119
+      },
+      "RTV_d480a5d2b0fe5fe6-dhgloc": {
+        "score": 67.07263243246796,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 32.290529729871835
+      },
+      "RTV_d480a5d2b0fe5fe6-dhglom": {
+        "score": 63.08543378138545,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 32.3417351255418
+      },
+      "RTV_d480a5d2b0fe5fe6-dlgloa": {
+        "score": 63.34118337951003,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 33.36473351804012
+      },
+      "RTV_d480a5d2b0fe5fe6-dlgloc": {
+        "score": 63.34118337951003,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 33.36473351804012
+      },
+      "RTV_d480a5d2b0fe5fe6-dlglom": {
+        "score": 63.34118337951003,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 33.36473351804012
+      },
+      "RTV_d480a5d2b0fe5fe6-dmgloa": {
+        "score": 67.25867139569687,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 33.03468558278745
+      },
+      "RTV_d480a5d2b0fe5fe6-dmgloc": {
+        "score": 71.34894768455004,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 33.395790738200176
+      },
+      "RTV_d480a5d2b0fe5fe6-dmglom": {
+        "score": 71.02295872386844,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 32.09183489547377
+      },
+      "RTV_feb82815b92a5512-dhgloa": {
+        "score": 64.1260833771665,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 36.504333508666
+      },
+      "RTV_feb82815b92a5512-dhgloc": {
+        "score": 70.01020113462774,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 39.18480453851097
+      },
+      "RTV_feb82815b92a5512-dhglom": {
+        "score": 64.82006196978514,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 39.28024787914053
+      },
+      "RTV_feb82815b92a5512-dhgroa": {
+        "score": 87.34392516455586,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 49.3757006582234
+      },
+      "RTV_feb82815b92a5512-dhgroc": {
+        "score": 87.01953925433742,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 48.07815701734962
+      },
+      "RTV_feb82815b92a5512-dhgrom": {
+        "score": 87.03045366128835,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 48.121814645153414
+      },
+      "RTV_feb82815b92a5512-dlgloa": {
+        "score": 70.47587400882061,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 41.047496035282435
+      },
+      "RTV_feb82815b92a5512-dlgloc": {
+        "score": 64.8811652781536,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 39.524661112614396
+      },
+      "RTV_feb82815b92a5512-dlglom": {
+        "score": 85.24921352962117,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 40.99685411848467
+      },
+      "RTV_feb82815b92a5512-dlgroa": {
+        "score": 87.55665625248648,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 50.22662500994591
+      },
+      "RTV_feb82815b92a5512-dlgroc": {
+        "score": 87.43647326505165,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 49.74589306020663
+      },
+      "RTV_feb82815b92a5512-dlgrom": {
+        "score": 87.31306853100044,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 49.25227412400176
+      },
+      "RTV_feb82815b92a5512-dmgloa": {
+        "score": 54.12530442689724,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 36.50121770758896
+      },
+      "RTV_feb82815b92a5512-dmgloc": {
+        "score": 59.71859927357981,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 38.018397094319226
+      },
+      "RTV_feb82815b92a5512-dmglom": {
+        "score": 59.72721572407542,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 38.05286289630169
+      },
+      "RTV_feb82815b92a5512-dmgroa": {
+        "score": 86.992232885314,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 47.96893154125597
+      },
+      "RTV_feb82815b92a5512-dmgroc": {
+        "score": 86.992232885314,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 47.96893154125597
+      },
+      "RTV_feb82815b92a5512-dmgrom": {
+        "score": 86.992232885314,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 47.96893154125597
+      }
+    },
+    "issues": []
+  },
+  {
+    "path": "test14hard_CLR_PDMClosed_r1/PDM",
+    "count": 272,
+    "means": {
+      "score": 75.187778999955,
+      "no_ego_at_fault_collisions": 95.22058823529412,
+      "time_to_collision_within_bound": 84.19117647058823,
+      "ego_progress_along_expert_route": 75.47842269827763
+    },
+    "per_run": {
+      "PDM_003445cf99235331": {
+        "score": 83.66271486212064,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 47.720687558786025
+      },
+      "PDM_00af7480d144507f": {
+        "score": 83.08112336739451,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 45.85959477566245
+      },
+      "PDM_00de3f6da9205a0c": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_01010f1fc37b5321": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_014ad27ed9da5b86": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_03d25c49fbc6550e": {
+        "score": 99.96097152623338,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 99.87510888394681
+      },
+      "PDM_044a3924d9e15bc1": {
+        "score": 98.00370253509398,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 93.61184811230072
+      },
+      "PDM_0488dbdf03b55f00": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_0586b3fb1ffb5fba": {
+        "score": 85.88149424296623,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 54.82078157749191
+      },
+      "PDM_06533b6b947357f7": {
+        "score": 97.08143351976592,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 90.66058726325096
+      },
+      "PDM_067d36d6568657f4": {
+        "score": 53.396984902370136,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 50.870351687584446
+      },
+      "PDM_0681f7fa37dd5f63": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 12.867949776079982
+      },
+      "PDM_070345fd69165e11": {
+        "score": 94.31554888280888,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 88.75300515173564
+      },
+      "PDM_0795bcd734235cf5": {
+        "score": 93.74455008648877,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 79.98256027676406
+      },
+      "PDM_094db8d50cf95250": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_0a1adb702c0f5949": {
+        "score": 82.19658644331889,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 83.02907661862042
+      },
+      "PDM_0a2be0a8f9c75775": {
+        "score": 85.4806319253977,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 93.53802216127262
+      },
+      "PDM_0b7bb38b72ff5034": {
+        "score": 87.5,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_0cd6cff135c25fa9": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 3.7853104499932853
+      },
+      "PDM_0d17d16b86e65700": {
+        "score": 56.49416497206599,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 60.78132791061115
+      },
+      "PDM_0d3490827eb45df7": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_0e165b03aae35700": {
+        "score": 84.69437663055555,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 51.02200521777773
+      },
+      "PDM_0f1513c4f8285ab1": {
+        "score": 98.01083086535185,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 93.6346587691259
+      },
+      "PDM_1075ba60960c564e": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 14.445683849555197
+      },
+      "PDM_11f773b0b19055e9": {
+        "score": 88.50536844411837,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 63.21717902117881
+      },
+      "PDM_134e675d2807537f": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_13f3028945475a79": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 0.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 80.0571234930213
+      },
+      "PDM_159942fd13675580": {
+        "score": 93.72043776013585,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 79.90540083243476
+      },
+      "PDM_15d232cebce05616": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 0.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_16a890626fa9570d": {
+        "score": 86.66839905428296,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 57.338876973705446
+      },
+      "PDM_1796b59d5f16581f": {
+        "score": 80.30642126190614,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 36.98054803809963
+      },
+      "PDM_179a1bf034c650ce": {
+        "score": 86.63559185189229,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 57.233893926055345
+      },
+      "PDM_18a8fe4997e053fe": {
+        "score": 86.54543896397999,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 56.94540468473597
+      },
+      "PDM_1c17b9dad1f65970": {
+        "score": 94.03963306102254,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 80.92682579527212
+      },
+      "PDM_1c3d3a5bb86c5d97": {
+        "score": 75.91451302871978,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 70.30106685245204
+      },
+      "PDM_1e3f5ab092335059": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_1e502e7fc8745e0a": {
+        "score": 88.17158662579409,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 62.14907720254109
+      },
+      "PDM_20f2e6f4bf3f5e80": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_217131c79adf588d": {
+        "score": 87.5,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_230a1a270a105821": {
+        "score": 46.497326747346875,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 28.79144559151
+      },
+      "PDM_26c1cae14e5b5ce8": {
+        "score": 81.52709861674559,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 40.88671557358592
+      },
+      "PDM_2703f12098405703": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 17.95705139447203
+      },
+      "PDM_2754fbd9c2445dce": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 9.543426660355573
+      },
+      "PDM_295154d51713573f": {
+        "score": 68.75,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_295432d96052578e": {
+        "score": 57.43872697390201,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 63.80392631648644
+      },
+      "PDM_2b34e2a1fc6b543c": {
+        "score": 91.15765953106778,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 71.7045104994169
+      },
+      "PDM_2b3f110c96995dd1": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_2c5af3c1152c5e69": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_2cf6ac2d997a5dff": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 0.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 63.06242109249147
+      },
+      "PDM_2ddc6c9887915bc9": {
+        "score": 88.82847642785386,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 64.25112456913233
+      },
+      "PDM_2e56997063c057a0": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_2fad34f49b825d6b": {
+        "score": 87.5,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_3150573de84e5ea9": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_32aea40a777c5156": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 1.733622636526282
+      },
+      "PDM_33187fb09d0e52f8": {
+        "score": 68.74464828560052,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_338ca19e3fde5381": {
+        "score": 78.41692853124975,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 30.934171299999196
+      },
+      "PDM_33b448fab23a5d03": {
+        "score": 87.40847181704501,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 59.707109814544026
+      },
+      "PDM_3454842a96ef511e": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 6.985983685163072
+      },
+      "PDM_35265fcdd0be5579": {
+        "score": 91.6738305248869,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 73.35625767963808
+      },
+      "PDM_35c3787707ce5deb": {
+        "score": 76.17394240481582,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 63.75661569541062
+      },
+      "PDM_37947d83063255ea": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_3a0b1987ce79508f": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_3cd758f0d51a55e5": {
+        "score": 64.29575584223096,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 35.364539569346
+      },
+      "PDM_3e673b48bbf15727": {
+        "score": 64.92774657290656,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 87.76878903330098
+      },
+      "PDM_3f9e713baeec55a9": {
+        "score": 46.63236153041028,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 69.22355689731289
+      },
+      "PDM_4095fd4af9a45b18": {
+        "score": 81.2376769628309,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 39.96056628105892
+      },
+      "PDM_40e1f34c92255a0e": {
+        "score": 87.5,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_40e5fc0034035139": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 0.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 63.87946268605342
+      },
+      "PDM_420653bda4b2575b": {
+        "score": 95.04372929846264,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 84.39483312075407
+      },
+      "PDM_4236a1f3c9e35f9d": {
+        "score": 94.36615026715643,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 81.97168085490055
+      },
+      "PDM_42ad59cd4b2b5205": {
+        "score": 80.59387810375591,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 37.90040993201891
+      },
+      "PDM_442523fcce0950e8": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_4570000dd1685c5d": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_45aa9e8713fa5bee": {
+        "score": 89.25036078856955,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 65.60115452342257
+      },
+      "PDM_45df14109a3a5937": {
+        "score": 79.355449421914,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 34.08986602652078
+      },
+      "PDM_46236093f497573f": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_4836b2dd09895237": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_48d3ee048cff55d6": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 87.3451669837437
+      },
+      "PDM_4e8af2b28cea5133": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_4f3e807c698a5335": {
+        "score": 88.63786215601137,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 63.6411588992364
+      },
+      "PDM_4fde9018255c5f96": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 0.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 45.8726123600272
+      },
+      "PDM_51b40354373a5fac": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_521a9f9977d351da": {
+        "score": 87.46032715071097,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_535516116fa35117": {
+        "score": 87.53562479411777,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 60.11399934117687
+      },
+      "PDM_54da00bc66c7575d": {
+        "score": 89.3769352921306,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 66.00619293481792
+      },
+      "PDM_56022a77c9fd5a1e": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 0.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 24.30138394358347
+      },
+      "PDM_56cdd36746c85788": {
+        "score": 97.9892264265384,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 94.78955717502599
+      },
+      "PDM_57441c7185bc5b30": {
+        "score": 93.8694870546326,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 80.38235857482432
+      },
+      "PDM_577c248204055c02": {
+        "score": 51.878517669231826,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 46.01125654154185
+      },
+      "PDM_577d4f456cd65460": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_59199b4d340558b4": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_5a79cd2161c754c9": {
+        "score": 92.35164037028485,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 75.52524918491153
+      },
+      "PDM_5bc4f584c6325e50": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_5bebf2e252ec5367": {
+        "score": 97.4476946880037,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 91.83435152188592
+      },
+      "PDM_5cb7891d29545bd4": {
+        "score": 89.14211268232756,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 65.25476058344822
+      },
+      "PDM_5cfbb108eb5f584f": {
+        "score": 84.48229721923549,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 50.343351101553566
+      },
+      "PDM_5d392fa38ff65c3f": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_5fa2710018705849": {
+        "score": 89.61429590422036,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 66.76574689350514
+      },
+      "PDM_60ad86e2dbf156b5": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_61380daa1b275ce0": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 0.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 66.27259513896388
+      },
+      "PDM_61f6e42143cf5eb9": {
+        "score": 82.50051700440333,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 44.00165441409069
+      },
+      "PDM_6262500c70275443": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_62db9dc16ffd5135": {
+        "score": 92.50617327747067,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 77.90144097294139
+      },
+      "PDM_62ec1599159e5af6": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_63352660f02f5e3d": {
+        "score": 61.09837116838073,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 75.51478773881833
+      },
+      "PDM_63aa10eaed9f53c5": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 0.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_643114dca0825b3f": {
+        "score": 87.5,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_65d4717562ea5d95": {
+        "score": 67.75199526979428,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 98.12672045758505
+      },
+      "PDM_660d375c109f5eed": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_6639a4f7873a56dc": {
+        "score": 85.17691717314713,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 52.56613495407079
+      },
+      "PDM_66f5844016ec5134": {
+        "score": 85.17472801684386,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 92.55912965390034
+      },
+      "PDM_688caa7560c05d03": {
+        "score": 79.69644724902386,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 35.02863119687635
+      },
+      "PDM_68e943391ab65773": {
+        "score": 49.16817818900335,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 94.67634040962143
+      },
+      "PDM_698b38a35cc95956": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 10.205678578462075
+      },
+      "PDM_698cc78af2d154d2": {
+        "score": 63.80396803515382,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 84.17269771249222
+      },
+      "PDM_69e91c91e4e65848": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 19.731317792354506
+      },
+      "PDM_6bdb5f343c355f98": {
+        "score": 75.34043173429747,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 61.089381549751884
+      },
+      "PDM_6d0875dbcec45b3a": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_6db7f9f43c655149": {
+        "score": 88.2732129783365,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 62.47428153067679
+      },
+      "PDM_6eb38f317f2251f2": {
+        "score": 86.9737002594358,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 58.31584083019459
+      },
+      "PDM_6f2ce5e5530b5e3c": {
+        "score": 34.24743602611859,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 29.591795283579494
+      },
+      "PDM_6fd36832e6925f74": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_6ff0d0bb90d852b9": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 11.473253698893773
+      },
+      "PDM_70ee68fbecd354b0": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_71544041acf754bc": {
+        "score": 88.00651866891455,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 61.620859740526576
+      },
+      "PDM_7289414e82da5b00": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_72a3637d375155d9": {
+        "score": 90.70561305000838,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 70.25796176002683
+      },
+      "PDM_74874f782e725aec": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_74914e4a95025d59": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_75025613e3935595": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 12.891410822581312
+      },
+      "PDM_752323a35a825d22": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_752db4af7e2754e7": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 0.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_75d56d4c7b6f5013": {
+        "score": 34.375,
+        "no_ego_at_fault_collisions": 50.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_763bb5fb88d2556f": {
+        "score": 93.7100407942627,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 79.87213054164062
+      },
+      "PDM_7803717ee46c58cc": {
+        "score": 88.75147063892541,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 64.00470604456133
+      },
+      "PDM_78fb87b881535792": {
+        "score": 68.75,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_7995b9b53ef55e80": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 0.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 87.89451006506997
+      },
+      "PDM_7c34e3a807965fc1": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 76.50455230466491
+      },
+      "PDM_7c64bfeda7ca5f22": {
+        "score": 82.62602551746197,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 44.40328165587831
+      },
+      "PDM_7d365cae2cd45ad8": {
+        "score": 90.64889386221162,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 70.0764603590772
+      },
+      "PDM_7dde022f98be574c": {
+        "score": 94.86628309963993,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 83.57210591884781
+      },
+      "PDM_7f7cd65cacff5f22": {
+        "score": 79.71674225011098,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 35.09357520035514
+      },
+      "PDM_80a05e5b3037536a": {
+        "score": 90.23143278643089,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 68.74058491657883
+      },
+      "PDM_80ababf8dcfb5914": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_8181c455582c5623": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_820bf3685bc955ef": {
+        "score": 64.82144857872294,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 87.42863545191338
+      },
+      "PDM_840f360aea765a57": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 0.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 45.020727021493116
+      },
+      "PDM_855985a401ab59ea": {
+        "score": 80.38228734772564,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 37.22331951272204
+      },
+      "PDM_8629ab5781b853d3": {
+        "score": 97.84083218340825,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 94.84969423846995
+      },
+      "PDM_88431143abe45625": {
+        "score": 87.27730907571052,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 59.28738904227367
+      },
+      "PDM_88a42c466d2b5ebd": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_88aa2ad613205556": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_88ac8fc4c8b25a22": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_89b7bd3592505a26": {
+        "score": 87.31189635129847,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 59.3980683241551
+      },
+      "PDM_8a29aecff22b5657": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_8c8e9b7de9bf541a": {
+        "score": 93.81866878262815,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 80.21974010441008
+      },
+      "PDM_8de10fd86b825304": {
+        "score": 80.49289628358312,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 77.57726810746594
+      },
+      "PDM_8e355342a0115145": {
+        "score": 34.375,
+        "no_ego_at_fault_collisions": 50.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_904819e474565d84": {
+        "score": 40.97721854432776,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 51.12709934184886
+      },
+      "PDM_90a02e90433d5137": {
+        "score": 94.93341069740575,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 87.89214410190083
+      },
+      "PDM_914f752db44d5143": {
+        "score": 78.5111375861711,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 71.23564027574756
+      },
+      "PDM_91c272aacfc6511b": {
+        "score": 31.91466991575486,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 22.12694373041556
+      },
+      "PDM_938b0223319957ef": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_93c583b46398560e": {
+        "score": 82.59528930355853,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 84.30492577138729
+      },
+      "PDM_96074214b9645952": {
+        "score": 99.99816519504849,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_96b881f39d3a55f2": {
+        "score": 76.87319342791328,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 74.90129569630759
+      },
+      "PDM_96c975c46cac5a49": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_97237e8269415fb0": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_9891d19fd245546a": {
+        "score": 92.73113572230767,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 76.73963431138452
+      },
+      "PDM_98c66f5373705fd7": {
+        "score": 67.69551949413761,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_990551bed2555351": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_9914f87b536b5c23": {
+        "score": 86.73566171846645,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 57.55411749909265
+      },
+      "PDM_99e63d494deb5808": {
+        "score": 98.47205722271208,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 97.89460388262438
+      },
+      "PDM_99ef05a2e6a45454": {
+        "score": 83.81356024357534,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 48.20339277944108
+      },
+      "PDM_9a92b5bf8d735034": {
+        "score": 39.47340865783058,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 72.62981541011574
+      },
+      "PDM_9b039177b43b5260": {
+        "score": 85.4339539227562,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 53.388652552819835
+      },
+      "PDM_9c711bed4f175f6d": {
+        "score": 93.06275741339681,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 78.45916761569673
+      },
+      "PDM_9c7f7922e3225dec": {
+        "score": 93.35967772815778,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 78.75096873010489
+      },
+      "PDM_9e220701888b5ab2": {
+        "score": 68.75,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_9e7b8fa4248d55de": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_9ef2cc51be4c51ed": {
+        "score": 76.85624443731501,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 25.939982199408046
+      },
+      "PDM_9fd5ec2b453d556e": {
+        "score": 78.17950354089653,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 30.174411330868928
+      },
+      "PDM_a10ebe68a57c5dda": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_a112ea9f3d2b5d5b": {
+        "score": 98.98094882428,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 96.73903623769607
+      },
+      "PDM_a1a3d628e53c5d75": {
+        "score": 90.59186324383816,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 69.89396238028213
+      },
+      "PDM_a22b2b1e04595a0e": {
+        "score": 75.5218018721995,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 74.21384339573503
+      },
+      "PDM_a2ec5056da3c5c67": {
+        "score": 82.53074674551179,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 44.09838958563771
+      },
+      "PDM_a2fc81fb19985d60": {
+        "score": 87.5,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_a36c1b943871552a": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 16.088279231005643
+      },
+      "PDM_a3b20f60c7835df8": {
+        "score": 84.12692738044221,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 49.2061676174151
+      },
+      "PDM_a61d56930e9b5f36": {
+        "score": 87.5,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_a9407c1ea38959d5": {
+        "score": 91.22111693995629,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 76.075466974185
+      },
+      "PDM_ac286967ed895963": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_ae0ace575c775f82": {
+        "score": 57.59059768370318,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 64.28991258785017
+      },
+      "PDM_ae6691cb57175db6": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_ae6e6bd7567d56bc": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 28.133895988404827
+      },
+      "PDM_afd9603706985285": {
+        "score": 77.93492432126061,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 78.22741773454158
+      },
+      "PDM_b1cef3eeb5445447": {
+        "score": 87.5,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_b327b4d0432a51a1": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_b56eda3b0d1c5f67": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_b6f48c3ca32750d5": {
+        "score": 92.3947879655375,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 75.66332148972002
+      },
+      "PDM_b703d99845f45666": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 2.050812649053122
+      },
+      "PDM_b87bd5af8ff75bc5": {
+        "score": 97.41598770643067,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 91.73116066057815
+      },
+      "PDM_b8fc7d499e705b68": {
+        "score": 95.30065498535785,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 84.96209595314511
+      },
+      "PDM_ba267dbeb0c853b5": {
+        "score": 58.047224228566755,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 65.7511175314136
+      },
+      "PDM_ba4883a772905c39": {
+        "score": 96.16039531745015,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 87.71326501584048
+      },
+      "PDM_bc962c4b185859a6": {
+        "score": 98.80560484366106,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 96.17793549971536
+      },
+      "PDM_bcf52e9ad12c5ce4": {
+        "score": 76.8573947298691,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 76.02824524646135
+      },
+      "PDM_be2029b5dc2c5b78": {
+        "score": 98.18876318204879,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 94.20404218255611
+      },
+      "PDM_be2efbeede795568": {
+        "score": 55.057636828121346,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_be8d080bf7cf5835": {
+        "score": 85.22876428438198,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 52.73204571002231
+      },
+      "PDM_beba883bb6285cee": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_c0c385cbdd47536b": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_c136ba64909b5ffe": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 13.55960561600001
+      },
+      "PDM_c24af34deb6f54bf": {
+        "score": 85.02765519647805,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 52.08849662872974
+      },
+      "PDM_c2b222d1f0715c00": {
+        "score": 90.5682318224943,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 69.81834183198174
+      },
+      "PDM_c2c649fcd5325b3d": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_c5171ce6d7f05d80": {
+        "score": 95.02814738140894,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 86.69057603608499
+      },
+      "PDM_c532a0844ee35bde": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_c6277e74a4f054a7": {
+        "score": 77.56080469077435,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 28.194575010477905
+      },
+      "PDM_c88e29a426805b27": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_c921e9258bdf5c0c": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 3.03692330940154
+      },
+      "PDM_c9f1e5d3c8325ac4": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_ca050f5421925415": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_cb0c11da557650db": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_cb57c23a2cc05786": {
+        "score": 97.64632861634,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 92.46825157228801
+      },
+      "PDM_cbdc3e2a73e15687": {
+        "score": 84.83142839828318,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 51.460570874506175
+      },
+      "PDM_cf87d58064425ee7": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_cfa05ee317245c9f": {
+        "score": 83.72790311570535,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 47.92928997025713
+      },
+      "PDM_d07309ff567b5953": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_d10a8714a31b58b4": {
+        "score": 83.9934614971352,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 48.77907679083266
+      },
+      "PDM_d13124fa683654b4": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_d173d3a1c8fb5e8a": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 0.0
+      },
+      "PDM_d3be3fa904135dd9": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_d417ec1ee7295c5f": {
+        "score": 89.42608584298577,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 66.16347469755446
+      },
+      "PDM_d453b49dafae5dd5": {
+        "score": 84.09615760689422,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 49.107704342061474
+      },
+      "PDM_d4edda3ab1d75034": {
+        "score": 84.12048556181497,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 49.1855537978079
+      },
+      "PDM_d63776b80fbd5d4b": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_d8834251f07a597f": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 47.38255108240379
+      },
+      "PDM_d8a23f0cb78e5938": {
+        "score": 87.5,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_d908073d216b5e04": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 77.9758873501174
+      },
+      "PDM_d91351e4615859fb": {
+        "score": 91.60961646458023,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 73.6163826694104
+      },
+      "PDM_daa841dbda985ed0": {
+        "score": 88.72668498012634,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 63.92539193640429
+      },
+      "PDM_db363d844b3754f1": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 8.043524218909935
+      },
+      "PDM_de3cc0dd7ac45a65": {
+        "score": 64.84695187690517,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 87.51024600609652
+      },
+      "PDM_df68e9d709e65b1e": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_e0834d617d8d5453": {
+        "score": 92.35403408439504,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 75.53290907006412
+      },
+      "PDM_e10289f39c5f5bea": {
+        "score": 87.5,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_e4bc04cbc7eb5940": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_e569500a38a256bf": {
+        "score": 82.0098985211706,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 42.43167526774593
+      },
+      "PDM_e7b473cea10954cb": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_e8ec64ceb6d050ff": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_e94b99e48b355de6": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_e9faae87fb83540d": {
+        "score": 86.74721620885877,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 97.59109186834807
+      },
+      "PDM_eb2ac6cc24f55f6e": {
+        "score": 87.5,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_ebf09047e62a5fb8": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_edbc6fe0dfbf51f1": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_edc971e9dc7f5165": {
+        "score": 98.27355343466905,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_efa032e2bf055c96": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_f15c28ffb0ea5a7a": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_f352e2c4378b5ea1": {
+        "score": 93.34276305507566,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 78.69789576285926
+      },
+      "PDM_f3702a1cc1cb5c64": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_f67f6478ccf65687": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_f7700356e6d85410": {
+        "score": 62.93634121464115,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 81.3962918868517
+      },
+      "PDM_f8c717165ff15ff7": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_f9ac8947d2c55c1b": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 17.533965718130258
+      },
+      "PDM_f9f0880607a15639": {
+        "score": 84.67309968879376,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 50.95391900414001
+      },
+      "PDM_fa6b31fc16f251c9": {
+        "score": 97.45546802814724,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 91.85749769007117
+      },
+      "PDM_fd1a947d104956f8": {
+        "score": 68.75,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_ff02a16ae6c95a42": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "PDM_ff4d69f4dd0c5474": {
+        "score": 99.46168432329728,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 98.27738983455127
+      },
+      "PDM_ffbae8b71907545c": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 0.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 48.84969780826226
+      }
+    },
+    "issues": []
+  },
+  {
+    "path": "test14hard_CLR_RAD_centerline_rules_4s_full_r1/RTV",
+    "count": 24,
+    "means": {
+      "score": 70.01346040495622,
+      "no_ego_at_fault_collisions": 91.66666666666667,
+      "time_to_collision_within_bound": 66.66666666666667,
+      "ego_progress_along_expert_route": 72.39352472513998
+    },
+    "per_run": {
+      "RTV_003445cf99235331": {
+        "score": 83.54559250149492,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 47.34589600478375
+      },
+      "RTV_00af7480d144507f": {
+        "score": 73.2178648609752,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 54.297167555120616
+      },
+      "RTV_00de3f6da9205a0c": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_01010f1fc37b5321": {
+        "score": 68.75,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_014ad27ed9da5b86": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_044a3924d9e15bc1": {
+        "score": 87.10815293740465,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 98.74608939969491
+      },
+      "RTV_0488dbdf03b55f00": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_0586b3fb1ffb5fba": {
+        "score": 54.741772186677196,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 55.17367099736701
+      },
+      "RTV_06533b6b947357f7": {
+        "score": 97.30676053022232,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 91.38163369671139
+      },
+      "RTV_067d36d6568657f4": {
+        "score": 72.11216559567617,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 50.75892990616374
+      },
+      "RTV_0681f7fa37dd5f63": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 13.743997578936106
+      },
+      "RTV_094db8d50cf95250": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_0a1adb702c0f5949": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 0.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 98.38535197882969
+      },
+      "RTV_0a2be0a8f9c75775": {
+        "score": 56.25,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_0b7bb38b72ff5034": {
+        "score": 62.90491748008067,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 21.295735936258147
+      },
+      "RTV_0d17d16b86e65700": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 0.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 31.45767644472602
+      },
+      "RTV_0d3490827eb45df7": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_0e165b03aae35700": {
+        "score": 90.07744630925941,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 68.24782818963013
+      },
+      "RTV_0f1513c4f8285ab1": {
+        "score": 68.75,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_1075ba60960c564e": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 16.823808300229665
+      },
+      "RTV_11f773b0b19055e9": {
+        "score": 88.61856348829079,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 63.57940316253053
+      },
+      "RTV_134e675d2807537f": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_7dde022f98be574c": {
+        "score": 95.38812385945225,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 85.24199635024723
+      },
+      "RTV_daa841dbda985ed0": {
+        "score": 81.5516899694157,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 40.96540790213027
+      }
+    },
+    "issues": []
+  },
+  {
+    "path": "test14hard_CLR_RTV_G_r1/RTV",
+    "count": 272,
+    "means": {
+      "score": 68.53772798236655,
+      "no_ego_at_fault_collisions": 96.32352941176471,
+      "time_to_collision_within_bound": 80.51470588235294,
+      "ego_progress_along_expert_route": 75.18156753201191
+    },
+    "per_run": {
+      "RTV_003445cf99235331": {
+        "score": 99.93450181915425,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_00af7480d144507f": {
+        "score": 91.9562533299311,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 74.26001065577952
+      },
+      "RTV_00de3f6da9205a0c": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_01010f1fc37b5321": {
+        "score": 68.75,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_014ad27ed9da5b86": {
+        "score": 87.5,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_03d25c49fbc6550e": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 84.74446015783884
+      },
+      "RTV_044a3924d9e15bc1": {
+        "score": 99.75313580332045,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 99.21003457062542
+      },
+      "RTV_0488dbdf03b55f00": {
+        "score": 62.5,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_0586b3fb1ffb5fba": {
+        "score": 88.53676917895199,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 63.31766137264633
+      },
+      "RTV_06533b6b947357f7": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_067d36d6568657f4": {
+        "score": 85.26805604607628,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 52.8577793474441
+      },
+      "RTV_0681f7fa37dd5f63": {
+        "score": 94.65004218894305,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 82.91020638790786
+      },
+      "RTV_070345fd69165e11": {
+        "score": 84.46917164075978,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 98.38767452868741
+      },
+      "RTV_0795bcd734235cf5": {
+        "score": 68.62260177809311,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_094db8d50cf95250": {
+        "score": 92.37368488454788,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_0a1adb702c0f5949": {
+        "score": 87.5,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_0a2be0a8f9c75775": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_0b7bb38b72ff5034": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 58.58333085099437
+      },
+      "RTV_0cd6cff135c25fa9": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 7.39399779935686
+      },
+      "RTV_0d17d16b86e65700": {
+        "score": 95.09071481705375,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 84.290287414572
+      },
+      "RTV_0d3490827eb45df7": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_0e165b03aae35700": {
+        "score": 83.79347761980465,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 48.13912838337486
+      },
+      "RTV_0f1513c4f8285ab1": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_1075ba60960c564e": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 14.673251305628954
+      },
+      "RTV_11f773b0b19055e9": {
+        "score": 79.40760701382668,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 74.10434244424535
+      },
+      "RTV_134e675d2807537f": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_13f3028945475a79": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 35.85182679849176
+      },
+      "RTV_159942fd13675580": {
+        "score": 91.75518773062151,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 73.61660073798883
+      },
+      "RTV_15d232cebce05616": {
+        "score": 56.25,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_16a890626fa9570d": {
+        "score": 44.225885189087286,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 21.522832605079316
+      },
+      "RTV_1796b59d5f16581f": {
+        "score": 83.89446968478231,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 48.462302991303375
+      },
+      "RTV_179a1bf034c650ce": {
+        "score": 87.32485931101354,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 71.72594260608801
+      },
+      "RTV_18a8fe4997e053fe": {
+        "score": 91.60555881818514,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 73.13778821819248
+      },
+      "RTV_1c17b9dad1f65970": {
+        "score": 95.91090681595891,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 86.91490181106848
+      },
+      "RTV_1c3d3a5bb86c5d97": {
+        "score": 68.53267276548219,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 54.49266502825849
+      },
+      "RTV_1e3f5ab092335059": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_1e502e7fc8745e0a": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 11.989850759086965
+      },
+      "RTV_20f2e6f4bf3f5e80": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_217131c79adf588d": {
+        "score": 78.63739533707363,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_230a1a270a105821": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 11.763112578604527
+      },
+      "RTV_26c1cae14e5b5ce8": {
+        "score": 86.13926879553408,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 55.64566014570909
+      },
+      "RTV_2703f12098405703": {
+        "score": 56.55093409417758,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 60.96298910136825
+      },
+      "RTV_2754fbd9c2445dce": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 9.93574549750805
+      },
+      "RTV_295154d51713573f": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 10.637590197465538
+      },
+      "RTV_295432d96052578e": {
+        "score": 21.626588503393226,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 58.410166421716646
+      },
+      "RTV_2b34e2a1fc6b543c": {
+        "score": 89.61523631144598,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 66.76875619662718
+      },
+      "RTV_2b3f110c96995dd1": {
+        "score": 85.18316054263036,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 52.58611373641716
+      },
+      "RTV_2c5af3c1152c5e69": {
+        "score": 89.67260591023735,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 66.9523389127595
+      },
+      "RTV_2cf6ac2d997a5dff": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 0.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_2ddc6c9887915bc9": {
+        "score": 79.18057949878788,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_2e56997063c057a0": {
+        "score": 98.50493197459055,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_2fad34f49b825d6b": {
+        "score": 91.51149154242786,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_3150573de84e5ea9": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_32aea40a777c5156": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 1.8895518254741979
+      },
+      "RTV_33187fb09d0e52f8": {
+        "score": 99.99464828560052,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_338ca19e3fde5381": {
+        "score": 78.28090977823923,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 30.498911290365566
+      },
+      "RTV_33b448fab23a5d03": {
+        "score": 80.60471445320256,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_3454842a96ef511e": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 8.578926113598955
+      },
+      "RTV_35265fcdd0be5579": {
+        "score": 99.49219981211519,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_35c3787707ce5deb": {
+        "score": 91.78227667157411,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 73.70328534903712
+      },
+      "RTV_37947d83063255ea": {
+        "score": 92.64281527427269,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_3a0b1987ce79508f": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_3cd758f0d51a55e5": {
+        "score": 75.3168928136603,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 49.70603131031371
+      },
+      "RTV_3e673b48bbf15727": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 36.10201737493849
+      },
+      "RTV_3f9e713baeec55a9": {
+        "score": 25.136949348439586,
+        "no_ego_at_fault_collisions": 50.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 82.23074017929184
+      },
+      "RTV_4095fd4af9a45b18": {
+        "score": 82.68681752538063,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_40e1f34c92255a0e": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 67.84713505575908
+      },
+      "RTV_40e5fc0034035139": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 8.588377752028848
+      },
+      "RTV_420653bda4b2575b": {
+        "score": 97.51728285567484,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 93.53101290027757
+      },
+      "RTV_4236a1f3c9e35f9d": {
+        "score": 53.79720203350489,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 92.15104650721565
+      },
+      "RTV_42ad59cd4b2b5205": {
+        "score": 81.55004177160075,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 41.02862700984081
+      },
+      "RTV_442523fcce0950e8": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_4570000dd1685c5d": {
+        "score": 68.75,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_45aa9e8713fa5bee": {
+        "score": 90.23725773258336,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 68.75922474426676
+      },
+      "RTV_45df14109a3a5937": {
+        "score": 79.87782566711049,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 35.74392606996123
+      },
+      "RTV_46236093f497573f": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_4836b2dd09895237": {
+        "score": 68.75,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_48d3ee048cff55d6": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 83.86406470322908
+      },
+      "RTV_4e8af2b28cea5133": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_4f3e807c698a5335": {
+        "score": 91.175318727725,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 71.76101992871999
+      },
+      "RTV_4fde9018255c5f96": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 0.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 46.02298010919297
+      },
+      "RTV_51b40354373a5fac": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_521a9f9977d351da": {
+        "score": 78.90717441859488,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 72.50295813950362
+      },
+      "RTV_535516116fa35117": {
+        "score": 73.67068427149688,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 66.58137589320879
+      },
+      "RTV_54da00bc66c7575d": {
+        "score": 87.5,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_56022a77c9fd5a1e": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 0.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 15.172707140842851
+      },
+      "RTV_56cdd36746c85788": {
+        "score": 89.76578068946559,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_57441c7185bc5b30": {
+        "score": 96.58499694035704,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 89.07199020914251
+      },
+      "RTV_577c248204055c02": {
+        "score": 26.77532080722332,
+        "no_ego_at_fault_collisions": 50.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 91.36205316622924
+      },
+      "RTV_577d4f456cd65460": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_59199b4d340558b4": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_5a79cd2161c754c9": {
+        "score": 56.25,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_5bc4f584c6325e50": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_5bebf2e252ec5367": {
+        "score": 95.11420435963402,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_5cb7891d29545bd4": {
+        "score": 87.5,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_5cfbb108eb5f584f": {
+        "score": 89.77051301539952,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 67.26564164927844
+      },
+      "RTV_5d392fa38ff65c3f": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 64.7874113385041
+      },
+      "RTV_5fa2710018705849": {
+        "score": 87.5,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_60ad86e2dbf156b5": {
+        "score": 59.17968708959363,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 69.3749986866996
+      },
+      "RTV_61380daa1b275ce0": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 0.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 0.0
+      },
+      "RTV_61f6e42143cf5eb9": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 13.495023949740817
+      },
+      "RTV_6262500c70275443": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_62db9dc16ffd5135": {
+        "score": 92.66107092150251,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 79.07766670284985
+      },
+      "RTV_62ec1599159e5af6": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_63352660f02f5e3d": {
+        "score": 60.781868305927375,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 74.50197857896762
+      },
+      "RTV_63aa10eaed9f53c5": {
+        "score": 91.94969028265753,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 74.23900890450409
+      },
+      "RTV_643114dca0825b3f": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 54.15333676767056
+      },
+      "RTV_65d4717562ea5d95": {
+        "score": 94.83632781215375,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 85.78983210690556
+      },
+      "RTV_660d375c109f5eed": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_6639a4f7873a56dc": {
+        "score": 91.17534373092303,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 71.76109993895369
+      },
+      "RTV_66f5844016ec5134": {
+        "score": 87.9432151446605,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 61.418288462913594
+      },
+      "RTV_688caa7560c05d03": {
+        "score": 76.51464717146924,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 24.846870948701522
+      },
+      "RTV_68e943391ab65773": {
+        "score": 43.48354343517398,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 58.29467798511345
+      },
+      "RTV_698b38a35cc95956": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 9.317045015762446
+      },
+      "RTV_698cc78af2d154d2": {
+        "score": 90.75213102248682,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 70.40681927195781
+      },
+      "RTV_69e91c91e4e65848": {
+        "score": 44.118301517099106,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 21.17856485471714
+      },
+      "RTV_6bdb5f343c355f98": {
+        "score": 44.81214923978457,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 63.398877567310606
+      },
+      "RTV_6d0875dbcec45b3a": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_6db7f9f43c655149": {
+        "score": 85.5582806024481,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 53.78649792783392
+      },
+      "RTV_6eb38f317f2251f2": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 14.779977949830414
+      },
+      "RTV_6f2ce5e5530b5e3c": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 13.011688098440125
+      },
+      "RTV_6fd36832e6925f74": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_6ff0d0bb90d852b9": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 12.090356359731649
+      },
+      "RTV_70ee68fbecd354b0": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_71544041acf754bc": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_7289414e82da5b00": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_72a3637d375155d9": {
+        "score": 93.55586134504668,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 79.37875630414938
+      },
+      "RTV_74874f782e725aec": {
+        "score": 99.59491385467246,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_74914e4a95025d59": {
+        "score": 67.24293172850537,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 95.17738153121715
+      },
+      "RTV_75025613e3935595": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 17.328846501832423
+      },
+      "RTV_752323a35a825d22": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_752db4af7e2754e7": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 90.0490875265969
+      },
+      "RTV_75d56d4c7b6f5013": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_763bb5fb88d2556f": {
+        "score": 96.90434041049232,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 90.09388931357543
+      },
+      "RTV_7803717ee46c58cc": {
+        "score": 93.74339851217609,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 79.9788752389635
+      },
+      "RTV_78fb87b881535792": {
+        "score": 68.75,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_7995b9b53ef55e80": {
+        "score": 99.34776593454326,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 97.91285099053843
+      },
+      "RTV_7c34e3a807965fc1": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_7c64bfeda7ca5f22": {
+        "score": 80.71699915667791,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 38.29439730136934
+      },
+      "RTV_7d365cae2cd45ad8": {
+        "score": 84.457566617108,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 50.264213174745564
+      },
+      "RTV_7dde022f98be574c": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 14.03026219900666
+      },
+      "RTV_7f7cd65cacff5f22": {
+        "score": 45.66043709974062,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 26.113398719169982
+      },
+      "RTV_80a05e5b3037536a": {
+        "score": 87.61007378043456,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 62.682293220405384
+      },
+      "RTV_80ababf8dcfb5914": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_8181c455582c5623": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 0.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 36.20166845115724
+      },
+      "RTV_820bf3685bc955ef": {
+        "score": 60.00778272993932,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 72.02490473580583
+      },
+      "RTV_840f360aea765a57": {
+        "score": 46.64230509767503,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 29.255376312560085
+      },
+      "RTV_855985a401ab59ea": {
+        "score": 73.5663008501879,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 55.41216272060129
+      },
+      "RTV_8629ab5781b853d3": {
+        "score": 86.03717971671533,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_88431143abe45625": {
+        "score": 86.69892077264993,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 73.82665396904471
+      },
+      "RTV_88a42c466d2b5ebd": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_88aa2ad613205556": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_88ac8fc4c8b25a22": {
+        "score": 97.68816645582173,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_89b7bd3592505a26": {
+        "score": 95.8194020911131,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 86.62208669156193
+      },
+      "RTV_8a29aecff22b5657": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_8c8e9b7de9bf541a": {
+        "score": 94.01807084076641,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 80.85782669045251
+      },
+      "RTV_8de10fd86b825304": {
+        "score": 73.34350036056682,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 95.0397118062694
+      },
+      "RTV_8e355342a0115145": {
+        "score": 25.993369139740995,
+        "no_ego_at_fault_collisions": 50.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 86.35756249434236
+      },
+      "RTV_904819e474565d84": {
+        "score": 36.57857541538323,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 37.05144132922632
+      },
+      "RTV_90a02e90433d5137": {
+        "score": 90.7383279661198,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 84.20414243073488
+      },
+      "RTV_914f752db44d5143": {
+        "score": 78.9744698251758,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 79.71759581716998
+      },
+      "RTV_91c272aacfc6511b": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 20.387115600646123
+      },
+      "RTV_938b0223319957ef": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_93c583b46398560e": {
+        "score": 81.97186255473112,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 82.30996017513955
+      },
+      "RTV_96074214b9645952": {
+        "score": 93.466932237869,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_96b881f39d3a55f2": {
+        "score": 92.83996765328627,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 88.88791692864136
+      },
+      "RTV_96c975c46cac5a49": {
+        "score": 87.5,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_97237e8269415fb0": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_9891d19fd245546a": {
+        "score": 83.10021279703359,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_98c66f5373705fd7": {
+        "score": 97.14044298843321,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_990551bed2555351": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_9914f87b536b5c23": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 10.3512021973662
+      },
+      "RTV_99e63d494deb5808": {
+        "score": 91.50092610732534,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 79.60181459462754
+      },
+      "RTV_99ef05a2e6a45454": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 25.590955848607745
+      },
+      "RTV_9a92b5bf8d735034": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 50.654766417719465
+      },
+      "RTV_9b039177b43b5260": {
+        "score": 89.66924577176087,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 66.9415864696348
+      },
+      "RTV_9c711bed4f175f6d": {
+        "score": 93.62593409249416,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_9c7f7922e3225dec": {
+        "score": 79.89306109973255,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 75.65779551914417
+      },
+      "RTV_9e220701888b5ab2": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_9e7b8fa4248d55de": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_9ef2cc51be4c51ed": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 18.347539401967154
+      },
+      "RTV_9fd5ec2b453d556e": {
+        "score": 79.4903302171605,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_a10ebe68a57c5dda": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_a112ea9f3d2b5d5b": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_a1a3d628e53c5d75": {
+        "score": 96.52861851956096,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 88.89157926259509
+      },
+      "RTV_a22b2b1e04595a0e": {
+        "score": 75.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_a2ec5056da3c5c67": {
+        "score": 88.74837178053212,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 63.99478969770283
+      },
+      "RTV_a2fc81fb19985d60": {
+        "score": 97.6287735017467,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 92.41207520558945
+      },
+      "RTV_a36c1b943871552a": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 16.088279231005643
+      },
+      "RTV_a3b20f60c7835df8": {
+        "score": 89.09552257901368,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_a61d56930e9b5f36": {
+        "score": 87.5,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_a9407c1ea38959d5": {
+        "score": 90.42990268494995,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 82.8400264551252
+      },
+      "RTV_ac286967ed895963": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_ae0ace575c775f82": {
+        "score": 52.64584316563759,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 48.46669813004028
+      },
+      "RTV_ae6691cb57175db6": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_ae6e6bd7567d56bc": {
+        "score": 79.6393383533374,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 35.88133909537139
+      },
+      "RTV_afd9603706985285": {
+        "score": 90.0751629953842,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 86.78100196027431
+      },
+      "RTV_b1cef3eeb5445447": {
+        "score": 87.5,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_b327b4d0432a51a1": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_b56eda3b0d1c5f67": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_b6f48c3ca32750d5": {
+        "score": 99.7369077336115,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 99.15810474755683
+      },
+      "RTV_b703d99845f45666": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 2.050812649053122
+      },
+      "RTV_b87bd5af8ff75bc5": {
+        "score": 84.47020319376361,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 90.30465022004356
+      },
+      "RTV_b8fc7d499e705b68": {
+        "score": 90.9962749393794,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 71.18807980601412
+      },
+      "RTV_ba267dbeb0c853b5": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 10.209660685782424
+      },
+      "RTV_ba4883a772905c39": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_bc962c4b185859a6": {
+        "score": 89.20603073261756,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 65.4592983443762
+      },
+      "RTV_bcf52e9ad12c5ce4": {
+        "score": 75.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_be2029b5dc2c5b78": {
+        "score": 53.42166838826725,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 90.94933884245519
+      },
+      "RTV_be2efbeede795568": {
+        "score": 28.584018152783884,
+        "no_ego_at_fault_collisions": 50.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_be8d080bf7cf5835": {
+        "score": 86.3977843234528,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 56.47290983504896
+      },
+      "RTV_beba883bb6285cee": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_c0c385cbdd47536b": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_c136ba64909b5ffe": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 0.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 59.94745117066849
+      },
+      "RTV_c24af34deb6f54bf": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 17.904949387914485
+      },
+      "RTV_c2b222d1f0715c00": {
+        "score": 75.67292301130037,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 22.153353636161192
+      },
+      "RTV_c2c649fcd5325b3d": {
+        "score": 87.14398680646465,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 58.8607577806869
+      },
+      "RTV_c5171ce6d7f05d80": {
+        "score": 95.04997266662805,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_c532a0844ee35bde": {
+        "score": 68.75,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_c6277e74a4f054a7": {
+        "score": 87.5,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_c88e29a426805b27": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_c921e9258bdf5c0c": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 4.824553496656643
+      },
+      "RTV_c9f1e5d3c8325ac4": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_ca050f5421925415": {
+        "score": 50.651611361817594,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_cb0c11da557650db": {
+        "score": 77.89355267039167,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_cb57c23a2cc05786": {
+        "score": 98.07041595094044,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 95.84523077288497
+      },
+      "RTV_cbdc3e2a73e15687": {
+        "score": 89.87661231831106,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 72.24190792004521
+      },
+      "RTV_cf87d58064425ee7": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_cfa05ee317245c9f": {
+        "score": 77.50887416613857,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 28.02839733164342
+      },
+      "RTV_d07309ff567b5953": {
+        "score": 87.5,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_d10a8714a31b58b4": {
+        "score": 42.59959228771443,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 56.31869532068619
+      },
+      "RTV_d13124fa683654b4": {
+        "score": 95.7227553140387,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_d173d3a1c8fb5e8a": {
+        "score": 77.7889988894614,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 28.924796446276492
+      },
+      "RTV_d3be3fa904135dd9": {
+        "score": 99.47146532276274,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_d417ec1ee7295c5f": {
+        "score": 58.883341068504635,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 68.42669141921482
+      },
+      "RTV_d453b49dafae5dd5": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_d4edda3ab1d75034": {
+        "score": 87.28696144566796,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 59.318276626137454
+      },
+      "RTV_d63776b80fbd5d4b": {
+        "score": 87.5,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_d8834251f07a597f": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 27.858805707231433
+      },
+      "RTV_d8a23f0cb78e5938": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_d908073d216b5e04": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 86.54375586909974
+      },
+      "RTV_d91351e4615859fb": {
+        "score": 81.69509117092872,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 81.90881134420943
+      },
+      "RTV_daa841dbda985ed0": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 17.293484923361326
+      },
+      "RTV_db363d844b3754f1": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 0.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 8.891346422136081
+      },
+      "RTV_de3cc0dd7ac45a65": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 11.29559482264268
+      },
+      "RTV_df68e9d709e65b1e": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 0.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_e0834d617d8d5453": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_e10289f39c5f5bea": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_e4bc04cbc7eb5940": {
+        "score": 68.75,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_e569500a38a256bf": {
+        "score": 58.52682665423535,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 67.28584529355314
+      },
+      "RTV_e7b473cea10954cb": {
+        "score": 68.75,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_e8ec64ceb6d050ff": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_e94b99e48b355de6": {
+        "score": 0.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 19.36998707863268
+      },
+      "RTV_e9faae87fb83540d": {
+        "score": 96.04103901341996,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_eb2ac6cc24f55f6e": {
+        "score": 43.75,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_ebf09047e62a5fb8": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_edbc6fe0dfbf51f1": {
+        "score": 85.31807212820787,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 53.01783081026517
+      },
+      "RTV_edc971e9dc7f5165": {
+        "score": 90.50973504273209,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_efa032e2bf055c96": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_f15c28ffb0ea5a7a": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_f352e2c4378b5ea1": {
+        "score": 96.49403195810251,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_f3702a1cc1cb5c64": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_f67f6478ccf65687": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_f7700356e6d85410": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_f8c717165ff15ff7": {
+        "score": 68.75,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_f9ac8947d2c55c1b": {
+        "score": 81.32614367959168,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 40.92950036865521
+      },
+      "RTV_f9f0880607a15639": {
+        "score": 88.61859632319448,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 63.57950823422236
+      },
+      "RTV_fa6b31fc16f251c9": {
+        "score": 68.75,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_fd1a947d104956f8": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_ff02a16ae6c95a42": {
+        "score": 90.77308998510092,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_ff4d69f4dd0c5474": {
+        "score": 100.0,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 100.0
+      },
+      "RTV_ffbae8b71907545c": {
+        "score": 75.91849322830045,
+        "no_ego_at_fault_collisions": 100.0,
+        "time_to_collision_within_bound": 100.0,
+        "ego_progress_along_expert_route": 22.939178330561464
+      }
+    },
+    "issues": []
+  }
+]

@@ -1,8 +1,10 @@
 __pycache__/
 *.pyc
-*.egg-info/
-build/
-dist/
+*.so
+.venv/
 outputs/
-data/*.pt
-.env
+external/
+*.log
+*.ckpt
+*.tfrecord*
+*.db

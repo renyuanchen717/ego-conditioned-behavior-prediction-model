@@ -1,0 +1,1604 @@
+{
+  "epoch": 30,
+  "elapsed_s": 55265.97583889961,
+  "samples": 7776,
+  "metrics": {
+    "class_1/conditional/annotation_gated_all/3s/minADE": {
+      "mean": 0.07977516817761487,
+      "count": 244734
+    },
+    "class_1/conditional/annotation_gated_all/3s/minFDE": {
+      "mean": 0.15970606869852103,
+      "count": 189681
+    },
+    "class_1/conditional/annotation_gated_all/3s/top1ADE": {
+      "mean": 0.2602932862410651,
+      "count": 244734
+    },
+    "class_1/conditional/annotation_gated_all/3s/top1FDE": {
+      "mean": 0.6584763215119463,
+      "count": 189681
+    },
+    "class_1/conditional/annotation_gated_all/5s/minADE": {
+      "mean": 0.1407742183983912,
+      "count": 244734
+    },
+    "class_1/conditional/annotation_gated_all/5s/minFDE": {
+      "mean": 0.32627224261594134,
+      "count": 163028
+    },
+    "class_1/conditional/annotation_gated_all/5s/top1ADE": {
+      "mean": 0.4863233006269341,
+      "count": 244734
+    },
+    "class_1/conditional/annotation_gated_all/5s/top1FDE": {
+      "mean": 1.3405477916996542,
+      "count": 163028
+    },
+    "class_1/conditional/annotation_gated_all/8s/minADE": {
+      "mean": 0.25458713243898823,
+      "count": 244734
+    },
+    "class_1/conditional/annotation_gated_all/8s/minFDE": {
+      "mean": 0.8005977399290033,
+      "count": 134009
+    },
+    "class_1/conditional/annotation_gated_all/8s/top1ADE": {
+      "mean": 0.845774452570826,
+      "count": 244734
+    },
+    "class_1/conditional/annotation_gated_all/8s/top1FDE": {
+      "mean": 2.7763768190688074,
+      "count": 134009
+    },
+    "class_1/conditional/reactor/3s/minADE": {
+      "mean": 0.24239597863437473,
+      "count": 5189
+    },
+    "class_1/conditional/reactor/3s/minFDE": {
+      "mean": 0.4366486006191873,
+      "count": 5175
+    },
+    "class_1/conditional/reactor/3s/top1ADE": {
+      "mean": 0.5235725949500614,
+      "count": 5189
+    },
+    "class_1/conditional/reactor/3s/top1FDE": {
+      "mean": 1.2188248218218953,
+      "count": 5175
+    },
+    "class_1/conditional/reactor/5s/minADE": {
+      "mean": 0.48309482236447177,
+      "count": 5189
+    },
+    "class_1/conditional/reactor/5s/minFDE": {
+      "mean": 0.9090625132200104,
+      "count": 5125
+    },
+    "class_1/conditional/reactor/5s/top1ADE": {
+      "mean": 1.08234202665291,
+      "count": 5189
+    },
+    "class_1/conditional/reactor/5s/top1FDE": {
+      "mean": 2.6133947663129558,
+      "count": 5125
+    },
+    "class_1/conditional/reactor/8s/minADE": {
+      "mean": 0.9651954417237372,
+      "count": 5189
+    },
+    "class_1/conditional/reactor/8s/minFDE": {
+      "mean": 1.9459355111244718,
+      "count": 4903
+    },
+    "class_1/conditional/reactor/8s/top1ADE": {
+      "mean": 2.103062305500378,
+      "count": 5189
+    },
+    "class_1/conditional/reactor/8s/top1FDE": {
+      "mean": 5.113044883004672,
+      "count": 4903
+    },
+    "class_1/frozen/all_targets/3s/minADE": {
+      "mean": 0.07923942410819762,
+      "count": 244734
+    },
+    "class_1/frozen/all_targets/3s/minFDE": {
+      "mean": 0.15877933318804877,
+      "count": 189681
+    },
+    "class_1/frozen/all_targets/3s/top1ADE": {
+      "mean": 0.2596731611449716,
+      "count": 244734
+    },
+    "class_1/frozen/all_targets/3s/top1FDE": {
+      "mean": 0.6580843068726183,
+      "count": 189681
+    },
+    "class_1/frozen/all_targets/5s/minADE": {
+      "mean": 0.13984405898108723,
+      "count": 244734
+    },
+    "class_1/frozen/all_targets/5s/minFDE": {
+      "mean": 0.3243108344068302,
+      "count": 163028
+    },
+    "class_1/frozen/all_targets/5s/top1ADE": {
+      "mean": 0.4864096317833503,
+      "count": 244734
+    },
+    "class_1/frozen/all_targets/5s/top1FDE": {
+      "mean": 1.3451392280116032,
+      "count": 163028
+    },
+    "class_1/frozen/all_targets/8s/minADE": {
+      "mean": 0.25332015482485704,
+      "count": 244734
+    },
+    "class_1/frozen/all_targets/8s/minFDE": {
+      "mean": 0.7937626503089454,
+      "count": 134009
+    },
+    "class_1/frozen/all_targets/8s/top1ADE": {
+      "mean": 0.8492490228422974,
+      "count": 244734
+    },
+    "class_1/frozen/all_targets/8s/top1FDE": {
+      "mean": 2.806483945630771,
+      "count": 134009
+    },
+    "class_1/frozen/other_targets/3s/minADE": {
+      "mean": 0.07625249233190687,
+      "count": 239545
+    },
+    "class_1/frozen/other_targets/3s/minFDE": {
+      "mean": 0.15193842101936994,
+      "count": 184506
+    },
+    "class_1/frozen/other_targets/3s/top1ADE": {
+      "mean": 0.25459015600294294,
+      "count": 239545
+    },
+    "class_1/frozen/other_targets/3s/top1FDE": {
+      "mean": 0.6427597405384061,
+      "count": 184506
+    },
+    "class_1/frozen/other_targets/5s/minADE": {
+      "mean": 0.1333589034722604,
+      "count": 239545
+    },
+    "class_1/frozen/other_targets/5s/minFDE": {
+      "mean": 0.30735683165575783,
+      "count": 157903
+    },
+    "class_1/frozen/other_targets/5s/top1ADE": {
+      "mean": 0.47341240217633485,
+      "count": 239545
+    },
+    "class_1/frozen/other_targets/5s/top1FDE": {
+      "mean": 1.2992354623272344,
+      "count": 157903
+    },
+    "class_1/frozen/other_targets/8s/minADE": {
+      "mean": 0.23919400581610498,
+      "count": 239545
+    },
+    "class_1/frozen/other_targets/8s/minFDE": {
+      "mean": 0.7571017669132538,
+      "count": 129106
+    },
+    "class_1/frozen/other_targets/8s/top1ADE": {
+      "mean": 0.8185392079660483,
+      "count": 239545
+    },
+    "class_1/frozen/other_targets/8s/top1FDE": {
+      "mean": 2.6876382359086346,
+      "count": 129106
+    },
+    "class_1/frozen/reactor/3s/minADE": {
+      "mean": 0.21712814493139454,
+      "count": 5189
+    },
+    "class_1/frozen/reactor/3s/minFDE": {
+      "mean": 0.402680655042011,
+      "count": 5175
+    },
+    "class_1/frozen/reactor/3s/top1ADE": {
+      "mean": 0.49432501443987503,
+      "count": 5189
+    },
+    "class_1/frozen/reactor/3s/top1FDE": {
+      "mean": 1.2044561785750614,
+      "count": 5175
+    },
+    "class_1/frozen/reactor/5s/minADE": {
+      "mean": 0.43922478288972433,
+      "count": 5189
+    },
+    "class_1/frozen/reactor/5s/minFDE": {
+      "mean": 0.8466694483390396,
+      "count": 5125
+    },
+    "class_1/frozen/reactor/5s/top1ADE": {
+      "mean": 1.0864137493806758,
+      "count": 5189
+    },
+    "class_1/frozen/reactor/5s/top1FDE": {
+      "mean": 2.7594499232035767,
+      "count": 5125
+    },
+    "class_1/frozen/reactor/8s/minADE": {
+      "mean": 0.9054397085541922,
+      "count": 5189
+    },
+    "class_1/frozen/reactor/8s/minFDE": {
+      "mean": 1.7591185572402532,
+      "count": 4903
+    },
+    "class_1/frozen/reactor/8s/top1ADE": {
+      "mean": 2.2669369404624713,
+      "count": 5189
+    },
+    "class_1/frozen/reactor/8s/top1FDE": {
+      "mean": 5.935934118868875,
+      "count": 4903
+    },
+    "class_1/history_only/annotation_gated_all/3s/minADE": {
+      "mean": 0.08032441477732705,
+      "count": 244734
+    },
+    "class_1/history_only/annotation_gated_all/3s/minFDE": {
+      "mean": 0.16137867404928843,
+      "count": 189681
+    },
+    "class_1/history_only/annotation_gated_all/3s/top1ADE": {
+      "mean": 0.26106338497613274,
+      "count": 244734
+    },
+    "class_1/history_only/annotation_gated_all/3s/top1FDE": {
+      "mean": 0.6613354301355768,
+      "count": 189681
+    },
+    "class_1/history_only/annotation_gated_all/5s/minADE": {
+      "mean": 0.14164007871238612,
+      "count": 244734
+    },
+    "class_1/history_only/annotation_gated_all/5s/minFDE": {
+      "mean": 0.32908776376454024,
+      "count": 163028
+    },
+    "class_1/history_only/annotation_gated_all/5s/top1ADE": {
+      "mean": 0.4884828722496844,
+      "count": 244734
+    },
+    "class_1/history_only/annotation_gated_all/5s/top1FDE": {
+      "mean": 1.3505691620268487,
+      "count": 163028
+    },
+    "class_1/history_only/annotation_gated_all/8s/minADE": {
+      "mean": 0.2566335634858681,
+      "count": 244734
+    },
+    "class_1/history_only/annotation_gated_all/8s/minFDE": {
+      "mean": 0.8093428246168646,
+      "count": 134009
+    },
+    "class_1/history_only/annotation_gated_all/8s/top1ADE": {
+      "mean": 0.8524324056962885,
+      "count": 244734
+    },
+    "class_1/history_only/annotation_gated_all/8s/top1FDE": {
+      "mean": 2.820332630365933,
+      "count": 134009
+    },
+    "class_1/history_only/reactor/3s/minADE": {
+      "mean": 0.26830064568659273,
+      "count": 5189
+    },
+    "class_1/history_only/reactor/3s/minFDE": {
+      "mean": 0.49795516207598256,
+      "count": 5175
+    },
+    "class_1/history_only/reactor/3s/top1ADE": {
+      "mean": 0.5598935322844297,
+      "count": 5189
+    },
+    "class_1/history_only/reactor/3s/top1FDE": {
+      "mean": 1.323620683240034,
+      "count": 5175
+    },
+    "class_1/history_only/reactor/5s/minADE": {
+      "mean": 0.5239322588811877,
+      "count": 5189
+    },
+    "class_1/history_only/reactor/5s/minFDE": {
+      "mean": 0.9986252023544072,
+      "count": 5125
+    },
+    "class_1/history_only/reactor/5s/top1ADE": {
+      "mean": 1.1841960643330367,
+      "count": 5189
+    },
+    "class_1/history_only/reactor/5s/top1FDE": {
+      "mean": 2.9321779783523483,
+      "count": 5125
+    },
+    "class_1/history_only/reactor/8s/minADE": {
+      "mean": 1.0617133171962942,
+      "count": 5189
+    },
+    "class_1/history_only/reactor/8s/minFDE": {
+      "mean": 2.184956529671404,
+      "count": 4903
+    },
+    "class_1/history_only/reactor/8s/top1ADE": {
+      "mean": 2.417078011842058,
+      "count": 5189
+    },
+    "class_1/history_only/reactor/8s/top1FDE": {
+      "mean": 6.314446946255013,
+      "count": 4903
+    },
+    "class_2/conditional/annotation_gated_all/3s/minADE": {
+      "mean": 0.10047848669544857,
+      "count": 20994
+    },
+    "class_2/conditional/annotation_gated_all/3s/minFDE": {
+      "mean": 0.2067342452884227,
+      "count": 13989
+    },
+    "class_2/conditional/annotation_gated_all/3s/top1ADE": {
+      "mean": 0.1777048880481387,
+      "count": 20994
+    },
+    "class_2/conditional/annotation_gated_all/3s/top1FDE": {
+      "mean": 0.4374475335665001,
+      "count": 13989
+    },
+    "class_2/conditional/annotation_gated_all/5s/minADE": {
+      "mean": 0.15838207184962905,
+      "count": 20995
+    },
+    "class_2/conditional/annotation_gated_all/5s/minFDE": {
+      "mean": 0.4010221571448369,
+      "count": 11748
+    },
+    "class_2/conditional/annotation_gated_all/5s/top1ADE": {
+      "mean": 0.2966546096378783,
+      "count": 20995
+    },
+    "class_2/conditional/annotation_gated_all/5s/top1FDE": {
+      "mean": 0.8925111192274362,
+      "count": 11748
+    },
+    "class_2/conditional/annotation_gated_all/8s/minADE": {
+      "mean": 0.2412732947870409,
+      "count": 20995
+    },
+    "class_2/conditional/annotation_gated_all/8s/minFDE": {
+      "mean": 0.7321412483962273,
+      "count": 9411
+    },
+    "class_2/conditional/annotation_gated_all/8s/top1ADE": {
+      "mean": 0.4717990740019607,
+      "count": 20995
+    },
+    "class_2/conditional/annotation_gated_all/8s/top1FDE": {
+      "mean": 1.691732032538898,
+      "count": 9411
+    },
+    "class_2/conditional/reactor/3s/minADE": {
+      "mean": 0.23859384585300397,
+      "count": 58
+    },
+    "class_2/conditional/reactor/3s/minFDE": {
+      "mean": 0.35720198675990106,
+      "count": 55
+    },
+    "class_2/conditional/reactor/3s/top1ADE": {
+      "mean": 0.4056931233097767,
+      "count": 58
+    },
+    "class_2/conditional/reactor/3s/top1FDE": {
+      "mean": 0.8103305526755072,
+      "count": 55
+    },
+    "class_2/conditional/reactor/5s/minADE": {
+      "mean": 0.43010374556841524,
+      "count": 58
+    },
+    "class_2/conditional/reactor/5s/minFDE": {
+      "mean": 0.8065986507817319,
+      "count": 57
+    },
+    "class_2/conditional/reactor/5s/top1ADE": {
+      "mean": 0.7788915092061306,
+      "count": 58
+    },
+    "class_2/conditional/reactor/5s/top1FDE": {
+      "mean": 1.7307158083769314,
+      "count": 57
+    },
+    "class_2/conditional/reactor/8s/minADE": {
+      "mean": 0.815898250659992,
+      "count": 58
+    },
+    "class_2/conditional/reactor/8s/minFDE": {
+      "mean": 1.9983167046186876,
+      "count": 49
+    },
+    "class_2/conditional/reactor/8s/top1ADE": {
+      "mean": 1.4823487714446824,
+      "count": 58
+    },
+    "class_2/conditional/reactor/8s/top1FDE": {
+      "mean": 4.2318607149075484,
+      "count": 49
+    },
+    "class_2/frozen/all_targets/3s/minADE": {
+      "mean": 0.10021456645671069,
+      "count": 20994
+    },
+    "class_2/frozen/all_targets/3s/minFDE": {
+      "mean": 0.20650406925883366,
+      "count": 13989
+    },
+    "class_2/frozen/all_targets/3s/top1ADE": {
+      "mean": 0.17735687769654035,
+      "count": 20994
+    },
+    "class_2/frozen/all_targets/3s/top1FDE": {
+      "mean": 0.43675637999060013,
+      "count": 13989
+    },
+    "class_2/frozen/all_targets/5s/minADE": {
+      "mean": 0.1580779217409614,
+      "count": 20995
+    },
+    "class_2/frozen/all_targets/5s/minFDE": {
+      "mean": 0.40033633168288196,
+      "count": 11748
+    },
+    "class_2/frozen/all_targets/5s/top1ADE": {
+      "mean": 0.29615048847979,
+      "count": 20995
+    },
+    "class_2/frozen/all_targets/5s/top1FDE": {
+      "mean": 0.8911489015655588,
+      "count": 11748
+    },
+    "class_2/frozen/all_targets/8s/minADE": {
+      "mean": 0.24057703541377204,
+      "count": 20995
+    },
+    "class_2/frozen/all_targets/8s/minFDE": {
+      "mean": 0.7277897106697062,
+      "count": 9411
+    },
+    "class_2/frozen/all_targets/8s/top1ADE": {
+      "mean": 0.4707711511373628,
+      "count": 20995
+    },
+    "class_2/frozen/all_targets/8s/top1FDE": {
+      "mean": 1.683878741225272,
+      "count": 9411
+    },
+    "class_2/frozen/other_targets/3s/minADE": {
+      "mean": 0.10009585912422492,
+      "count": 20936
+    },
+    "class_2/frozen/other_targets/3s/minFDE": {
+      "mean": 0.20614032209472877,
+      "count": 13934
+    },
+    "class_2/frozen/other_targets/3s/top1ADE": {
+      "mean": 0.1770732813589347,
+      "count": 20936
+    },
+    "class_2/frozen/other_targets/3s/top1FDE": {
+      "mean": 0.43597569733490865,
+      "count": 13934
+    },
+    "class_2/frozen/other_targets/5s/minADE": {
+      "mean": 0.15762934428237063,
+      "count": 20937
+    },
+    "class_2/frozen/other_targets/5s/minFDE": {
+      "mean": 0.399044750581044,
+      "count": 11691
+    },
+    "class_2/frozen/other_targets/5s/top1ADE": {
+      "mean": 0.29531870954832595,
+      "count": 20937
+    },
+    "class_2/frozen/other_targets/5s/top1FDE": {
+      "mean": 0.88842441430215,
+      "count": 11691
+    },
+    "class_2/frozen/other_targets/8s/minADE": {
+      "mean": 0.23968145988038614,
+      "count": 20937
+    },
+    "class_2/frozen/other_targets/8s/minFDE": {
+      "mean": 0.7255141818127088,
+      "count": 9362
+    },
+    "class_2/frozen/other_targets/8s/top1ADE": {
+      "mean": 0.46899963365942465,
+      "count": 20937
+    },
+    "class_2/frozen/other_targets/8s/top1FDE": {
+      "mean": 1.678437191112273,
+      "count": 9362
+    },
+    "class_2/frozen/reactor/3s/minADE": {
+      "mean": 0.14306382012778315,
+      "count": 58
+    },
+    "class_2/frozen/reactor/3s/minFDE": {
+      "mean": 0.29865775988860566,
+      "count": 55
+    },
+    "class_2/frozen/reactor/3s/top1ADE": {
+      "mean": 0.2797253763881223,
+      "count": 58
+    },
+    "class_2/frozen/reactor/3s/top1FDE": {
+      "mean": 0.6345387822525068,
+      "count": 55
+    },
+    "class_2/frozen/reactor/5s/minADE": {
+      "mean": 0.3200066501981226,
+      "count": 58
+    },
+    "class_2/frozen/reactor/5s/minFDE": {
+      "mean": 0.6652464134651318,
+      "count": 57
+    },
+    "class_2/frozen/reactor/5s/top1ADE": {
+      "mean": 0.5964083417222418,
+      "count": 58
+    },
+    "class_2/frozen/reactor/5s/top1FDE": {
+      "mean": 1.4499555786973553,
+      "count": 57
+    },
+    "class_2/frozen/reactor/8s/minADE": {
+      "mean": 0.5638643620086128,
+      "count": 58
+    },
+    "class_2/frozen/reactor/8s/minFDE": {
+      "mean": 1.1625550404495122,
+      "count": 49
+    },
+    "class_2/frozen/reactor/8s/top1ADE": {
+      "mean": 1.1102584172682515,
+      "count": 58
+    },
+    "class_2/frozen/reactor/8s/top1FDE": {
+      "mean": 2.7235479689374262,
+      "count": 49
+    },
+    "class_2/history_only/annotation_gated_all/3s/minADE": {
+      "mean": 0.10059687044264073,
+      "count": 20994
+    },
+    "class_2/history_only/annotation_gated_all/3s/minFDE": {
+      "mean": 0.20697254585392802,
+      "count": 13989
+    },
+    "class_2/history_only/annotation_gated_all/3s/top1ADE": {
+      "mean": 0.1778149347750403,
+      "count": 20994
+    },
+    "class_2/history_only/annotation_gated_all/3s/top1FDE": {
+      "mean": 0.43780119539400725,
+      "count": 13989
+    },
+    "class_2/history_only/annotation_gated_all/5s/minADE": {
+      "mean": 0.15866276156230585,
+      "count": 20995
+    },
+    "class_2/history_only/annotation_gated_all/5s/minFDE": {
+      "mean": 0.4020033054683155,
+      "count": 11748
+    },
+    "class_2/history_only/annotation_gated_all/5s/top1ADE": {
+      "mean": 0.2969526676056988,
+      "count": 20995
+    },
+    "class_2/history_only/annotation_gated_all/5s/top1FDE": {
+      "mean": 0.8936582871805575,
+      "count": 11748
+    },
+    "class_2/history_only/annotation_gated_all/8s/minADE": {
+      "mean": 0.24156930375080068,
+      "count": 20995
+    },
+    "class_2/history_only/annotation_gated_all/8s/minFDE": {
+      "mean": 0.732851884526555,
+      "count": 9411
+    },
+    "class_2/history_only/annotation_gated_all/8s/top1ADE": {
+      "mean": 0.4722032471433961,
+      "count": 20995
+    },
+    "class_2/history_only/annotation_gated_all/8s/top1FDE": {
+      "mean": 1.6911804583288446,
+      "count": 9411
+    },
+    "class_2/history_only/reactor/3s/minADE": {
+      "mean": 0.28144468013839474,
+      "count": 58
+    },
+    "class_2/history_only/reactor/3s/minFDE": {
+      "mean": 0.417812652411786,
+      "count": 55
+    },
+    "class_2/history_only/reactor/3s/top1ADE": {
+      "mean": 0.44552624373343486,
+      "count": 58
+    },
+    "class_2/history_only/reactor/3s/top1FDE": {
+      "mean": 0.9002828309481794,
+      "count": 55
+    },
+    "class_2/history_only/reactor/5s/minADE": {
+      "mean": 0.5317085820796161,
+      "count": 58
+    },
+    "class_2/history_only/reactor/5s/minFDE": {
+      "mean": 1.0088184841892176,
+      "count": 57
+    },
+    "class_2/history_only/reactor/5s/top1ADE": {
+      "mean": 0.8867833546266474,
+      "count": 58
+    },
+    "class_2/history_only/reactor/5s/top1FDE": {
+      "mean": 1.9671531612412971,
+      "count": 57
+    },
+    "class_2/history_only/reactor/8s/minADE": {
+      "mean": 0.9230483919382095,
+      "count": 58
+    },
+    "class_2/history_only/reactor/8s/minFDE": {
+      "mean": 2.134802349976131,
+      "count": 49
+    },
+    "class_2/history_only/reactor/8s/top1ADE": {
+      "mean": 1.6286524801418698,
+      "count": 58
+    },
+    "class_2/history_only/reactor/8s/top1FDE": {
+      "mean": 4.125924696727675,
+      "count": 49
+    },
+    "class_3/conditional/annotation_gated_all/3s/minADE": {
+      "mean": 0.22889406580772245,
+      "count": 1807
+    },
+    "class_3/conditional/annotation_gated_all/3s/minFDE": {
+      "mean": 0.5444023250654794,
+      "count": 1372
+    },
+    "class_3/conditional/annotation_gated_all/3s/top1ADE": {
+      "mean": 0.4865907639168166,
+      "count": 1807
+    },
+    "class_3/conditional/annotation_gated_all/3s/top1FDE": {
+      "mean": 1.3302429015259463,
+      "count": 1372
+    },
+    "class_3/conditional/annotation_gated_all/5s/minADE": {
+      "mean": 0.4053776793999574,
+      "count": 1807
+    },
+    "class_3/conditional/annotation_gated_all/5s/minFDE": {
+      "mean": 1.0374225109067186,
+      "count": 1166
+    },
+    "class_3/conditional/annotation_gated_all/5s/top1ADE": {
+      "mean": 0.9138120531764728,
+      "count": 1807
+    },
+    "class_3/conditional/annotation_gated_all/5s/top1FDE": {
+      "mean": 2.7821525192897814,
+      "count": 1166
+    },
+    "class_3/conditional/annotation_gated_all/8s/minADE": {
+      "mean": 0.6594341582762707,
+      "count": 1807
+    },
+    "class_3/conditional/annotation_gated_all/8s/minFDE": {
+      "mean": 1.9976443061880513,
+      "count": 913
+    },
+    "class_3/conditional/annotation_gated_all/8s/top1ADE": {
+      "mean": 1.5761536571553352,
+      "count": 1807
+    },
+    "class_3/conditional/annotation_gated_all/8s/top1FDE": {
+      "mean": 5.439153955611814,
+      "count": 913
+    },
+    "class_3/conditional/reactor/3s/minADE": {
+      "mean": 0.27481041692437663,
+      "count": 31
+    },
+    "class_3/conditional/reactor/3s/minFDE": {
+      "mean": 0.510902239550506,
+      "count": 31
+    },
+    "class_3/conditional/reactor/3s/top1ADE": {
+      "mean": 0.5049036589841689,
+      "count": 31
+    },
+    "class_3/conditional/reactor/3s/top1FDE": {
+      "mean": 1.106696552807285,
+      "count": 31
+    },
+    "class_3/conditional/reactor/5s/minADE": {
+      "mean": 0.4695004436277574,
+      "count": 31
+    },
+    "class_3/conditional/reactor/5s/minFDE": {
+      "mean": 0.7494913080224285,
+      "count": 27
+    },
+    "class_3/conditional/reactor/5s/top1ADE": {
+      "mean": 0.9343181954276177,
+      "count": 31
+    },
+    "class_3/conditional/reactor/5s/top1FDE": {
+      "mean": 2.0524094535244837,
+      "count": 27
+    },
+    "class_3/conditional/reactor/8s/minADE": {
+      "mean": 0.8480170138420597,
+      "count": 31
+    },
+    "class_3/conditional/reactor/8s/minFDE": {
+      "mean": 2.1463548731803894,
+      "count": 25
+    },
+    "class_3/conditional/reactor/8s/top1ADE": {
+      "mean": 1.721516913944675,
+      "count": 31
+    },
+    "class_3/conditional/reactor/8s/top1FDE": {
+      "mean": 5.210595543384552,
+      "count": 25
+    },
+    "class_3/frozen/all_targets/3s/minADE": {
+      "mean": 0.22849076429671106,
+      "count": 1807
+    },
+    "class_3/frozen/all_targets/3s/minFDE": {
+      "mean": 0.5442907645924725,
+      "count": 1372
+    },
+    "class_3/frozen/all_targets/3s/top1ADE": {
+      "mean": 0.4849421884225476,
+      "count": 1807
+    },
+    "class_3/frozen/all_targets/3s/top1FDE": {
+      "mean": 1.3276387908653446,
+      "count": 1372
+    },
+    "class_3/frozen/all_targets/5s/minADE": {
+      "mean": 0.4049698902067523,
+      "count": 1807
+    },
+    "class_3/frozen/all_targets/5s/minFDE": {
+      "mean": 1.0400123739368274,
+      "count": 1166
+    },
+    "class_3/frozen/all_targets/5s/top1ADE": {
+      "mean": 0.9124970680461423,
+      "count": 1807
+    },
+    "class_3/frozen/all_targets/5s/top1FDE": {
+      "mean": 2.7830142448792046,
+      "count": 1166
+    },
+    "class_3/frozen/all_targets/8s/minADE": {
+      "mean": 0.6593651905235555,
+      "count": 1807
+    },
+    "class_3/frozen/all_targets/8s/minFDE": {
+      "mean": 1.9907803199206033,
+      "count": 913
+    },
+    "class_3/frozen/all_targets/8s/top1ADE": {
+      "mean": 1.5767792287902669,
+      "count": 1807
+    },
+    "class_3/frozen/all_targets/8s/top1FDE": {
+      "mean": 5.455007058213315,
+      "count": 913
+    },
+    "class_3/frozen/other_targets/3s/minADE": {
+      "mean": 0.22809259796728534,
+      "count": 1776
+    },
+    "class_3/frozen/other_targets/3s/minFDE": {
+      "mean": 0.5451767491154154,
+      "count": 1341
+    },
+    "class_3/frozen/other_targets/3s/top1ADE": {
+      "mean": 0.4862711131583211,
+      "count": 1776
+    },
+    "class_3/frozen/other_targets/3s/top1FDE": {
+      "mean": 1.3354106396395022,
+      "count": 1341
+    },
+    "class_3/frozen/other_targets/5s/minADE": {
+      "mean": 0.40425841943877394,
+      "count": 1776
+    },
+    "class_3/frozen/other_targets/5s/minFDE": {
+      "mean": 1.0442479213350555,
+      "count": 1139
+    },
+    "class_3/frozen/other_targets/5s/top1ADE": {
+      "mean": 0.9134541193871792,
+      "count": 1776
+    },
+    "class_3/frozen/other_targets/5s/top1FDE": {
+      "mean": 2.799451081867185,
+      "count": 1139
+    },
+    "class_3/frozen/other_targets/8s/minADE": {
+      "mean": 0.6561424530270931,
+      "count": 1776
+    },
+    "class_3/frozen/other_targets/8s/minFDE": {
+      "mean": 1.993457634820024,
+      "count": 888
+    },
+    "class_3/frozen/other_targets/8s/top1ADE": {
+      "mean": 1.5736163480559717,
+      "count": 1776
+    },
+    "class_3/frozen/other_targets/8s/top1FDE": {
+      "mean": 5.445588595595689,
+      "count": 888
+    },
+    "class_3/frozen/reactor/3s/minADE": {
+      "mean": 0.2513018417502603,
+      "count": 31
+    },
+    "class_3/frozen/reactor/3s/minFDE": {
+      "mean": 0.5059647889387223,
+      "count": 31
+    },
+    "class_3/frozen/reactor/3s/top1ADE": {
+      "mean": 0.4088076616246854,
+      "count": 31
+    },
+    "class_3/frozen/reactor/3s/top1FDE": {
+      "mean": 0.9914436551832384,
+      "count": 31
+    },
+    "class_3/frozen/reactor/5s/minADE": {
+      "mean": 0.44573028001093096,
+      "count": 31
+    },
+    "class_3/frozen/reactor/5s/minFDE": {
+      "mean": 0.8613350225819482,
+      "count": 27
+    },
+    "class_3/frozen/reactor/5s/top1ADE": {
+      "mean": 0.857667287991893,
+      "count": 31
+    },
+    "class_3/frozen/reactor/5s/top1FDE": {
+      "mean": 2.089623232682546,
+      "count": 27
+    },
+    "class_3/frozen/reactor/8s/minADE": {
+      "mean": 0.8439968612886244,
+      "count": 31
+    },
+    "class_3/frozen/reactor/8s/minFDE": {
+      "mean": 1.8956820946931838,
+      "count": 25
+    },
+    "class_3/frozen/reactor/8s/top1ADE": {
+      "mean": 1.7579816863421471,
+      "count": 31
+    },
+    "class_3/frozen/reactor/8s/top1FDE": {
+      "mean": 5.789550850391388,
+      "count": 25
+    },
+    "class_3/history_only/annotation_gated_all/3s/minADE": {
+      "mean": 0.2292095356545858,
+      "count": 1807
+    },
+    "class_3/history_only/annotation_gated_all/3s/minFDE": {
+      "mean": 0.5451451350129399,
+      "count": 1372
+    },
+    "class_3/history_only/annotation_gated_all/3s/top1ADE": {
+      "mean": 0.48785662406248387,
+      "count": 1807
+    },
+    "class_3/history_only/annotation_gated_all/3s/top1FDE": {
+      "mean": 1.3345382068015679,
+      "count": 1372
+    },
+    "class_3/history_only/annotation_gated_all/5s/minADE": {
+      "mean": 0.4063872168420164,
+      "count": 1807
+    },
+    "class_3/history_only/annotation_gated_all/5s/minFDE": {
+      "mean": 1.0446168846825352,
+      "count": 1166
+    },
+    "class_3/history_only/annotation_gated_all/5s/top1ADE": {
+      "mean": 0.9165366034656887,
+      "count": 1807
+    },
+    "class_3/history_only/annotation_gated_all/5s/top1FDE": {
+      "mean": 2.7912486588620737,
+      "count": 1166
+    },
+    "class_3/history_only/annotation_gated_all/8s/minADE": {
+      "mean": 0.6615972078499897,
+      "count": 1807
+    },
+    "class_3/history_only/annotation_gated_all/8s/minFDE": {
+      "mean": 2.000823095697922,
+      "count": 913
+    },
+    "class_3/history_only/annotation_gated_all/8s/top1ADE": {
+      "mean": 1.5800610370542307,
+      "count": 1807
+    },
+    "class_3/history_only/annotation_gated_all/8s/top1FDE": {
+      "mean": 5.451060220714442,
+      "count": 913
+    },
+    "class_3/history_only/reactor/3s/minADE": {
+      "mean": 0.29319925606250763,
+      "count": 31
+    },
+    "class_3/history_only/reactor/3s/minFDE": {
+      "mean": 0.5437775701284409,
+      "count": 31
+    },
+    "class_3/history_only/reactor/3s/top1ADE": {
+      "mean": 0.5786910552170969,
+      "count": 31
+    },
+    "class_3/history_only/reactor/3s/top1FDE": {
+      "mean": 1.2967984508122168,
+      "count": 31
+    },
+    "class_3/history_only/reactor/5s/minADE": {
+      "mean": 0.5283467067826179,
+      "count": 31
+    },
+    "class_3/history_only/reactor/5s/minFDE": {
+      "mean": 1.0601816718225126,
+      "count": 27
+    },
+    "class_3/history_only/reactor/5s/top1ADE": {
+      "mean": 1.093133110673197,
+      "count": 31
+    },
+    "class_3/history_only/reactor/5s/top1FDE": {
+      "mean": 2.4452279254242226,
+      "count": 27
+    },
+    "class_3/history_only/reactor/8s/minADE": {
+      "mean": 0.9741018712520599,
+      "count": 31
+    },
+    "class_3/history_only/reactor/8s/minFDE": {
+      "mean": 2.2624442660808564,
+      "count": 25
+    },
+    "class_3/history_only/reactor/8s/top1ADE": {
+      "mean": 1.9492793486964317,
+      "count": 31
+    },
+    "class_3/history_only/reactor/8s/top1FDE": {
+      "mean": 5.645412344932556,
+      "count": 25
+    },
+    "micro/conditional/annotation_gated_all/3s/minADE": {
+      "mean": 0.08240698576029006,
+      "count": 267535
+    },
+    "micro/conditional/annotation_gated_all/3s/minFDE": {
+      "mean": 0.1654886909225122,
+      "count": 205042
+    },
+    "micro/conditional/annotation_gated_all/3s/top1ADE": {
+      "mean": 0.25534088266956156,
+      "count": 267535
+    },
+    "micro/conditional/annotation_gated_all/3s/top1FDE": {
+      "mean": 0.6478916219538574,
+      "count": 205042
+    },
+    "micro/conditional/annotation_gated_all/5s/minADE": {
+      "mean": 0.14394319504915432,
+      "count": 267536
+    },
+    "micro/conditional/annotation_gated_all/5s/minFDE": {
+      "mean": 0.33597636788854546,
+      "count": 175942
+    },
+    "micro/conditional/annotation_gated_all/5s/top1ADE": {
+      "mean": 0.4743263282887881,
+      "count": 267536
+    },
+    "micro/conditional/annotation_gated_all/5s/top1FDE": {
+      "mean": 1.3201852647542205,
+      "count": 175942
+    },
+    "micro/conditional/annotation_gated_all/8s/minADE": {
+      "mean": 0.2562767538513787,
+      "count": 267536
+    },
+    "micro/conditional/annotation_gated_all/8s/minFDE": {
+      "mean": 0.8037062423032322,
+      "count": 144333
+    },
+    "micro/conditional/annotation_gated_all/8s/top1ADE": {
+      "mean": 0.8213597276352318,
+      "count": 267536
+    },
+    "micro/conditional/annotation_gated_all/8s/top1FDE": {
+      "mean": 2.7224981041500493,
+      "count": 144333
+    },
+    "micro/conditional/reactor/3s/minADE": {
+      "mean": 0.24254458111366056,
+      "count": 5278
+    },
+    "micro/conditional/reactor/3s/minFDE": {
+      "mean": 0.4362555762976914,
+      "count": 5261
+    },
+    "micro/conditional/reactor/3s/top1ADE": {
+      "mean": 0.5221675653232939,
+      "count": 5278
+    },
+    "micro/conditional/reactor/3s/top1FDE": {
+      "mean": 1.213893599403628,
+      "count": 5261
+    },
+    "micro/conditional/reactor/5s/minADE": {
+      "mean": 0.4824326571134279,
+      "count": 5278
+    },
+    "micro/conditional/reactor/5s/minFDE": {
+      "mean": 0.9071141809682698,
+      "count": 5209
+    },
+    "micro/conditional/reactor/5s/top1ADE": {
+      "mean": 1.078137996948496,
+      "count": 5278
+    },
+    "micro/conditional/reactor/5s/top1FDE": {
+      "mean": 2.6008281884577737,
+      "count": 5209
+    },
+    "micro/conditional/reactor/8s/minADE": {
+      "mean": 0.9628665731473769,
+      "count": 5278
+    },
+    "micro/conditional/reactor/8s/minFDE": {
+      "mean": 1.9474579468352642,
+      "count": 4977
+    },
+    "micro/conditional/reactor/8s/top1ADE": {
+      "mean": 2.094000294868802,
+      "count": 5278
+    },
+    "micro/conditional/reactor/8s/top1FDE": {
+      "mean": 5.104859378136828,
+      "count": 4977
+    },
+    "micro/frozen/all_targets/3s/minADE": {
+      "mean": 0.08189346679489404,
+      "count": 267535
+    },
+    "micro/frozen/all_targets/3s/minFDE": {
+      "mean": 0.1646149328055958,
+      "count": 205042
+    },
+    "micro/frozen/all_targets/3s/top1ADE": {
+      "mean": 0.25473516453732853,
+      "count": 267535
+    },
+    "micro/frozen/all_targets/3s/top1FDE": {
+      "mean": 0.647464396721944,
+      "count": 205042
+    },
+    "micro/frozen/all_targets/5s/minADE": {
+      "mean": 0.14306569018461998,
+      "count": 267536
+    },
+    "micro/frozen/all_targets/5s/minFDE": {
+      "mean": 0.33413029500800007,
+      "count": 175942
+    },
+    "micro/frozen/all_targets/5s/top1ADE": {
+      "mean": 0.4743568586375629,
+      "count": 267536
+    },
+    "micro/frozen/all_targets/5s/top1FDE": {
+      "mean": 1.3243544461777008,
+      "count": 175942
+    },
+    "micro/frozen/all_targets/8s/minADE": {
+      "mean": 0.25506265522656674,
+      "count": 267536
+    },
+    "micro/frozen/all_targets/8s/minFDE": {
+      "mean": 0.7970329058805098,
+      "count": 144333
+    },
+    "micro/frozen/all_targets/8s/top1ADE": {
+      "mean": 0.8244617200707185,
+      "count": 267536
+    },
+    "micro/frozen/all_targets/8s/top1FDE": {
+      "mean": 2.750039917051914,
+      "count": 144333
+    },
+    "micro/frozen/other_targets/3s/minADE": {
+      "mean": 0.07918416910229775,
+      "count": 262257
+    },
+    "micro/frozen/other_targets/3s/minFDE": {
+      "mean": 0.15835836029067626,
+      "count": 199781
+    },
+    "micro/frozen/other_targets/3s/top1ADE": {
+      "mean": 0.24997091644922653,
+      "count": 262257
+    },
+    "micro/frozen/other_targets/3s/top1FDE": {
+      "mean": 0.6329866189587617,
+      "count": 199781
+    },
+    "micro/frozen/other_targets/5s/minADE": {
+      "mean": 0.1371310200887137,
+      "count": 262258
+    },
+    "micro/frozen/other_targets/5s/minFDE": {
+      "mean": 0.31855116673626505,
+      "count": 170733
+    },
+    "micro/frozen/other_targets/5s/top1ADE": {
+      "mean": 0.46217448549586687,
+      "count": 262258
+    },
+    "micro/frozen/other_targets/5s/top1FDE": {
+      "mean": 1.2811133279313927,
+      "count": 170733
+    },
+    "micro/frozen/other_targets/8s/minADE": {
+      "mean": 0.24205647814484452,
+      "count": 262258
+    },
+    "micro/frozen/other_targets/8s/minFDE": {
+      "mean": 0.7628579671413737,
+      "count": 139356
+    },
+    "micro/frozen/other_targets/8s/top1ADE": {
+      "mean": 0.7957475559803774,
+      "count": 262258
+    },
+    "micro/frozen/other_targets/8s/top1FDE": {
+      "mean": 2.637413772936235,
+      "count": 139356
+    },
+    "micro/frozen/reactor/3s/minADE": {
+      "mean": 0.21651496830440997,
+      "count": 5278
+    },
+    "micro/frozen/reactor/3s/minFDE": {
+      "mean": 0.4022017629905684,
+      "count": 5261
+    },
+    "micro/frozen/reactor/3s/top1ADE": {
+      "mean": 0.49146449588279423,
+      "count": 5278
+    },
+    "micro/frozen/reactor/3s/top1FDE": {
+      "mean": 1.1972429405931402,
+      "count": 5261
+    },
+    "micro/frozen/reactor/5s/minADE": {
+      "mean": 0.43795290314638297,
+      "count": 5278
+    },
+    "micro/frozen/reactor/5s/minFDE": {
+      "mean": 0.8447602253627957,
+      "count": 5209
+    },
+    "micro/frozen/reactor/5s/top1ADE": {
+      "mean": 1.0796855466623656,
+      "count": 5278
+    },
+    "micro/frozen/reactor/5s/top1FDE": {
+      "mean": 2.7416487140884063,
+      "count": 5209
+    },
+    "micro/frozen/reactor/8s/minADE": {
+      "mean": 0.9013252526305704,
+      "count": 5278
+    },
+    "micro/frozen/reactor/8s/minFDE": {
+      "mean": 1.7539311905763144,
+      "count": 4977
+    },
+    "micro/frozen/reactor/8s/top1ADE": {
+      "mean": 2.251236870886307,
+      "count": 5278
+    },
+    "micro/frozen/reactor/8s/top1FDE": {
+      "mean": 5.903571952290901,
+      "count": 4977
+    },
+    "micro/history_only/annotation_gated_all/3s/minADE": {
+      "mean": 0.08292084271259834,
+      "count": 267535
+    },
+    "micro/history_only/annotation_gated_all/3s/minFDE": {
+      "mean": 0.16705721921133931,
+      "count": 205042
+    },
+    "micro/history_only/annotation_gated_all/3s/top1ADE": {
+      "mean": 0.25606253431923665,
+      "count": 267535
+    },
+    "micro/history_only/annotation_gated_all/3s/top1FDE": {
+      "mean": 0.6505894063930558,
+      "count": 205042
+    },
+    "micro/history_only/annotation_gated_all/5s/minADE": {
+      "mean": 0.14476410428290487,
+      "count": 267536
+    },
+    "micro/history_only/annotation_gated_all/5s/minFDE": {
+      "mean": 0.3386984237486619,
+      "count": 175942
+    },
+    "micro/history_only/annotation_gated_all/5s/top1ADE": {
+      "mean": 0.4763436328419293,
+      "count": 267536
+    },
+    "micro/history_only/annotation_gated_all/5s/top1FDE": {
+      "mean": 1.3296079551269369,
+      "count": 175942
+    },
+    "micro/history_only/annotation_gated_all/8s/minADE": {
+      "mean": 0.2581866074583735,
+      "count": 267536
+    },
+    "micro/history_only/annotation_gated_all/8s/minFDE": {
+      "mean": 0.8118922433243475,
+      "count": 144333
+    },
+    "micro/history_only/annotation_gated_all/8s/top1ADE": {
+      "mean": 0.827508334741523,
+      "count": 267536
+    },
+    "micro/history_only/annotation_gated_all/8s/top1FDE": {
+      "mean": 2.7633491491034854,
+      "count": 144333
+    },
+    "micro/history_only/reactor/3s/minADE": {
+      "mean": 0.2685913260427613,
+      "count": 5278
+    },
+    "micro/history_only/reactor/3s/minFDE": {
+      "mean": 0.4973873340239194,
+      "count": 5261
+    },
+    "micro/history_only/reactor/3s/top1ADE": {
+      "mean": 0.5587471549587296,
+      "count": 5278
+    },
+    "micro/history_only/reactor/3s/top1FDE": {
+      "mean": 1.3190369404000197,
+      "count": 5261
+    },
+    "micro/history_only/reactor/5s/minADE": {
+      "mean": 0.5240436409635016,
+      "count": 5278
+    },
+    "micro/history_only/reactor/5s/minFDE": {
+      "mean": 0.9990558112505913,
+      "count": 5209
+    },
+    "micro/history_only/reactor/5s/top1ADE": {
+      "mean": 1.1803929402848319,
+      "count": 5278
+    },
+    "micro/history_only/reactor/5s/top1FDE": {
+      "mean": 2.919094072419465,
+      "count": 5209
+    },
+    "micro/history_only/reactor/8s/minADE": {
+      "mean": 1.0596749465086777,
+      "count": 5278
+    },
+    "micro/history_only/reactor/8s/minFDE": {
+      "mean": 2.184851976447608,
+      "count": 4977
+    },
+    "micro/history_only/reactor/8s/top1ADE": {
+      "mean": 2.4056664090765927,
+      "count": 5278
+    },
+    "micro/history_only/reactor/8s/top1FDE": {
+      "mean": 6.2895396817864775,
+      "count": 4977
+    },
+    "class_macro/conditional/annotation_gated_all/3s/minADE": {
+      "mean": 0.13638257356026195
+    },
+    "class_macro/conditional/annotation_gated_all/3s/minFDE": {
+      "mean": 0.3036142130174744
+    },
+    "class_macro/conditional/annotation_gated_all/3s/top1ADE": {
+      "mean": 0.30819631273534015
+    },
+    "class_macro/conditional/annotation_gated_all/3s/top1FDE": {
+      "mean": 0.8087222522014642
+    },
+    "class_macro/conditional/annotation_gated_all/5s/minADE": {
+      "mean": 0.23484465654932588
+    },
+    "class_macro/conditional/annotation_gated_all/5s/minFDE": {
+      "mean": 0.5882389702224989
+    },
+    "class_macro/conditional/annotation_gated_all/5s/top1ADE": {
+      "mean": 0.5655966544804284
+    },
+    "class_macro/conditional/annotation_gated_all/5s/top1FDE": {
+      "mean": 1.6717371434056238
+    },
+    "class_macro/conditional/annotation_gated_all/8s/minADE": {
+      "mean": 0.38509819516743327
+    },
+    "class_macro/conditional/annotation_gated_all/8s/minFDE": {
+      "mean": 1.1767944315044272
+    },
+    "class_macro/conditional/annotation_gated_all/8s/top1ADE": {
+      "mean": 0.964575727909374
+    },
+    "class_macro/conditional/annotation_gated_all/8s/top1FDE": {
+      "mean": 3.3024209357398395
+    },
+    "class_macro/conditional/reactor/3s/minADE": {
+      "mean": 0.2519334138039184
+    },
+    "class_macro/conditional/reactor/3s/minFDE": {
+      "mean": 0.4349176089765314
+    },
+    "class_macro/conditional/reactor/3s/top1ADE": {
+      "mean": 0.47805645908133565
+    },
+    "class_macro/conditional/reactor/3s/top1FDE": {
+      "mean": 1.0452839757682293
+    },
+    "class_macro/conditional/reactor/5s/minADE": {
+      "mean": 0.4608996705202148
+    },
+    "class_macro/conditional/reactor/5s/minFDE": {
+      "mean": 0.8217174906747235
+    },
+    "class_macro/conditional/reactor/5s/top1ADE": {
+      "mean": 0.9318505770955529
+    },
+    "class_macro/conditional/reactor/5s/top1FDE": {
+      "mean": 2.1321733427381235
+    },
+    "class_macro/conditional/reactor/8s/minADE": {
+      "mean": 0.8763702354085963
+    },
+    "class_macro/conditional/reactor/8s/minFDE": {
+      "mean": 2.0302023629745163
+    },
+    "class_macro/conditional/reactor/8s/top1ADE": {
+      "mean": 1.7689759969632453
+    },
+    "class_macro/conditional/reactor/8s/top1FDE": {
+      "mean": 4.851833713765591
+    },
+    "class_macro/frozen/all_targets/3s/minADE": {
+      "mean": 0.1359815849538731
+    },
+    "class_macro/frozen/all_targets/3s/minFDE": {
+      "mean": 0.3031913890131183
+    },
+    "class_macro/frozen/all_targets/3s/top1ADE": {
+      "mean": 0.3073240757546865
+    },
+    "class_macro/frozen/all_targets/3s/top1FDE": {
+      "mean": 0.8074931592428544
+    },
+    "class_macro/frozen/all_targets/5s/minADE": {
+      "mean": 0.23429729030960034
+    },
+    "class_macro/frozen/all_targets/5s/minFDE": {
+      "mean": 0.5882198466755132
+    },
+    "class_macro/frozen/all_targets/5s/top1ADE": {
+      "mean": 0.5650190627697609
+    },
+    "class_macro/frozen/all_targets/5s/top1FDE": {
+      "mean": 1.6731007914854554
+    },
+    "class_macro/frozen/all_targets/8s/minADE": {
+      "mean": 0.3844207935873949
+    },
+    "class_macro/frozen/all_targets/8s/minFDE": {
+      "mean": 1.1707775602997517
+    },
+    "class_macro/frozen/all_targets/8s/top1ADE": {
+      "mean": 0.9655998009233091
+    },
+    "class_macro/frozen/all_targets/8s/top1FDE": {
+      "mean": 3.315123248356453
+    },
+    "class_macro/frozen/other_targets/3s/minADE": {
+      "mean": 0.13481364980780572
+    },
+    "class_macro/frozen/other_targets/3s/minFDE": {
+      "mean": 0.3010851640765047
+    },
+    "class_macro/frozen/other_targets/3s/top1ADE": {
+      "mean": 0.30597818350673295
+    },
+    "class_macro/frozen/other_targets/3s/top1FDE": {
+      "mean": 0.8047153591709391
+    },
+    "class_macro/frozen/other_targets/5s/minADE": {
+      "mean": 0.23174888906446833
+    },
+    "class_macro/frozen/other_targets/5s/minFDE": {
+      "mean": 0.5835498345239524
+    },
+    "class_macro/frozen/other_targets/5s/top1ADE": {
+      "mean": 0.5607284103706133
+    },
+    "class_macro/frozen/other_targets/5s/top1FDE": {
+      "mean": 1.6623703194988562
+    },
+    "class_macro/frozen/other_targets/8s/minADE": {
+      "mean": 0.3783393062411948
+    },
+    "class_macro/frozen/other_targets/8s/minFDE": {
+      "mean": 1.1586911945153289
+    },
+    "class_macro/frozen/other_targets/8s/top1ADE": {
+      "mean": 0.9537183965604816
+    },
+    "class_macro/frozen/other_targets/8s/top1FDE": {
+      "mean": 3.2705546742055325
+    },
+    "class_macro/frozen/reactor/3s/minADE": {
+      "mean": 0.20383126893647932
+    },
+    "class_macro/frozen/reactor/3s/minFDE": {
+      "mean": 0.40243440128977964
+    },
+    "class_macro/frozen/reactor/3s/top1ADE": {
+      "mean": 0.39428601748422754
+    },
+    "class_macro/frozen/reactor/3s/top1FDE": {
+      "mean": 0.9434795386702689
+    },
+    "class_macro/frozen/reactor/5s/minADE": {
+      "mean": 0.40165390436625925
+    },
+    "class_macro/frozen/reactor/5s/minFDE": {
+      "mean": 0.7910836281287065
+    },
+    "class_macro/frozen/reactor/5s/top1ADE": {
+      "mean": 0.8468297930316036
+    },
+    "class_macro/frozen/reactor/5s/top1FDE": {
+      "mean": 2.0996762448611594
+    },
+    "class_macro/frozen/reactor/8s/minADE": {
+      "mean": 0.7711003106171432
+    },
+    "class_macro/frozen/reactor/8s/minFDE": {
+      "mean": 1.6057852307943163
+    },
+    "class_macro/frozen/reactor/8s/top1ADE": {
+      "mean": 1.7117256813576234
+    },
+    "class_macro/frozen/reactor/8s/top1FDE": {
+      "mean": 4.816344312732563
+    },
+    "class_macro/history_only/annotation_gated_all/3s/minADE": {
+      "mean": 0.1367102736248512
+    },
+    "class_macro/history_only/annotation_gated_all/3s/minFDE": {
+      "mean": 0.30449878497205213
+    },
+    "class_macro/history_only/annotation_gated_all/3s/top1ADE": {
+      "mean": 0.30891164793788567
+    },
+    "class_macro/history_only/annotation_gated_all/3s/top1FDE": {
+      "mean": 0.8112249441103839
+    },
+    "class_macro/history_only/annotation_gated_all/5s/minADE": {
+      "mean": 0.23556335237223613
+    },
+    "class_macro/history_only/annotation_gated_all/5s/minFDE": {
+      "mean": 0.5919026513051303
+    },
+    "class_macro/history_only/annotation_gated_all/5s/top1ADE": {
+      "mean": 0.5673240477736906
+    },
+    "class_macro/history_only/annotation_gated_all/5s/top1FDE": {
+      "mean": 1.6784920360231599
+    },
+    "class_macro/history_only/annotation_gated_all/8s/minADE": {
+      "mean": 0.38660002502888613
+    },
+    "class_macro/history_only/annotation_gated_all/8s/minFDE": {
+      "mean": 1.181005934947114
+    },
+    "class_macro/history_only/annotation_gated_all/8s/top1ADE": {
+      "mean": 0.9682322299646385
+    },
+    "class_macro/history_only/annotation_gated_all/8s/top1FDE": {
+      "mean": 3.320857769803073
+    },
+    "class_macro/history_only/reactor/3s/minADE": {
+      "mean": 0.2809815272958317
+    },
+    "class_macro/history_only/reactor/3s/minFDE": {
+      "mean": 0.48651512820540316
+    },
+    "class_macro/history_only/reactor/3s/top1ADE": {
+      "mean": 0.5280369437449871
+    },
+    "class_macro/history_only/reactor/3s/top1FDE": {
+      "mean": 1.17356732166681
+    },
+    "class_macro/history_only/reactor/5s/minADE": {
+      "mean": 0.5279958492478073
+    },
+    "class_macro/history_only/reactor/5s/minFDE": {
+      "mean": 1.0225417861220458
+    },
+    "class_macro/history_only/reactor/5s/top1ADE": {
+      "mean": 1.0547041765442937
+    },
+    "class_macro/history_only/reactor/5s/top1FDE": {
+      "mean": 2.448186355005956
+    },
+    "class_macro/history_only/reactor/8s/minADE": {
+      "mean": 0.9862878601288546
+    },
+    "class_macro/history_only/reactor/8s/minFDE": {
+      "mean": 2.1940677152427974
+    },
+    "class_macro/history_only/reactor/8s/top1ADE": {
+      "mean": 1.99833661356012
+    },
+    "class_macro/history_only/reactor/8s/top1FDE": {
+      "mean": 5.361927995971747
+    }
+  },
+  "annotation_gated_is_diagnostic": true
+}

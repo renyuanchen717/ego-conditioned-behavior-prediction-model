@@ -1,0 +1,10 @@
+{
+  "phase": "complete",
+  "epochs": 30,
+  "best": {
+    "conditional": 0.9628665731473769,
+    "history_only": 1.0596749465086777
+  },
+  "backbone_unchanged": true,
+  "updated": 1795275353.497132
+}

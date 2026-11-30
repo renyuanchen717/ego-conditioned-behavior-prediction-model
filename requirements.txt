@@ -1,0 +1,12 @@
+numpy==1.26.4
+scipy
+shapely>=2,<3
+pandas
+pyarrow
+hydra-core
+omegaconf
+matplotlib
+Pillow
+msgpack
+pytest
+# Install PyTorch, PyG, NDPNet, nuPlan and InterPlan separately; see docs/SETUP.md.

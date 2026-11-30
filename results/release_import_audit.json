@@ -1,0 +1,6 @@
+{
+  "rtv": "passed",
+  "rtvg": "passed",
+  "centerline4_experimental": "passed",
+  "scope": "planner module import only; no simulation"
+}

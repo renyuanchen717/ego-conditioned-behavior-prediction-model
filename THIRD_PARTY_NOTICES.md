@@ -1,6 +1,10 @@
-# Third-party and model distribution notices
-D_m2i weights and project materials derived from WOMD are distributed subject to the Waymo Dataset License Agreement for Non-Commercial Use; a full copy is included in licenses/WAYMO_DATASET_LICENSE.txt. Downstream use and modification must comply with it. No separate unrestricted license grant for project-authored code is made here.
+# Attribution and licensing
 
-The PDM source subtree in planning/vendor_pdm is copied from the BeTop planning tree (OpenDriveLab/BeTop, commit ad398d8dbca2a88c10b7e0248f14b64c5535b080), including the experiment's forecast-occupancy integration. It remains Apache-2.0, see its included LICENSE; upstream notices and source headers are retained. Local integration changes include predicted-agent occupancy support and scoring adapters. Cite BeTop and PDM/tuPlan Garage as appropriate.
+- NDPNet: https://github.com/HuaHu-yizhou/NDPNet — Apache-2.0 in the evaluated checkout. Source/weights remain external; a license copy is included.
+- M2I: https://github.com/Tsinghua-MARS-Lab/M2I — MIT. Renamed/adapted relation modules retain the included MIT license. Original relation weights are downloaded externally.
+- PDM-Closed / tuPlan Garage: https://github.com/autonomousvision/tuplan_garage — Apache-2.0. The bundled candidate-base source and scoring/occupancy code retain their original license notices. RTV-G includes local occupancy-geometry modifications.
+- nuPlan devkit: https://github.com/motional/nuplan-devkit — separate dependency; datasets and maps require their applicable terms.
+- InterPlan: separate dependency from the evaluated checkout, revision recorded in SETUP.md. The 80 augmented scenario identifiers are metadata, not data/map files.
+- RAD-LAD paper: https://arxiv.org/abs/2603.28522 — inspiration for candidate expansion. This repository is not official RAD code and does not claim an exact reproduction.
 
-Flow Planner is an external MIT-licensed dependency (DiffusionAD/Flow-Planner); source and weights are obtained from its official repository. NDPNet is an external Apache-2.0 dependency (HuaHu-yizhou/NDPNet); weights are not bundled. Follow their own model/data terms. InterPlan and nuPlan devkit are external, separately licensed dependencies. Do not infer that this release grants dataset rights.
+Original project code and ERD-6 weights have no new open-source license selected by the owner. Public hosting is not an unrestricted license grant. Third-party code remains under its own license. Raw WOMD, InterHub, nuPlan datasets, map caches, simulations and training/validation tensors are not distributed.

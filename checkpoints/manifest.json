@@ -1,0 +1,20 @@
+{
+  "conditional": {
+    "file": "checkpoints/erd6/conditional_best.pt",
+    "sha256": "531cf3a9b51d3532af1a7309e5695870c1164f50c3dda735020cc4d05d011053",
+    "source_sha256": "d1aee7c2b724073bc33d91e819668b9c32aa49a7e4c50a0dde5ff57d8e762fc6",
+    "epoch": 30,
+    "selection": "validation reactor 8s minADE@6",
+    "backbone_sha256": "c437f3148045b6391a030104bf16005e2d41bee2bb208382fe44fed62413335a",
+    "parameters": 1321873
+  },
+  "history_only": {
+    "file": "checkpoints/erd6/history_only_best.pt",
+    "sha256": "39166e2a821d69beb49c76ae8fb0528c88ccf50750d6a00f624a910d1b1737a1",
+    "source_sha256": "e32932e3ba66dccff46a61ced931bd16c7b354724866db4733350e385084c818",
+    "epoch": 30,
+    "selection": "validation reactor 8s minADE@6",
+    "backbone_sha256": "c437f3148045b6391a030104bf16005e2d41bee2bb208382fe44fed62413335a",
+    "parameters": 1321873
+  }
+}

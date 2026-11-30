@@ -1,0 +1,10 @@
+{
+  "relaxed_area_factor": 0.5,
+  "relaxed_direction_floor": 0.5,
+  "outside_depth_scale_m": 0.5,
+  "goal_weight": 0.1,
+  "goal_scale_m": 20.0,
+  "moving_progress_m": 2.0,
+  "stuck_window_s": 2.0,
+  "stuck_distance_m": 0.5
+}
