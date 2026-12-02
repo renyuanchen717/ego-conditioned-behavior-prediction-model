@@ -1,6 +1,16 @@
-# RTV / RTV-G with E-NDPNet
+# V4, RTV and RTV-G with E-NDPNet
 
-Frozen V4 scored **76.58/100 on Test14-hard** (272 scenarios) and **63.41/100 on InterPlan80** (80 scenarios). [Model, results, and reproduction instructions](results/v4/README.md)
+## How V4 chooses a trajectory
+
+V4 uses E-NDPNet to predict how nearby vehicles may respond to each candidate ego plan. When a stationary vehicle blocks the route, the planner can search for a detour. If the first search finds no path, V4 retries with a smaller clearance margin of 0.12 m. The resulting detour becomes a candidate alongside the planner’s other options. [Frozen V4 configuration](results/v4/freeze/config.json) · [Detour search](research/lattice_detour.py)
+
+When all feasible candidates make little progress, V4 still gives more progress credit to a candidate that travels farther along the route. This lets the planner distinguish a short advance from a standstill while also scoring factors such as time to collision. [Trajectory scoring](research/robust_ttc.py)
+
+The frozen planner completed all 352 reactive scenarios at seed 0. Target benchmark results informed configuration selection, including a 20-scenario InterPlan diagnostic covering crashed and parked vehicles. [Selection record](results/v4/freeze/selection.json)
+
+To rerun V4, use the frozen configuration with `research/launch.py`. To audit the published scores, use the per-scenario evidence archives and validation commands. [V4 reproduction and audit guide](results/v4/README.md)
+
+## Earlier RTV and RTV-G planners
 
 Research implementation of paper-based RAD-style candidate expansion with ego-conditioned traffic prediction. **This is not the official RAD implementation.** RTV and RTV-G retain PDM-based scoring and do **not** include the RAD paper's explicit Euclidean goal-distance term.
 
@@ -20,6 +30,7 @@ Scores and compliance metrics are percentages (0–100, higher is better). These
 
 | Planner | InterPlan 80 score | Test14-hard reactive score | Evaluation coverage |
 |---|---:|---:|---|
+| Frozen V4 + E-NDPNet | **63.41** | **76.58** | 80/80 and 272/272 |
 | RTV + E-NDPNet, 8s scoring | 62.12 | Not evaluated | 80/80 InterPlan |
 | RTV-G + E-NDPNet, 8s scoring | **62.69** | **68.54** | 80/80 and 272/272 |
 | Official PDM-Closed comparator | 41.68 | 75.19 | Matched local scenario sets |
