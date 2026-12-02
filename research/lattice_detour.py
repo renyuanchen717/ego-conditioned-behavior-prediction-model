@@ -1,0 +1,105 @@
+"""Experimental observed-obstacle detours; every reference still needs scoring."""
+import heapq
+import time
+import numpy as np
+import shapely
+from shapely.geometry import Point, Polygon
+from nuplan.common.actor_state.state_representation import StateSE2
+from tuplan_garage.planning.simulation.planner.pdm_planner.utils.pdm_path import PDMPath
+
+
+def search(base, ego, observation, max_expansions=20000, clearance=.3,
+           heuristic_weight=1., rejoin_after_blockers=None, prebuffer_maps=False):
+    began=time.perf_counter();vp=ego.car_footprint.vehicle_parameters
+    route=base._centerline;line=route.linestring;origin=ego.rear_axle.point.array
+    start_station=line.project(Point(*origin))
+    rejoin_distance=50.
+    if rejoin_after_blockers:
+        blocker_ids, rejoin_margin = rejoin_after_blockers
+        stations = [line.project(Point(*o.center.point.array))
+                    for o in observation.tracked_objects if o.track_token in blocker_ids]
+        if stations:
+            rejoin_distance = max(18., max(stations) - start_station + rejoin_margin)
+    goal_station=min(start_station+rejoin_distance,route.length-1)
+    goal=route.interpolate(np.array([goal_station]),as_array=True)[0]
+    road=shapely.union_all(base._drivable_area_map._geometries)
+    stationary=[o for o in observation.tracked_objects if o.tracked_object_type.name in ('TRAFFIC_CONE','BARRIER','GENERIC_OBJECT') or (o.tracked_object_type.name=='VEHICLE' and np.hypot(o.velocity.x,o.velocity.y)<.5)]
+    obstacles=shapely.union_all([o.box.geometry for o in stationary])
+    if prebuffer_maps:
+        road=road.buffer(-clearance)
+        obstacles=obstacles.buffer(clearance)
+    shapely.prepare(road);shapely.prepare(obstacles)
+    local=np.array([[vp.rear_axle_to_center+vp.length/2,vp.width/2],[vp.rear_axle_to_center+vp.length/2,-vp.width/2],[vp.rear_axle_to_center-vp.length/2,-vp.width/2],[vp.rear_axle_to_center-vp.length/2,vp.width/2]])
+    def footprint(pose):
+        x,y,h=pose;c,s=np.cos(h),np.sin(h)
+        box=Polygon(local@np.array([[c,s],[-s,c]])+np.array([x,y]))
+        return box if prebuffer_maps else box.buffer(clearance)
+    def key(pose):return (round((pose[0]-origin[0])/.5),round((pose[1]-origin[1])/.5),round((pose[2]%(2*np.pi))/(np.pi/18))%36)
+    def advance(pose,k,d):
+        x,y,h=pose
+        if abs(k)<1e-10:return (x+d*np.cos(h),y+d*np.sin(h),h)
+        return (x+(np.sin(h+k*d)-np.sin(h))/k,y+(-np.cos(h+k*d)+np.cos(h))/k,h+k*d)
+    def heuristic(pose):return max(0.,float(np.linalg.norm(np.array(pose[:2])-goal[:2]))-1.5)
+    start=tuple(ego.rear_axle.serialize());nodes=[(start,-1,0.)];queue=[(heuristic(start),0)];best={key(start):0.};found=None;expansions=0
+    while queue and expansions<max_expansions:
+        _,index=heapq.heappop(queue);pose,parent,cost=nodes[index]
+        if cost>best.get(key(pose),float('inf'))+1e-8:continue
+        expansions+=1;station=line.project(Point(*pose[:2]))
+        angle=np.arctan2(np.sin(pose[2]-goal[2]),np.cos(pose[2]-goal[2]))
+        if station>=goal_station-1 and np.linalg.norm(np.array(pose[:2])-goal[:2])<1.5 and abs(angle)<.5:
+            found=index;break
+        for curvature in (-.2,-.1,0.,.1,.2):
+            middle=advance(pose,curvature,.5);end=advance(pose,curvature,1.)
+            if np.linalg.norm(np.array(end[:2])-origin)>75:continue
+            boxes=[footprint(middle),footprint(end)]
+            if not all(shapely.covers(road,boxes)) or any(shapely.intersects(obstacles,boxes)):continue
+            new_cost=cost+1.+.15*abs(curvature);state_key=key(end)
+            if new_cost>=best.get(state_key,float('inf'))-1e-8:continue
+            best[state_key]=new_cost;nodes.append((end,index,new_cost));heapq.heappush(queue,(new_cost+heuristic_weight*heuristic(end),len(nodes)-1))
+    report=dict(found=found is not None,expansions=expansions,search_s=time.perf_counter()-began,clearance_m=clearance)
+    if rejoin_after_blockers:
+        report.update(rejoin_distance_m=rejoin_distance, heuristic_weight=heuristic_weight)
+    if found is None:return None,None,report
+    poses=[];chosen=found
+    while chosen!=-1:
+        pose,parent,_=nodes[chosen];poses.append(pose);chosen=parent
+    poses=np.array(poses[::-1]);end_station=line.project(Point(*poses[-1,:2]))
+    tail=route.interpolate(np.arange(end_station+1,min(end_station+85,route.length),1.),as_array=True)
+    if len(tail):poses=np.concatenate([poses,tail])
+    return PDMPath([StateSE2(*pose) for pose in poses]),goal[:2],report
+
+
+def references(planner, ego, observation, lights, state_size):
+    from rule_candidates import crosswise_blockers
+    b=planner.base
+    ids=crosswise_blockers(b,ego,observation,getattr(planner,'blockers',[]),lights,minimum_angle=-1. if planner.config.get('lattice_any_stationary') else .7)
+    cached=getattr(planner,'lattice_path',None);report=dict(active=False,blockers=ids)
+    if cached is not None and np.linalg.norm(ego.rear_axle.point.array-planner.lattice_goal)<3:
+        cached=None;planner.lattice_path=None
+    if cached is not None and cached.linestring.distance(Point(*ego.rear_axle.point.array))>2.5:
+        cached=None;planner.lattice_path=None
+    if cached is None and ids and ego.dynamic_car_state.speed<9 and b._iteration-getattr(planner,'lattice_last_search',-100)>=30:
+        planner.lattice_last_search=b._iteration
+        margin = planner.config.get('lattice_rejoin_margin')
+        options=dict(
+            heuristic_weight=planner.config.get('lattice_heuristic_weight', 1.),
+            rejoin_after_blockers=(set(ids), margin) if margin is not None else None,
+            prebuffer_maps=planner.config.get('lattice_prebuffer_maps', False))
+        cached,goal,diagnostic=search(b, ego, observation, **options)
+        fallback_clearance=planner.config.get('lattice_fallback_clearance')
+        if cached is None and fallback_clearance is not None:
+            assert 0 < fallback_clearance < .3
+            first_attempt=diagnostic
+            cached,goal,diagnostic=search(b, ego, observation, clearance=fallback_clearance, **options)
+            diagnostic.update(first_attempt=first_attempt, search_s=first_attempt['search_s']+diagnostic['search_s'])
+        planner.lattice_path=cached;planner.lattice_goal=goal;report.update(diagnostic)
+    if cached is None:return np.empty((0,81,state_size)),report
+    start=cached.linestring.project(Point(*ego.rear_axle.point.array));result=[]
+    for target_speed in (2.,3.):
+        velocity=float(ego.dynamic_car_state.speed);acceleration=float(ego.dynamic_car_state.rear_axle_acceleration_2d.x);progress=[start]
+        for _ in range(80):
+            desired=np.clip(target_speed-velocity,-2.,1.);acceleration+=np.clip(desired-acceleration,-.15,.15)
+            following=max(0.,velocity+.1*acceleration);progress.append(min(cached.length,progress[-1]+.05*(velocity+following)));velocity=following
+        reference=np.zeros((81,state_size));reference[:,:3]=cached.interpolate(np.array(progress),as_array=True);result.append(reference)
+    report.update(active=True,path_distance_m=float(cached.linestring.distance(Point(*ego.rear_axle.point.array))),remaining_path_m=float(cached.length-start))
+    return np.array(result),report

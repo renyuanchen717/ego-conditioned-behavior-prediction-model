@@ -1,0 +1,15 @@
+{
+  "ndpnet": {
+    "path": "external/weights/NDPNet.ckpt",
+    "source": "https://huggingface.co/Pahok/NDPNet/resolve/3227807d1630bc1b9d7f2757fe8ef854245a0e62/NDPNet.ckpt",
+    "sha256": "c437f3148045b6391a030104bf16005e2d41bee2bb208382fe44fed62413335a",
+    "bytes": 131497434
+  },
+  "m2i_relation": {
+    "path": "external/weights/m2i.relation.v2v/model_save/model.25.bin",
+    "source": "https://drive.usercontent.google.com/download?id=1Ln_zjQ3Nnv20-w906-BxILw7cfTMa3eb&export=download&confirm=t",
+    "archive_member": "m2i.relation.v2v/model_save/model.25.bin",
+    "sha256": "f8ee2780db3129b0fb1afeba98ece25955e262317633018a39fadcdea6039107",
+    "bytes": 125008547
+  }
+}

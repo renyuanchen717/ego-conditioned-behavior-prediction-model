@@ -1,0 +1,29 @@
+"""Optional minimum intersection area for TTC look-ahead, not direct collision scoring."""
+import copy
+import numpy as np
+import shapely
+from tuplan_garage.planning.simulation.planner.pdm_planner.scoring.pdm_scorer import PDMScorer
+
+class MinimumAreaMap:
+    def __init__(self,occupancy,minimum_area):
+        self.occupancy=occupancy;self.minimum_area=minimum_area
+    def __getattr__(self,name):return getattr(self.occupancy,name)
+    def __getitem__(self,key):return self.occupancy[key]
+    def query(self,geometry,predicate=None):
+        pairs=self.occupancy.query(geometry,predicate=predicate)
+        if predicate!='intersects' or len(pairs)==0 or pairs.shape[1]==0:return pairs
+        areas=shapely.area(shapely.intersection(np.asarray(geometry)[pairs[0]],self.occupancy._geometries[pairs[1]]))
+        return pairs[:,areas>=self.minimum_area]
+
+class ResearchScorer(PDMScorer):
+    def __init__(self,sampling,minimum_ttc_overlap_area=0.):
+        super().__init__(sampling);self.minimum_ttc_overlap_area=float(minimum_ttc_overlap_area)
+        assert self.minimum_ttc_overlap_area>=0
+    def _calculate_ttc(self):
+        if not self.minimum_ttc_overlap_area:return super()._calculate_ttc()
+        original=self._observation
+        temporary=copy.copy(original)
+        temporary._occupancy_maps=[MinimumAreaMap(o,self.minimum_ttc_overlap_area) for o in original._occupancy_maps]
+        self._observation=temporary
+        try:return super()._calculate_ttc()
+        finally:self._observation=original

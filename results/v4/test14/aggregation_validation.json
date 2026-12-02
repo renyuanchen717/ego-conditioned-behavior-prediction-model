@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "count": 272,
+  "official_grouped_score": 76.57939315140436,
+  "scenario_mean_score": 76.57939315140435,
+  "aggregator_class": "WeightedAverageMetricAggregator",
+  "scope": "Official grouping of official per-scenario scores; descriptive metric means use their recorded availability counts."
+}

@@ -1,0 +1,11 @@
+{
+  "steps": 40562,
+  "highest_score_violations": 0,
+  "tie_policy_violations": 0,
+  "emergency_overrides": 0,
+  "valid_forecast_target_steps": 39447,
+  "no_valid_forecast_target_steps": 1115,
+  "reactor_steps": 34119,
+  "examples": [],
+  "passed": true
+}

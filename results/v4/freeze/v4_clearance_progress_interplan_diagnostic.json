@@ -1,0 +1,440 @@
+{
+  "scope": "Target-informed matched diagnostic subset",
+  "baseline": "/scratch/11786/renyuanchen7/projects/ECP/outputs/research/final_v3_interplan80",
+  "diagnostic": "/scratch/11786/renyuanchen7/projects/ECP/outputs/research/v4_clearance_progress_interplan_diagnostic",
+  "coverage": {
+    "completed": 20,
+    "expected": 20,
+    "failures": []
+  },
+  "complete": true,
+  "groups": {
+    "all": {
+      "count": 20,
+      "baseline": 19.060057765341192,
+      "score": 35.828472271471156,
+      "mean_delta": 16.768414506129968,
+      "improved": 5,
+      "regressed": 2,
+      "zero_scores": 12
+    },
+    "baseline_positive": {
+      "count": 4,
+      "baseline": 95.30028882670595,
+      "score": 95.27996750531742,
+      "mean_delta": -0.020321321388529157,
+      "improved": 1,
+      "regressed": 2,
+      "zero_scores": 0
+    },
+    "avoid_crashed_cars": {
+      "count": 10,
+      "baseline": 18.949913207597938,
+      "score": 35.66424933360618,
+      "mean_delta": 16.71433612600824,
+      "improved": 2,
+      "regressed": 2,
+      "zero_scores": 6
+    },
+    "baseline_zero": {
+      "count": 16,
+      "baseline": 0.0,
+      "score": 20.965598463009595,
+      "mean_delta": 20.965598463009595,
+      "improved": 4,
+      "regressed": 0,
+      "zero_scores": 12
+    },
+    "overtake_parked_vehicle": {
+      "count": 10,
+      "baseline": 19.170202323084442,
+      "score": 35.99269520933614,
+      "mean_delta": 16.8224928862517,
+      "improved": 3,
+      "regressed": 0,
+      "zero_scores": 6
+    }
+  },
+  "cases": [
+    {
+      "token": "cd0e827efbe85a8f-s0",
+      "scenario_type": "avoid_crashed_cars",
+      "score": 99.76993716030475,
+      "baseline": 99.77798607221881,
+      "delta": -0.008048911914059431,
+      "metric_deltas": {
+        "no_ego_at_fault_collisions": 0.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": -0.03380543003903824,
+        "drivable_area_compliance": 0.0,
+        "driving_direction_compliance": 0.0,
+        "ego_is_comfortable": 0.0,
+        "ego_is_making_progress": 0.0,
+        "speed_limit_compliance": 0.0,
+        "lane_changes_to_goal": 0.0,
+        "ego_sorts_stopped_vehicle": 0.0
+      }
+    },
+    {
+      "token": "c710330e5114501c-s0",
+      "scenario_type": "avoid_crashed_cars",
+      "score": 0.0,
+      "baseline": 0.0,
+      "delta": 0.0,
+      "metric_deltas": {
+        "no_ego_at_fault_collisions": 0.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 0.0,
+        "drivable_area_compliance": 0.0,
+        "driving_direction_compliance": 0.0,
+        "ego_is_comfortable": 0.0,
+        "ego_is_making_progress": 0.0,
+        "speed_limit_compliance": 0.0,
+        "lane_changes_to_goal": 0.0,
+        "ego_sorts_stopped_vehicle": 0.0
+      }
+    },
+    {
+      "token": "c710330e5114501c-s1",
+      "scenario_type": "avoid_crashed_cars",
+      "score": 89.64367417445209,
+      "baseline": 89.72114600376058,
+      "delta": -0.07747182930849306,
+      "metric_deltas": {
+        "no_ego_at_fault_collisions": 0.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": -0.3253816830957206,
+        "drivable_area_compliance": 0.0,
+        "driving_direction_compliance": 0.0,
+        "ego_is_comfortable": 0.0,
+        "ego_is_making_progress": 0.0,
+        "speed_limit_compliance": 0.0,
+        "lane_changes_to_goal": 0.0,
+        "ego_sorts_stopped_vehicle": 0.0
+      }
+    },
+    {
+      "token": "c710330e5114501c-s2",
+      "scenario_type": "avoid_crashed_cars",
+      "score": 67.52640558635562,
+      "baseline": 0.0,
+      "delta": 67.52640558635562,
+      "metric_deltas": {
+        "no_ego_at_fault_collisions": 0.0,
+        "time_to_collision_within_bound": -100.0,
+        "ego_progress_along_expert_route": 60.27302501808425,
+        "drivable_area_compliance": 0.0,
+        "driving_direction_compliance": 0.0,
+        "ego_is_comfortable": 0.0,
+        "ego_is_making_progress": 100.0,
+        "speed_limit_compliance": 0.0,
+        "lane_changes_to_goal": 0.0,
+        "ego_sorts_stopped_vehicle": 100.0
+      }
+    },
+    {
+      "token": "cd0e827efbe85a8f-s2",
+      "scenario_type": "avoid_crashed_cars",
+      "score": 0.0,
+      "baseline": 0.0,
+      "delta": 0.0,
+      "metric_deltas": {
+        "no_ego_at_fault_collisions": 0.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 0.0,
+        "drivable_area_compliance": 0.0,
+        "driving_direction_compliance": 0.0,
+        "ego_is_comfortable": 0.0,
+        "ego_is_making_progress": 0.0,
+        "speed_limit_compliance": 0.0,
+        "lane_changes_to_goal": 0.0,
+        "ego_sorts_stopped_vehicle": 0.0
+      }
+    },
+    {
+      "token": "cd0e827efbe85a8f-s1",
+      "scenario_type": "avoid_crashed_cars",
+      "score": 0.0,
+      "baseline": 0.0,
+      "delta": 0.0,
+      "metric_deltas": {
+        "no_ego_at_fault_collisions": 0.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 0.0,
+        "drivable_area_compliance": 0.0,
+        "driving_direction_compliance": 0.0,
+        "ego_is_comfortable": 0.0,
+        "ego_is_making_progress": 0.0,
+        "speed_limit_compliance": 0.0,
+        "lane_changes_to_goal": 0.0,
+        "ego_sorts_stopped_vehicle": 0.0
+      }
+    },
+    {
+      "token": "948201ecfe2c560a-s1",
+      "scenario_type": "avoid_crashed_cars",
+      "score": 0.0,
+      "baseline": 0.0,
+      "delta": 0.0,
+      "metric_deltas": {
+        "no_ego_at_fault_collisions": 0.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 0.0,
+        "drivable_area_compliance": 0.0,
+        "driving_direction_compliance": 0.0,
+        "ego_is_comfortable": 0.0,
+        "ego_is_making_progress": 0.0,
+        "speed_limit_compliance": 0.0,
+        "lane_changes_to_goal": 0.0,
+        "ego_sorts_stopped_vehicle": 0.0
+      }
+    },
+    {
+      "token": "6dd2064204c654b7-s2",
+      "scenario_type": "avoid_crashed_cars",
+      "score": 0.0,
+      "baseline": 0.0,
+      "delta": 0.0,
+      "metric_deltas": {
+        "no_ego_at_fault_collisions": 0.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 0.0,
+        "drivable_area_compliance": 0.0,
+        "driving_direction_compliance": 0.0,
+        "ego_is_comfortable": 0.0,
+        "ego_is_making_progress": 0.0,
+        "speed_limit_compliance": 0.0,
+        "lane_changes_to_goal": 0.0,
+        "ego_sorts_stopped_vehicle": 0.0
+      }
+    },
+    {
+      "token": "6dd2064204c654b7-s1",
+      "scenario_type": "avoid_crashed_cars",
+      "score": 99.70247641494933,
+      "baseline": 0.0,
+      "delta": 99.70247641494933,
+      "metric_deltas": {
+        "no_ego_at_fault_collisions": 0.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 82.1513253648611,
+        "drivable_area_compliance": 0.0,
+        "driving_direction_compliance": 0.0,
+        "ego_is_comfortable": 0.0,
+        "ego_is_making_progress": 100.0,
+        "speed_limit_compliance": 0.0,
+        "lane_changes_to_goal": 0.0,
+        "ego_sorts_stopped_vehicle": 100.0
+      }
+    },
+    {
+      "token": "2d62c3139aa95007-s2",
+      "scenario_type": "avoid_crashed_cars",
+      "score": 0.0,
+      "baseline": 0.0,
+      "delta": 0.0,
+      "metric_deltas": {
+        "no_ego_at_fault_collisions": 0.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": -0.04484222652861902,
+        "drivable_area_compliance": 0.0,
+        "driving_direction_compliance": 0.0,
+        "ego_is_comfortable": 0.0,
+        "ego_is_making_progress": 0.0,
+        "speed_limit_compliance": 0.0,
+        "lane_changes_to_goal": 0.0,
+        "ego_sorts_stopped_vehicle": 0.0
+      }
+    },
+    {
+      "token": "2d62c3139aa95007-s0",
+      "scenario_type": "overtake_parked_vehicle",
+      "score": 0.0,
+      "baseline": 0.0,
+      "delta": 0.0,
+      "metric_deltas": {
+        "no_ego_at_fault_collisions": 0.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 0.0,
+        "drivable_area_compliance": 0.0,
+        "driving_direction_compliance": 0.0,
+        "ego_is_comfortable": 0.0,
+        "ego_is_making_progress": 0.0,
+        "speed_limit_compliance": 0.0,
+        "lane_changes_to_goal": 0.0,
+        "ego_sorts_stopped_vehicle": 0.0
+      }
+    },
+    {
+      "token": "2d62c3139aa95007-s1",
+      "scenario_type": "overtake_parked_vehicle",
+      "score": 0.0,
+      "baseline": 0.0,
+      "delta": 0.0,
+      "metric_deltas": {
+        "no_ego_at_fault_collisions": 0.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 0.0,
+        "drivable_area_compliance": 0.0,
+        "driving_direction_compliance": 0.0,
+        "ego_is_comfortable": 0.0,
+        "ego_is_making_progress": 0.0,
+        "speed_limit_compliance": 0.0,
+        "lane_changes_to_goal": 0.0,
+        "ego_sorts_stopped_vehicle": 0.0
+      }
+    },
+    {
+      "token": "2d62c3139aa95007-s12",
+      "scenario_type": "overtake_parked_vehicle",
+      "score": 73.75001727473351,
+      "baseline": 0.0,
+      "delta": 73.75001727473351,
+      "metric_deltas": {
+        "no_ego_at_fault_collisions": 0.0,
+        "time_to_collision_within_bound": -100.0,
+        "ego_progress_along_expert_route": 90.98165653419235,
+        "drivable_area_compliance": 0.0,
+        "driving_direction_compliance": 0.0,
+        "ego_is_comfortable": 0.0,
+        "ego_is_making_progress": 100.0,
+        "speed_limit_compliance": 0.0,
+        "lane_changes_to_goal": 0.0,
+        "ego_sorts_stopped_vehicle": 100.0
+      }
+    },
+    {
+      "token": "2d62c3139aa95007-s13",
+      "scenario_type": "overtake_parked_vehicle",
+      "score": 99.83006295944057,
+      "baseline": 99.82582750377213,
+      "delta": 0.004235455668435861,
+      "metric_deltas": {
+        "no_ego_at_fault_collisions": 0.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 0.017788913807436302,
+        "drivable_area_compliance": 0.0,
+        "driving_direction_compliance": 0.0,
+        "ego_is_comfortable": 0.0,
+        "ego_is_making_progress": 0.0,
+        "speed_limit_compliance": 0.0,
+        "lane_changes_to_goal": 0.0,
+        "ego_sorts_stopped_vehicle": 0.0
+      }
+    },
+    {
+      "token": "2d62c3139aa95007-s14",
+      "scenario_type": "overtake_parked_vehicle",
+      "score": 0.0,
+      "baseline": 0.0,
+      "delta": 0.0,
+      "metric_deltas": {
+        "no_ego_at_fault_collisions": 0.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 9.82751551958927e-06,
+        "drivable_area_compliance": 0.0,
+        "driving_direction_compliance": 0.0,
+        "ego_is_comfortable": 0.0,
+        "ego_is_making_progress": 0.0,
+        "speed_limit_compliance": 0.0,
+        "lane_changes_to_goal": 0.0,
+        "ego_sorts_stopped_vehicle": 0.0
+      }
+    },
+    {
+      "token": "9e7581ef72155c9f-s0",
+      "scenario_type": "overtake_parked_vehicle",
+      "score": 0.0,
+      "baseline": 0.0,
+      "delta": 0.0,
+      "metric_deltas": {
+        "no_ego_at_fault_collisions": 0.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 0.0,
+        "drivable_area_compliance": 0.0,
+        "driving_direction_compliance": 0.0,
+        "ego_is_comfortable": 0.0,
+        "ego_is_making_progress": 0.0,
+        "speed_limit_compliance": 0.0,
+        "lane_changes_to_goal": 0.0,
+        "ego_sorts_stopped_vehicle": 0.0
+      }
+    },
+    {
+      "token": "9e7581ef72155c9f-s1",
+      "scenario_type": "overtake_parked_vehicle",
+      "score": 94.47067613211505,
+      "baseline": 0.0,
+      "delta": 94.47067613211505,
+      "metric_deltas": {
+        "no_ego_at_fault_collisions": 0.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 70.82713108549869,
+        "drivable_area_compliance": 0.0,
+        "driving_direction_compliance": -50.0,
+        "ego_is_comfortable": 0.0,
+        "ego_is_making_progress": 100.0,
+        "speed_limit_compliance": 0.0,
+        "lane_changes_to_goal": 0.0,
+        "ego_sorts_stopped_vehicle": 100.0
+      }
+    },
+    {
+      "token": "168c4e592f1b5984-s2",
+      "scenario_type": "overtake_parked_vehicle",
+      "score": 0.0,
+      "baseline": 0.0,
+      "delta": 0.0,
+      "metric_deltas": {
+        "no_ego_at_fault_collisions": 0.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 0.0,
+        "drivable_area_compliance": 0.0,
+        "driving_direction_compliance": 0.0,
+        "ego_is_comfortable": 0.0,
+        "ego_is_making_progress": 0.0,
+        "speed_limit_compliance": 0.0,
+        "lane_changes_to_goal": 0.0,
+        "ego_sorts_stopped_vehicle": 0.0
+      }
+    },
+    {
+      "token": "168c4e592f1b5984-s0",
+      "scenario_type": "overtake_parked_vehicle",
+      "score": 0.0,
+      "baseline": 0.0,
+      "delta": 0.0,
+      "metric_deltas": {
+        "no_ego_at_fault_collisions": 0.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 0.0,
+        "drivable_area_compliance": 0.0,
+        "driving_direction_compliance": 0.0,
+        "ego_is_comfortable": 0.0,
+        "ego_is_making_progress": 0.0,
+        "speed_limit_compliance": 0.0,
+        "lane_changes_to_goal": 0.0,
+        "ego_sorts_stopped_vehicle": 0.0
+      }
+    },
+    {
+      "token": "168c4e592f1b5984-s1",
+      "scenario_type": "overtake_parked_vehicle",
+      "score": 91.87619572707229,
+      "baseline": 91.87619572707229,
+      "delta": 0.0,
+      "metric_deltas": {
+        "no_ego_at_fault_collisions": 0.0,
+        "time_to_collision_within_bound": 0.0,
+        "ego_progress_along_expert_route": 0.0,
+        "drivable_area_compliance": 0.0,
+        "driving_direction_compliance": 0.0,
+        "ego_is_comfortable": 0.0,
+        "ego_is_making_progress": 0.0,
+        "speed_limit_compliance": 0.0,
+        "lane_changes_to_goal": 0.0,
+        "ego_sorts_stopped_vehicle": 0.0
+      }
+    }
+  ]
+}

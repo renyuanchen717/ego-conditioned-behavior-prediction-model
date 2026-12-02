@@ -1,5 +1,7 @@
 # RTV / RTV-G with E-NDPNet
 
+Frozen V4 scored **76.58/100 on Test14-hard** (272 scenarios) and **63.41/100 on InterPlan80** (80 scenarios). [Model, results, and reproduction instructions](results/v4/README.md)
+
 Research implementation of paper-based RAD-style candidate expansion with ego-conditioned traffic prediction. **This is not the official RAD implementation.** RTV and RTV-G retain PDM-based scoring and do **not** include the RAD paper's explicit Euclidean goal-distance term.
 
 This repository replaces the earlier D_m2i / Flow Planner release. Earlier versions remain in Git history. No Flow Planner weights or candidates are needed here.

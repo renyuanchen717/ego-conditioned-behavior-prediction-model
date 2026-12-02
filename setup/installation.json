@@ -1,0 +1,32 @@
+{
+  "python": "3.11.8",
+  "architecture": "aarch64",
+  "torch": "2.6.0+cu126",
+  "cuda_build": "12.6",
+  "gpu_accessible_during_installation": false,
+  "source_revisions": {
+    "NDPNet": "814544e98171f2bd1e27e63f99aa4ba6794f05ab",
+    "M2I": "a0ac39245216c678cfd39dcbca6f121cc3d59da9",
+    "nuplan-devkit": "e9241677997dd86bfc0bcd44817ab04fe631405b",
+    "interPlan": "a85024a48935c92ec0d7c2a8cc2e583d01514469"
+  },
+  "compiled_wheels_sha256": {
+    "torch_cluster-1.6.3-cp311-cp311-linux_aarch64.whl": "e0f53419215dedb95c53edb382e531b3bcc234734042cc106b7aa20b9135892d",
+    "torch_scatter-2.1.2-cp311-cp311-linux_aarch64.whl": "eb92f7c79286b36d449f13480af15bbe0f58171d710edc73ed6c68b76fb22d20",
+    "torch_sparse-0.6.18-cp311-cp311-linux_aarch64.whl": "1606aec9aba7c841f86003722f9c5ed789a45f7a99fcf17c7fbc31e1c1bc050c",
+    "torch_spline_conv-1.2.2-cp311-cp311-linux_aarch64.whl": "fc7e3f48b7dbb51b2c1be54ea68253d7573f263cf494aa07c9e4c852dab420d7"
+  },
+  "cuda_architectures": "9.0+PTX",
+  "build_notes": [
+    "GCC 13.2 compiles CUDA 12.6 extensions; GCC 14.2 modules provide Python 3.11.8 and GDAL 3.11.3.",
+    "CUDA math-library headers supplied from the NVHPC math_libs directory.",
+    "PyG cluster/spline setup enables Ninja. Sparse already uses Ninja.",
+    "CUDA extensions include CPU kernels; duplicate CPU-only builds skipped for cluster/sparse/spline.",
+    "M2I utils_cython built in place using Cython 0.29.37 and NumPy 1.26.4."
+  ],
+  "not_installed": [
+    "nuPlan database and map datasets",
+    "Separate upstream raw-Waymo TensorFlow training/preprocessing stacks"
+  ],
+  "external_weights_manifest": "setup/weights.json"
+}
