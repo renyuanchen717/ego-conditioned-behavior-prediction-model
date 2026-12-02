@@ -1,0 +1,31 @@
+{
+  "train": {
+    "samples": 59307,
+    "unique_root_scenes": 10720,
+    "reactor_target_instances": 124669,
+    "zero_reactor_samples": 0,
+    "augmentation_counts": {
+      "none": 8235,
+      "influencer_as_ego": 51072
+    },
+    "manifest_sha256": "0e9e3ffa4880e0185f0196ea1246824d92a20643925f162ec5caafd0ad195c1d",
+    "source_manifest_sha256": "d3896c7f4cf4e7bb1cb5bb86a2922ff996230dce7964aff02b003b397bf0bf21"
+  },
+  "val": {
+    "samples": 7776,
+    "unique_root_scenes": 7776,
+    "reactor_target_instances": 5278,
+    "zero_reactor_samples": 4008,
+    "augmentation_counts": {
+      "none": 7776
+    },
+    "manifest_sha256": "56e2edb2d8c486bf811a80b4b94cb285c68c1cd2611c4222a3d84e77e35a126b",
+    "source_manifest_sha256": "add5830b0f9f201d62cb07b35a01b7349ee63e9947cf6405eaa9f7321990be86"
+  },
+  "scene_overlap": 0,
+  "contains_trajectories": false,
+  "contains_maps": false,
+  "contains_features": false,
+  "labels_method": "Local M2I-style geometry annotations, not official learned M2I predictions",
+  "full_session_disjointness_proven": false
+}

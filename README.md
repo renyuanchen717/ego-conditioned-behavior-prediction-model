@@ -73,3 +73,7 @@ Read [MODEL.md](docs/MODEL.md), [TRAINING.md](docs/TRAINING.md), and [REPRODUCIB
 ## Attribution
 
 Built on NDPNet, M2I, PDM-Closed / tuPlan Garage, nuPlan and InterPlan, with RAD-inspired candidates. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Project-authored code and checkpoints have no newly selected open-source license; public availability does not grant unrestricted reuse. Third-party components retain their own licenses.
+
+## E-NDPNet training and validation data
+
+See [the ERD-6 dataset documentation](datasets/erd6/README.md) for exact split manifests (59,307 training / 7,776 validation), role augmentation, reactor labels, audits and licensed native-data reconstruction. Raw WOMD data and feature caches are not publicly redistributed.
