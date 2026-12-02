@@ -1,0 +1,19 @@
+{
+  "name": "VE-hybrid",
+  "source_hashes": {
+    "bootstrap.py": "f8c8091f0cef3378da04598666b435c710558a8912d2e3415a79745508e91389",
+    "launch.py": "ac2d64fda1ae6b8a79e393f3e9e90184b2d5eb5ff704838058339b85662d92ff",
+    "planner.py": "d4848a61311c03dad0a8e76f9edb37ac540a71e78e1d7c111ebeeeaea5d465e9",
+    "run.py": "e9a79871385f73fa4455d77d67e89672c5739a2f067c2b89d6c39db3968583f8",
+    "ve_predictor.py": "98b5d7c2021439dbee6918bff6a3c5384d1294d4918dfad08f582a84f7ccb1d5"
+  },
+  "manifest_hash": "0a76ebfbabe1e4084849ca1c7c55a58b2721e5f5bd63bde7b3dca49312b3ec90",
+  "backend_sha256": "7f431a63ea7c2011c05a977a514cd685bbd1929f1e8480dc17265ebe5c6158b6",
+  "upstream_commit": "1bad54337e05f6e39c0227f7257b430d62ca3b38",
+  "benchmark": "default_interplan_benchmark",
+  "total": 80,
+  "tree_prior": "Frozen NDPNet K6",
+  "conditional_prediction": "M2I routed ERD6/native NDPNet K6",
+  "scoring": "official crossScenarioEvaluationBatch, 21 points at 0.2s",
+  "candidate_horizon_seconds": 8
+}

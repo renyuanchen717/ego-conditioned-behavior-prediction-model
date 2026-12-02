@@ -1,0 +1,364 @@
+{
+  "syntax_pass": true,
+  "input_helper_ast_equal": true,
+  "clean_machine_runtime_tested": false,
+  "upstream_commit": "1bad54337e05f6e39c0227f7257b430d62ca3b38",
+  "original_copies": [
+    {
+      "path": "planners/ve_hybrid/source/src/collision/STRtree.cpp",
+      "sha256": "1132cb82a39eb5be5d18de7fe7cb8a719323c08b0739fe5afdd1af5ca4c37494"
+    },
+    {
+      "path": "planners/ve_hybrid/source/src/core/net_belief.cpp",
+      "sha256": "e6803ba709e930a9f4d6214776711d37ed7264ac2d53f17f35b7b67fcda5157b"
+    },
+    {
+      "path": "planners/ve_hybrid/source/src/core/state.cpp",
+      "sha256": "b0a7491e1de59ce6d05277ca53c5d7c1b2b1570b2ee8acc79c9bc8806ea29c09"
+    },
+    {
+      "path": "planners/ve_hybrid/source/src/planning/context_qmdp.cpp",
+      "sha256": "f513a55b2eb92d2a16c5b5dbad5b0350154d52b0af4646d967540edb18056a28"
+    },
+    {
+      "path": "planners/ve_hybrid/source/src/planning/dynamic_soa_pool.hpp",
+      "sha256": "8fdc0563322f9a6546940c7d9584ba50f1d8506c88fef273a15788bff337b861"
+    },
+    {
+      "path": "planners/ve_hybrid/source/src/planning/qmdp_trajectory_planner.cpp",
+      "sha256": "a13ae5cc1b335a4547428c161cd8768af005f070093fd3d6b8a235f95ba06532"
+    },
+    {
+      "path": "planners/ve_hybrid/source/src/planning/reward_functions.cpp",
+      "sha256": "305ba5df451065e3fa5cda67da748090f92e5d37289b92b87b5358aad2a65030"
+    },
+    {
+      "path": "planners/ve_hybrid/source/src/planning/tracker.cpp",
+      "sha256": "0ad418c61680c1619cd880639a100f8d51873a8a64fb586c63c2f9ebd6ce3049"
+    },
+    {
+      "path": "planners/ve_hybrid/source/src/planning/trajectory_optimization.cpp",
+      "sha256": "599de44bd1dd28bd906bf97504af0485ae10894dc1d926fb5daa380f5dea725b"
+    },
+    {
+      "path": "planners/ve_hybrid/source/src/planning/vec_qmdp_ad.cpp",
+      "sha256": "7450ed2bd2b73a9e7cbb92f1a04a9fc6bbc60de072734b98d70aa3582c865918"
+    },
+    {
+      "path": "planners/ve_hybrid/source/src/planning/vec_qmdp_closed_planner.cpp",
+      "sha256": "720a351be6382329a66f7c0b5eee3efe353b180f5fbf390acc37afcbbb9893d2"
+    },
+    {
+      "path": "planners/ve_hybrid/source/src/planning/vec_qmdp_dynamic.cpp",
+      "sha256": "399eac0d9358721184302fb410b98d854facdcdbfdc61593468945117b5c96cb"
+    },
+    {
+      "path": "planners/ve_hybrid/source/src/planning/vec_qmdp_static.cpp",
+      "sha256": "8c265e4905b1311e2400abc86fb0b1cfd611aa1cb035f64f8fc05c568453758a"
+    },
+    {
+      "path": "planners/ve_hybrid/source/src/utils/geometry_utils.cpp",
+      "sha256": "dd29a119af3c6395dd503c901cd874dbdf3b77774b14ac5052d2d23f7802c88a"
+    },
+    {
+      "path": "planners/ve_hybrid/source/src/utils/global_utils.cpp",
+      "sha256": "4289a9002a57ac3fb3ce146b173c898cf25f96f82f8735ff4ecdaee9f7681cf7"
+    },
+    {
+      "path": "planners/ve_hybrid/source/src/utils/map_utils.cpp",
+      "sha256": "e065f05233136d4beb25c88bb60adc5d4e72ac18c6627bc8cb8ae9880a85df9b"
+    },
+    {
+      "path": "planners/ve_hybrid/source/src/utils/math_utils.cpp",
+      "sha256": "f7f2aa77ee912494050af09d09a9e2c2961c8c44b97671f20479cd7af9a29502"
+    },
+    {
+      "path": "planners/ve_hybrid/source/src/utils/occupancy_map.cpp",
+      "sha256": "a214eafb43d01e4c82d5a2685998713ccc39abbde50c75977bc4ae44264868e3"
+    },
+    {
+      "path": "planners/ve_hybrid/source/src/utils/params.cpp",
+      "sha256": "e3d52d00bf951e9b0eeb5a4f4f03ed58e65d272cb072f98f38f731c34429b8d3"
+    },
+    {
+      "path": "planners/ve_hybrid/source/src/utils/path_utils.cpp",
+      "sha256": "7e05aa1ec21a1605bc35c7ab91fb57d028a87f0e1d60621afb6909e759175f54"
+    },
+    {
+      "path": "planners/ve_hybrid/source/include/collision/STRtree.hpp",
+      "sha256": "d114b2d5a8211638d47599a2464dfb8a0c4d1db89b1a5387182952d219bb9ebd"
+    },
+    {
+      "path": "planners/ve_hybrid/source/include/core/net_belief.hpp",
+      "sha256": "7208bd3312279587c38ac5dcfad384cfefbc684f027526eeff31b535a7c7f2a3"
+    },
+    {
+      "path": "planners/ve_hybrid/source/include/core/state.hpp",
+      "sha256": "d47826c8a8db24654728f3c225fc25e763a3006a8b3c1d215a4997971e470766"
+    },
+    {
+      "path": "planners/ve_hybrid/source/include/planning/context_qmdp.hpp",
+      "sha256": "948339037e2f0b60b3983e633b0db32f81d8de5e6b39e26d0877091a32a1b447"
+    },
+    {
+      "path": "planners/ve_hybrid/source/include/planning/qmdp_trajectory_planner.hpp",
+      "sha256": "5dbc793f7d13333a3119a8fee3bb9113d59cf7b0279d57ac21ee88be67c7ebc0"
+    },
+    {
+      "path": "planners/ve_hybrid/source/include/planning/reward_functions.hpp",
+      "sha256": "d8429d83c23016c6fb7135dac0cb64ef7e88cbf74447bd473cbca564e7e6bd76"
+    },
+    {
+      "path": "planners/ve_hybrid/source/include/planning/tracker.hpp",
+      "sha256": "d86147bc25786821fe2c2a05123727c1f85e583af19fac61f4c8c0c4b58768cf"
+    },
+    {
+      "path": "planners/ve_hybrid/source/include/planning/trajectory_optimization.hpp",
+      "sha256": "f2447005631f4dfac09e8ef03179901b409fd283b513e21b3fef13b1bb61920d"
+    },
+    {
+      "path": "planners/ve_hybrid/source/include/planning/vec_qmdp_ad.hpp",
+      "sha256": "b59ff9cb57b44ab3d96ee16251395dbf6d474bb111eb646b160e1a2b24cf1445"
+    },
+    {
+      "path": "planners/ve_hybrid/source/include/planning/vec_qmdp_closed_planner.hpp",
+      "sha256": "e10063537aedc3afa0c1aa7b8b7b4dea2e3f44a7306d9bf59c58eee763852539"
+    },
+    {
+      "path": "planners/ve_hybrid/source/include/planning/vec_qmdp_dynamic.hpp",
+      "sha256": "45d6438780f0e7b87e398aaafda24514c936bed639bbd3770c1d5d184e8888e2"
+    },
+    {
+      "path": "planners/ve_hybrid/source/include/planning/vec_qmdp_static.hpp",
+      "sha256": "aeff4b18b4a4d8252df701b34f79a43664d6bb9248793617d61e48b49669b461"
+    },
+    {
+      "path": "planners/ve_hybrid/source/include/utils/aligned_allocator.hpp",
+      "sha256": "181c895a9d53b7a7ba13826d2fb5cb3c262961ce9bb3824a0ea588c2db3f4041"
+    },
+    {
+      "path": "planners/ve_hybrid/source/include/utils/geometry_utils.hpp",
+      "sha256": "5508e14dbabfba06ac099b3ed5099c0308196d676037a2acf19d6c51627320dc"
+    },
+    {
+      "path": "planners/ve_hybrid/source/include/utils/global_utils.hpp",
+      "sha256": "393dcb4c33b91d5990b90d68f93ce8d7c2d1bfde58d61fb99d666080073a0fdc"
+    },
+    {
+      "path": "planners/ve_hybrid/source/include/utils/map_utils.hpp",
+      "sha256": "410ddc01ca26fb34c47a6dbe41767ebfd23160a16b7ebe0cb78530a0f36da52d"
+    },
+    {
+      "path": "planners/ve_hybrid/source/include/utils/math_utils.hpp",
+      "sha256": "a3d16888763dcd4d01d005f9c0f27ac6d722005adfa53b463c0b507bd7238912"
+    },
+    {
+      "path": "planners/ve_hybrid/source/include/utils/occupancy_map.hpp",
+      "sha256": "e7a6d6c9856427168eafe8a8904fec11fef911cc0c688b79f6b51acb2b84b20f"
+    },
+    {
+      "path": "planners/ve_hybrid/source/include/utils/params.hpp",
+      "sha256": "03e5260c1e4ffe49ca9d22819e1653d4425d2241c2009fac257fc28379c3fb33"
+    },
+    {
+      "path": "planners/ve_hybrid/source/include/utils/path_utils.hpp",
+      "sha256": "f55694a27f0362bd902f575955218e953154821348e7fdd5ceea2af8ffc6d100"
+    },
+    {
+      "path": "planners/ve_hybrid/source/python_planner/vec_qmdp_planner_module.py",
+      "sha256": "a13a3287a7daa9ad042c07c0add0227c418edb6b2d59ba1a379f34d01e4f8399"
+    },
+    {
+      "path": "planners/ve_hybrid/source/python_planner/__init__.py",
+      "sha256": "262cfdfdc72876eae7151b1589ae72d0aadb14e08535f2c75d2085481e848504"
+    },
+    {
+      "path": "planners/ve_hybrid/source/python_planner/scripts/config/common/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "planners/ve_hybrid/source/python_planner/scripts/config/common/scenario_filter/test14_random.yaml",
+      "sha256": "70ac76c5411d93aa081548b1d480e064bf9b33dc6513c60d7ada37f5687a601e"
+    },
+    {
+      "path": "planners/ve_hybrid/source/python_planner/scripts/config/common/scenario_filter/test_hard.yaml",
+      "sha256": "ebbc7b61fda5c83cb784b53aec964b4d26a4ad167d6963e24559ff68968ac038"
+    },
+    {
+      "path": "planners/ve_hybrid/source/python_planner/scripts/config/common/scenario_filter/val14_split.yaml",
+      "sha256": "0f9f1f0d063749add1432475f5c0cda8ec6bef1477492ceca964d5bd005c4dc4"
+    },
+    {
+      "path": "planners/ve_hybrid/source/python_planner/scripts/config/simulation/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "planners/ve_hybrid/source/python_planner/scripts/config/simulation/planner/vec_qmdp_planner.yaml",
+      "sha256": "d6c0c24ec8e0630f602f1955c9ad4b5c87e7c59c74ca2c7757975de41ce5c649"
+    },
+    {
+      "path": "planners/ve_hybrid/source/python_planner/utils/agent_info.py",
+      "sha256": "785e4e04b611c0f0623469ac37a9e0578bc145208b2437f1acd672e8aec3a9cd"
+    },
+    {
+      "path": "planners/ve_hybrid/source/python_planner/utils/bfs_roadblock.py",
+      "sha256": "31b4dbd0cba056997d41c73d0f6e57abf35cad70d65b61d071d8701ae1bee15c"
+    },
+    {
+      "path": "planners/ve_hybrid/source/python_planner/utils/map_utils_py.py",
+      "sha256": "ee27823d7bba1c85102b2bb3042a67705ddfef501de7280a35ff75a1050864dd"
+    },
+    {
+      "path": "planners/ve_hybrid/source/python_planner/utils/math_utils.py",
+      "sha256": "a8a8360a6ca433680c392e95eeb398cb3e75f0ac48642460b4ebcbcd788fa8fd"
+    },
+    {
+      "path": "planners/ve_hybrid/source/python_planner/utils/route_utils.py",
+      "sha256": "0a3cb244ee4e86157473759f977985547f28b617b43da57d3914886c7317da09"
+    },
+    {
+      "path": "planners/ve_hybrid/source/python_planner/utils/__init__.py",
+      "sha256": "19fb613e3944177e460939dee1e2e1a1a38680f961387029d608dfbdba542e21"
+    },
+    {
+      "path": "planners/ve_hybrid/source/CMakeLists.txt",
+      "sha256": "01168433ea0c3b6fda6aa0dcee604bee4982b4d6b1924903b46f68e03a273ecf"
+    },
+    {
+      "path": "planners/ve_hybrid/source/LICENSE",
+      "sha256": "b980dc38c338c93cea371f61e257a51211251285ee4fbfb00980cf530fd8c90c"
+    },
+    {
+      "path": "planners/ve_hybrid/source/requirements.txt",
+      "sha256": "07ad07ed60abe918ddb46941185c178a0121cefcb9ea770c7af2e3c96cd0049a"
+    },
+    {
+      "path": "planners/ve_hybrid/evaluated_snapshot/runtime/bootstrap.py",
+      "sha256": "f8c8091f0cef3378da04598666b435c710558a8912d2e3415a79745508e91389"
+    },
+    {
+      "path": "planners/ve_hybrid/evaluated_snapshot/runtime/check_import.py",
+      "sha256": "79014d739861129cc7f28bc1923881981a8d317d211c6912ec7da04d3066f71a"
+    },
+    {
+      "path": "planners/ve_hybrid/evaluated_snapshot/runtime/integration_check.py",
+      "sha256": "c38d44e57c2093b76062b5fc19961f7b8a00b7302ed71f3ebdc26cf9a3b31f1e"
+    },
+    {
+      "path": "planners/ve_hybrid/evaluated_snapshot/runtime/launch.py",
+      "sha256": "1bdc030012ebd86401ccfad092e4f2d83112af14acf4a50ac74347588eda6b4c"
+    },
+    {
+      "path": "planners/ve_hybrid/evaluated_snapshot/runtime/planner.py",
+      "sha256": "d4848a61311c03dad0a8e76f9edb37ac540a71e78e1d7c111ebeeeaea5d465e9"
+    },
+    {
+      "path": "planners/ve_hybrid/evaluated_snapshot/runtime/prediction_check.py",
+      "sha256": "7bf7e921d2dbcdccb54731c24b6033e29ad5e9a108b5edf640b05eda71b6deec"
+    },
+    {
+      "path": "planners/ve_hybrid/evaluated_snapshot/runtime/run.py",
+      "sha256": "5f3d1a6e6ce3a9d537405f88e2d1ed826708a6fd76b400aeabdd7438432f3133"
+    },
+    {
+      "path": "planners/ve_hybrid/evaluated_snapshot/runtime/ve_predictor.py",
+      "sha256": "98b5d7c2021439dbee6918bff6a3c5384d1294d4918dfad08f582a84f7ccb1d5"
+    },
+    {
+      "path": "planners/ve_hybrid/evaluated_snapshot/runtime_interplan80/bootstrap.py",
+      "sha256": "f8c8091f0cef3378da04598666b435c710558a8912d2e3415a79745508e91389"
+    },
+    {
+      "path": "planners/ve_hybrid/evaluated_snapshot/runtime_interplan80/launch.py",
+      "sha256": "ac2d64fda1ae6b8a79e393f3e9e90184b2d5eb5ff704838058339b85662d92ff"
+    },
+    {
+      "path": "planners/ve_hybrid/evaluated_snapshot/runtime_interplan80/planner.py",
+      "sha256": "1af8c6af5add96c72c676471d303c26e624aa0711c02d7b48d0116cd76cf0de6"
+    },
+    {
+      "path": "planners/ve_hybrid/evaluated_snapshot/runtime_interplan80/run.py",
+      "sha256": "e9a79871385f73fa4455d77d67e89672c5739a2f067c2b89d6c39db3968583f8"
+    },
+    {
+      "path": "planners/ve_hybrid/evaluated_snapshot/runtime_interplan80/ve_predictor.py",
+      "sha256": "98b5d7c2021439dbee6918bff6a3c5384d1294d4918dfad08f582a84f7ccb1d5"
+    },
+    {
+      "path": "planners/ve_hybrid/evaluated_snapshot/build.sh",
+      "sha256": "d27d94dfcea4eea562ff56ce6ddb2549f477ef086f3379577be37caa6a1ad6b5"
+    },
+    {
+      "path": "planners/ve_hybrid/evaluated_snapshot/build_backend.sh",
+      "sha256": "5d920cd0a0ac0a48e878bc9f9cc6601e5beee63c5c5827b959c95049da847a17"
+    },
+    {
+      "path": "planners/ve_hybrid/evaluated_snapshot/build_geos_native.sh",
+      "sha256": "ebe631e0f05d58c6824771b8aa13c398ac36deac3f1ba0943fcd4fadfcf8ab4a"
+    },
+    {
+      "path": "planners/ve_hybrid/evaluated_snapshot/report.py",
+      "sha256": "e6993bc02985e545ffc57883ab2debdc93d1a1a2d1f2310d14c43d4f83b9ac5e"
+    },
+    {
+      "path": "planners/ve_hybrid/evaluated_snapshot/report_interplan80.py",
+      "sha256": "747f230dbcf830cfea7a50dbaaf1376d1140d2f82de4f915b53931b9b9dd2270"
+    },
+    {
+      "path": "results/ve_hybrid/test14hard_reactive/latest_comparison.json",
+      "sha256": "622449a63c5d300217a9209de2b6db023b7bb18c75f1fac36633307836c18eca"
+    },
+    {
+      "path": "results/ve_hybrid/test14hard_reactive/protocol.json",
+      "sha256": "7d3156d5d7b8796648e40cb216a2e62a39a62d260a0ba6422fb97d2712e1eb69"
+    },
+    {
+      "path": "results/ve_hybrid/test14hard_reactive/scenario_manifest.json",
+      "sha256": "0fcc763cb32617471fcbe86b626e2941f00071a4ddab0338410de5acd49156e2"
+    },
+    {
+      "path": "results/ve_hybrid/test14hard_reactive/launch_finished.json",
+      "sha256": "8a93f7f7646885d80da619ad917c28572d5a85b0e66218a5fabed1e368b7e85f"
+    },
+    {
+      "path": "results/ve_hybrid/interplan80/latest_comparison.json",
+      "sha256": "85f13ed9e89bb0c1b2f32348e6bc4157759ce63351d0c664c204ca0e0fdf2b20"
+    },
+    {
+      "path": "results/ve_hybrid/interplan80/protocol.json",
+      "sha256": "cbf92ea90f5421259aa0d4dfe4f183023ca2cd0efc419cc0cab2560e5211dd91"
+    },
+    {
+      "path": "results/ve_hybrid/interplan80/scenario_manifest.json",
+      "sha256": "0e9392b1ea17cdb83838808e9a328d9b0d6c4215293d518d3af9f08121864d10"
+    },
+    {
+      "path": "results/ve_hybrid/interplan80/launch_finished.json",
+      "sha256": "853dee04b967a96aec6951b33059ef364b54498d29b5e578ef14aa30d141992c"
+    },
+    {
+      "path": "planners/ve_hybrid/checks/heartbeat.json",
+      "sha256": "0fcd88e2b7551460cdece965d3489c2eae84a3b5f8437f5e2913a5ad69d418b7"
+    },
+    {
+      "path": "planners/ve_hybrid/checks/integration.json",
+      "sha256": "731bccf41bbcd0cfea1aef24d98a3491aab0b833e4d5900822436db1c0ec6d56"
+    },
+    {
+      "path": "planners/ve_hybrid/checks/integration_audit.json",
+      "sha256": "f2e28525a91566563ad79e8fec8455ea4900ee595299b3ab00689a8a6da80cc2"
+    },
+    {
+      "path": "planners/ve_hybrid/checks/integration_dynamic.json",
+      "sha256": "9a84bcb6ad38900ab30848861288da5c55a20838ac30f9c704df4e2fc0e82199"
+    },
+    {
+      "path": "planners/ve_hybrid/runtime/planner.py",
+      "sha256": "d4848a61311c03dad0a8e76f9edb37ac540a71e78e1d7c111ebeeeaea5d465e9"
+    },
+    {
+      "path": "planners/ve_hybrid/runtime/ve_predictor.py",
+      "sha256": "98b5d7c2021439dbee6918bff6a3c5384d1294d4918dfad08f582a84f7ccb1d5"
+    }
+  ]
+}

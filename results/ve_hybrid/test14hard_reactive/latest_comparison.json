@@ -1,0 +1,30 @@
+{
+  "completed": {
+    "VE-hybrid": 272,
+    "RTV-G": 272,
+    "PDM-Closed": 272
+  },
+  "matched": {
+    "count": 272,
+    "metrics": {
+      "VE-hybrid": {
+        "score": 84.2653196108151,
+        "no_ego_at_fault_collisions": 98.71323529411765,
+        "time_to_collision_within_bound": 83.82352941176471,
+        "ego_progress_along_expert_route": 80.71371471778178
+      },
+      "RTV-G": {
+        "score": 68.53772798236655,
+        "no_ego_at_fault_collisions": 96.32352941176471,
+        "time_to_collision_within_bound": 80.51470588235294,
+        "ego_progress_along_expert_route": 75.18156753201188
+      },
+      "PDM-Closed": {
+        "score": 75.18777899995499,
+        "no_ego_at_fault_collisions": 95.22058823529412,
+        "time_to_collision_within_bound": 84.19117647058823,
+        "ego_progress_along_expert_route": 75.47842269827764
+      }
+    }
+  }
+}

@@ -77,3 +77,9 @@ Built on NDPNet, M2I, PDM-Closed / tuPlan Garage, nuPlan and InterPlan, with RAD
 ## E-NDPNet training and validation data
 
 See [the ERD-6 dataset documentation](datasets/erd6/README.md) for exact split manifests (59,307 training / 7,776 validation), role augmentation, reactor labels, audits and licensed native-data reconstruction. Raw WOMD data and feature caches are not publicly redistributed.
+
+
+## VE-hybrid: Vec-QMDP + E-NDPNet
+
+See [VE-hybrid implementation and reproduction notes](planners/ve_hybrid/README.md) and [completed evaluation results](results/ve_hybrid).
+The release includes the modified Vec-QMDP core, candidate-conditioned E-NDPNet bridge, evaluated script snapshots, protocols and final matched metrics for 272 Test14-hard reactive and 80 InterPlan scenarios. Existing RTV/RTV-G/E-NDPNet files remain unchanged. Raw datasets and compiled binaries are excluded.

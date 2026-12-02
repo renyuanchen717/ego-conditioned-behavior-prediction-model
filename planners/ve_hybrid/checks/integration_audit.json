@@ -1,0 +1,25 @@
+{
+  "backend_compiled": true,
+  "upstream_commit": "1bad54337e05f6e39c0227f7257b430d62ca3b38",
+  "reward_and_tree_source_diff_check_passed": true,
+  "adapter_numeric_checks": [
+    "64-byte alignment",
+    "float32 contiguous layout",
+    "probability normalization",
+    "0.2s prediction sampling",
+    "target-local rotation",
+    "scene-origin translation"
+  ],
+  "static_check": {
+    "passed": true,
+    "scenario": "003445cf99235331"
+  },
+  "dynamic_check": {
+    "scenario": "0d3490827eb45df7",
+    "passed": true,
+    "cold_step_seconds": 11.488540884000031,
+    "conditional_batches": 8
+  },
+  "full_smoke_status": "passed: both complete runs, logs and metrics verified",
+  "evaluation_scope": "272 Test14-hard reactive scenarios"
+}

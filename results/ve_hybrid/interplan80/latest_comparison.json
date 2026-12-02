@@ -1,0 +1,110 @@
+{
+  "completed": {
+    "VE-hybrid": 80,
+    "RTV-G": 80,
+    "PDM-Closed": 80,
+    "Flow Planner": 77
+  },
+  "matched": {
+    "count": 77,
+    "metrics": {
+      "VE-hybrid": {
+        "score": 47.964276163465655,
+        "no_ego_at_fault_collisions": 97.40259740259741,
+        "time_to_collision_within_bound": 94.8051948051948,
+        "ego_progress_along_expert_route": 60.80067996473992,
+        "drivable_area_compliance": 83.11688311688312,
+        "speed_limit_compliance": 100.0
+      },
+      "RTV-G": {
+        "score": 65.12734938122709,
+        "no_ego_at_fault_collisions": 98.7012987012987,
+        "time_to_collision_within_bound": 71.42857142857143,
+        "ego_progress_along_expert_route": 57.82111642078983,
+        "drivable_area_compliance": 93.5064935064935,
+        "speed_limit_compliance": 100.0
+      },
+      "PDM-Closed": {
+        "score": 43.29980886825577,
+        "no_ego_at_fault_collisions": 90.9090909090909,
+        "time_to_collision_within_bound": 89.6103896103896,
+        "ego_progress_along_expert_route": 46.139634544855376,
+        "drivable_area_compliance": 100.0,
+        "speed_limit_compliance": 100.0
+      },
+      "Flow Planner": {
+        "score": 38.79697785942973,
+        "no_ego_at_fault_collisions": 68.83116883116884,
+        "time_to_collision_within_bound": 66.23376623376623,
+        "ego_progress_along_expert_route": 61.97008580893182,
+        "drivable_area_compliance": 87.01298701298701,
+        "speed_limit_compliance": 100.0
+      }
+    }
+  },
+  "matched_by_baseline": {
+    "PDM-Closed": {
+      "count": 80,
+      "metrics": {
+        "VE-hybrid": {
+          "score": 46.9165794379651,
+          "no_ego_at_fault_collisions": 96.25,
+          "time_to_collision_within_bound": 93.75,
+          "ego_progress_along_expert_route": 60.49877183055848,
+          "drivable_area_compliance": 81.25,
+          "speed_limit_compliance": 99.99114032678989
+        },
+        "PDM-Closed": {
+          "score": 41.676066035696174,
+          "no_ego_at_fault_collisions": 91.25,
+          "time_to_collision_within_bound": 90.0,
+          "ego_progress_along_expert_route": 44.90602380470173,
+          "drivable_area_compliance": 100.0,
+          "speed_limit_compliance": 100.0
+        }
+      }
+    },
+    "RTV-G": {
+      "count": 80,
+      "metrics": {
+        "VE-hybrid": {
+          "score": 46.9165794379651,
+          "no_ego_at_fault_collisions": 96.25,
+          "time_to_collision_within_bound": 93.75,
+          "ego_progress_along_expert_route": 60.49877183055848,
+          "drivable_area_compliance": 81.25,
+          "speed_limit_compliance": 99.99114032678989
+        },
+        "RTV-G": {
+          "score": 62.68507377943108,
+          "no_ego_at_fault_collisions": 98.75,
+          "time_to_collision_within_bound": 72.5,
+          "ego_progress_along_expert_route": 56.24041488800342,
+          "drivable_area_compliance": 93.75,
+          "speed_limit_compliance": 100.0
+        }
+      }
+    },
+    "Flow Planner": {
+      "count": 77,
+      "metrics": {
+        "VE-hybrid": {
+          "score": 47.964276163465655,
+          "no_ego_at_fault_collisions": 97.40259740259741,
+          "time_to_collision_within_bound": 94.8051948051948,
+          "ego_progress_along_expert_route": 60.80067996473992,
+          "drivable_area_compliance": 83.11688311688312,
+          "speed_limit_compliance": 100.0
+        },
+        "Flow Planner": {
+          "score": 38.79697785942973,
+          "no_ego_at_fault_collisions": 68.83116883116884,
+          "time_to_collision_within_bound": 66.23376623376623,
+          "ego_progress_along_expert_route": 61.97008580893182,
+          "drivable_area_compliance": 87.01298701298701,
+          "speed_limit_compliance": 100.0
+        }
+      }
+    }
+  }
+}

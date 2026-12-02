@@ -1,0 +1,22 @@
+{
+  "name": "VE-hybrid",
+  "source_hashes": {
+    "bootstrap.py": "f8c8091f0cef3378da04598666b435c710558a8912d2e3415a79745508e91389",
+    "check_import.py": "79014d739861129cc7f28bc1923881981a8d317d211c6912ec7da04d3066f71a",
+    "integration_check.py": "c38d44e57c2093b76062b5fc19961f7b8a00b7302ed71f3ebdc26cf9a3b31f1e",
+    "launch.py": "1bdc030012ebd86401ccfad092e4f2d83112af14acf4a50ac74347588eda6b4c",
+    "planner.py": "d4848a61311c03dad0a8e76f9edb37ac540a71e78e1d7c111ebeeeaea5d465e9",
+    "prediction_check.py": "7bf7e921d2dbcdccb54731c24b6033e29ad5e9a108b5edf640b05eda71b6deec",
+    "run.py": "5f3d1a6e6ce3a9d537405f88e2d1ed826708a6fd76b400aeabdd7438432f3133",
+    "ve_predictor.py": "98b5d7c2021439dbee6918bff6a3c5384d1294d4918dfad08f582a84f7ccb1d5"
+  },
+  "manifest_hash": "56c7aa4b3a6d834dd5f28471e3b950970c8b5842e754b17d154559787e939976",
+  "backend_sha256": "7f431a63ea7c2011c05a977a514cd685bbd1929f1e8480dc17265ebe5c6158b6",
+  "upstream_commit": "1bad54337e05f6e39c0227f7257b430d62ca3b38",
+  "benchmark": "closed_loop_reactive_agents",
+  "total": 272,
+  "tree_prior": "Frozen NDPNet K6",
+  "conditional_prediction": "M2I routed ERD6/native NDPNet K6",
+  "scoring": "official crossScenarioEvaluationBatch, 21 points at 0.2s",
+  "candidate_horizon_seconds": 8
+}
