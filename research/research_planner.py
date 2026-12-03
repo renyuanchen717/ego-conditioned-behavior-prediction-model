@@ -435,8 +435,9 @@ class ResearchPlanner(AbstractPlanner):
         if self.blockers:
             from parked_guard import first_contact
             contact = first_contact(self,ego,obs,tracked8)
-            if np.isfinite(contact[selected]):
-                possible = (scores > 0) & ~np.isfinite(contact)
+            ttc = self.scorer._ttc_time_idcs * self.score_sampling.interval_length
+            if np.isfinite(contact[selected]) or ttc[selected] <= 1.5:
+                possible = (scores > 0) & ~np.isfinite(contact) & (ttc > 1.5)
                 if possible.any():
                     selected = self.choose(np.where(possible,scores,0.))
                 else:
@@ -445,7 +446,7 @@ class ResearchPlanner(AbstractPlanner):
                     dynamic = self.scorer._collision_time_idcs * self.score_sampling.interval_length
                     viable = np.flatnonzero(self.scorer._multi_metrics[1:].prod(axis=0)>0)
                     if len(viable):
-                        selected = max(viable, key=lambda i: (min(contact[i],dynamic[i],5.1),scores[i],-i))
+                        selected = max(viable, key=lambda i: (min(contact[i],dynamic[i],5.1),min(ttc[i],1.6),scores[i],-i))
 
         if self.config.get('verify_optimization') and self.iteration<5 and predictions is not None:
             ref=self.forecast.reference_result
