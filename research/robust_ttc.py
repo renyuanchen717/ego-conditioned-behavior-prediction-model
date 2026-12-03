@@ -23,6 +23,13 @@ class ResearchScorer(PDMScorer):
         self.smooth_low_progress=smooth_low_progress
         assert self.minimum_ttc_overlap_area>=0
         assert ttc_weight is None or ttc_weight>=0
+    def _calculate_ego_area(self):
+        from tuplan_garage.planning.simulation.planner.pdm_planner.utils.pdm_enums import EgoAreaIndex
+        super()._calculate_ego_area()
+        self._ego_areas[:, :, EgoAreaIndex.NON_DRIVABLE_AREA] = ~shapely.covers(
+            self._drivable_area_map.surface, self._ego_polygons
+        )
+
     def _aggregate_scores(self):
         original=super()._aggregate_scores()
         if self.ttc_weight is None and not self.smooth_low_progress:return original

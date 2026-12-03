@@ -127,6 +127,8 @@ class ResearchPlanner(AbstractPlanner):
         b=self.base
         if b._iteration==0:b._route_roadblock_correction(ego)
         b._drivable_area_map=get_drivable_area_map(b._map_api,ego,b._map_radius)
+        from mapped_surface import mapped_surface
+        b._drivable_area_map.surface = mapped_surface(b, ego)
         b._observation.update(ego,obs,lights,b._route_lane_dict)
         if self.config.get('adaptive_topology'):
             from rule_candidates import stationary_blockers,refresh_paths

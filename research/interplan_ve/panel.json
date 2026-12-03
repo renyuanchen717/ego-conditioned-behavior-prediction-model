@@ -1,69 +1,81 @@
 {
-  "purpose": "Paired development screen. Two tokens per type, selected by fixed hash order with no score input.",
+  "purpose": "Obstacle-passing diagnostic plus positive controls; identifiers used only for offline job scheduling.",
   "rows": [
     {
-      "type": "approaching_construction_zone",
-      "token": "71f182558ee95100-s5"
+      "token": "5016a2a4ad1350d6-s3",
+      "type": "approaching_construction_zone"
     },
     {
-      "type": "approaching_construction_zone",
-      "token": "5016a2a4ad1350d6-s2"
+      "token": "2d62c3139aa95007-s14",
+      "type": "overtake_parked_vehicle"
     },
     {
-      "type": "avoid_crashed_cars",
-      "token": "2d62c3139aa95007-s2"
+      "token": "cd0e827efbe85a8f-s1",
+      "type": "avoid_crashed_cars"
     },
     {
-      "type": "avoid_crashed_cars",
-      "token": "c710330e5114501c-s2"
+      "token": "168c4e592f1b5984-s2",
+      "type": "overtake_parked_vehicle"
     },
     {
-      "type": "high_traffic_density",
-      "token": "feb82815b92a5512-dhglom"
+      "token": "c710330e5114501c-s0",
+      "type": "avoid_crashed_cars"
     },
     {
-      "type": "high_traffic_density",
-      "token": "feb82815b92a5512-dhgrom"
+      "token": "6dd2064204c654b7-s2",
+      "type": "avoid_crashed_cars"
     },
     {
-      "type": "jaywalking_pedestrian",
-      "token": "2d62c3139aa95007-s10"
+      "token": "71f182558ee95100-s5",
+      "type": "approaching_construction_zone"
     },
     {
-      "type": "jaywalking_pedestrian",
-      "token": "71f182558ee95100-s7"
+      "token": "948201ecfe2c560a-s1",
+      "type": "avoid_crashed_cars"
     },
     {
-      "type": "low_traffic_density",
-      "token": "7bc92573f75d5a4c-dlgrom"
+      "token": "9e7581ef72155c9f-s0",
+      "type": "overtake_parked_vehicle"
     },
     {
-      "type": "low_traffic_density",
-      "token": "feb82815b92a5512-dlgloa"
+      "token": "168c4e592f1b5984-s1",
+      "type": "overtake_parked_vehicle"
     },
     {
-      "type": "medium_traffic_density",
-      "token": "feb82815b92a5512-dmgroc"
+      "token": "2d62c3139aa95007-s7",
+      "type": "approaching_construction_zone"
     },
     {
-      "type": "medium_traffic_density",
-      "token": "feb82815b92a5512-dmgroa"
+      "token": "6dd2064204c654b7-s1",
+      "type": "avoid_crashed_cars"
     },
     {
-      "type": "nudge_around_parked_vehicle",
-      "token": "81f400b414215325-s1"
+      "token": "cd0e827efbe85a8f-s2",
+      "type": "avoid_crashed_cars"
     },
     {
-      "type": "nudge_around_parked_vehicle",
-      "token": "2d62c3139aa95007-s3"
+      "token": "168c4e592f1b5984-s0",
+      "type": "overtake_parked_vehicle"
     },
     {
-      "type": "overtake_parked_vehicle",
-      "token": "9e7581ef72155c9f-s0"
+      "token": "2d62c3139aa95007-s1",
+      "type": "overtake_parked_vehicle"
     },
     {
-      "type": "overtake_parked_vehicle",
-      "token": "2d62c3139aa95007-s13"
+      "token": "2d62c3139aa95007-s0",
+      "type": "overtake_parked_vehicle"
+    },
+    {
+      "token": "2d62c3139aa95007-s2",
+      "type": "avoid_crashed_cars"
+    },
+    {
+      "token": "2d62c3139aa95007-s6",
+      "type": "approaching_construction_zone"
+    },
+    {
+      "token": "9e7581ef72155c9f-s1",
+      "type": "overtake_parked_vehicle"
     }
   ]
 }

@@ -22,7 +22,7 @@ def search(base, ego, observation, max_expansions=20000, clearance=.3,
             rejoin_distance = max(18., max(stations) - start_station + rejoin_margin)
     goal_station=min(start_station+rejoin_distance,route.length-1)
     goal=route.interpolate(np.array([goal_station]),as_array=True)[0]
-    road=shapely.union_all(base._drivable_area_map._geometries)
+    road=base._drivable_area_map.surface
     stationary=[o for o in observation.tracked_objects if o.tracked_object_type.name in ('TRAFFIC_CONE','BARRIER','GENERIC_OBJECT') or (o.tracked_object_type.name=='VEHICLE' and np.hypot(o.velocity.x,o.velocity.y)<.5)]
     obstacles=shapely.union_all([o.box.geometry for o in stationary])
     if prebuffer_maps:
