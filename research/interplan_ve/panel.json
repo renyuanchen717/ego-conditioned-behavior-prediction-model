@@ -1,9 +1,17 @@
 {
-  "purpose": "Test observed search differences first, followed by other obstacle failures and positive controls. Offline scheduling only.",
+  "purpose": "Matched obstacle and road-edge development cases followed by controls; scheduling only.",
   "rows": [
+    {
+      "type": "high_traffic_density",
+      "token": "7bc92573f75d5a4c-dhgrom"
+    },
     {
       "token": "c710330e5114501c-s0",
       "type": "avoid_crashed_cars"
+    },
+    {
+      "type": "low_traffic_density",
+      "token": "7bc92573f75d5a4c-dlgrom"
     },
     {
       "token": "5016a2a4ad1350d6-s3",
@@ -76,6 +84,18 @@
     {
       "token": "9e7581ef72155c9f-s1",
       "type": "overtake_parked_vehicle"
+    },
+    {
+      "type": "high_traffic_density",
+      "token": "feb82815b92a5512-dhgroa"
+    },
+    {
+      "type": "high_traffic_density",
+      "token": "d480a5d2b0fe5fe6-dhgloa"
+    },
+    {
+      "type": "high_traffic_density",
+      "token": "feb82815b92a5512-dhgloa"
     }
   ]
 }
