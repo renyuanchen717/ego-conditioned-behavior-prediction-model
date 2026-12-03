@@ -127,6 +127,8 @@ class ResearchPlanner(AbstractPlanner):
         b=self.base
         if b._iteration==0:b._route_roadblock_correction(ego)
         b._drivable_area_map=get_drivable_area_map(b._map_api,ego,b._map_radius)
+        from mapped_surface import mapped_surface
+        b._drivable_area_map.surface = mapped_surface(b, ego)
         b._observation.update(ego,obs,lights,b._route_lane_dict)
         if self.config.get('adaptive_topology'):
             from rule_candidates import stationary_blockers,refresh_paths
@@ -168,9 +170,17 @@ class ResearchPlanner(AbstractPlanner):
                 b._generator.generate_trajectory(i)
         raw=b._generator._state_array.copy()
         assert np.array_equal(raw[:,:41],prefix[:,:41])
+        stopping = self.config.get('stopping_candidates')
+        if fast and stopping:
+            from rule_candidates import stopping_references
+            extra = stopping_references(b, ego, raw.shape[-1], hard_stop=self.config.get('hard_stop', False))
+            raw = np.concatenate([raw, extra])
+        from road_recovery import braking_reference
+        self.road_brake_idx = len(raw)
+        raw = np.concatenate((raw, braking_reference(ego, raw.shape[-1])[None]))
         tracked8=self.simulator.simulate_proposals(raw,ego)
         if fast:tracked4=tracked8[:,:41].copy()
-        if self.config.get('stopping_candidates'):
+        if stopping and not fast:
             from rule_candidates import stopping_references
             extra=stopping_references(b,ego,raw.shape[-1],hard_stop=self.config.get('hard_stop',False))
             full_extra=self.simulator.simulate_proposals(extra,ego)
@@ -198,8 +208,12 @@ class ResearchPlanner(AbstractPlanner):
             from lattice_detour import references
             extra,self.lattice_diagnostic=references(self,ego,obs,lights,raw.shape[-1])
             if len(extra):
-                self.lattice_indices=list(range(len(raw),len(raw)+len(extra)))
+                from track_correction import correct
                 full_extra=self.simulator.simulate_proposals(extra,ego)
+                corrected, tracked_corrected = correct(extra,full_extra,self.simulator,ego)
+                extra = np.concatenate((extra, corrected))
+                full_extra = np.concatenate((full_extra, tracked_corrected))
+                self.lattice_indices=list(range(len(raw),len(raw)+len(extra)))
                 tracked4=np.concatenate([tracked4,full_extra[:,:41]])
                 tracked8=np.concatenate([tracked8,full_extra]);raw=np.concatenate([raw,extra])
         self.creep_indices = []
@@ -342,13 +356,16 @@ class ResearchPlanner(AbstractPlanner):
         if self.config['prediction']!='cv':
             from direct_dm2i_live_context import context
             from planner_experiments.risk import headings
-            self.signals.append((ego.time_point.time_s,lights));self.signals=self.signals[-21:]
-            ctx,origin=context(inp,self.base._map_api,self.signals)
-            self.sync();t=time.perf_counter();times['input_preparation']=t-stamp;stamp=t
-            try:features=self.frozen.extract(ctx,max_targets=len(ctx['metadata']['ordered_track_ids']),target_types=(1,2,3))
-            except ValueError as exc:
-                if str(exc)!='No history-selected targets':raise
-                features={'metadata':{'track_ids':[]}}
+            if hasattr(self,'prior_for_scoring'):
+                ctx,origin,features=self.prior_for_scoring(inp,lights)
+            else:
+                self.signals.append((ego.time_point.time_s,lights));self.signals=self.signals[-21:]
+                ctx,origin=context(inp,self.base._map_api,self.signals)
+                self.sync();t=time.perf_counter();times['input_preparation']=t-stamp;stamp=t
+                try:features=self.frozen.extract(ctx,max_targets=len(ctx['metadata']['ordered_track_ids']),target_types=(1,2,3))
+                except ValueError as exc:
+                    if str(exc)!='No history-selected targets':raise
+                    features={'metadata':{'track_ids':[]}}
             self.sync();t=time.perf_counter();times['backbone']=t-stamp;stamp=t
             objects={o.track_token:o for o in obs.tracked_objects.tracked_objects}
             ids=features['metadata']['track_ids']
@@ -405,7 +422,66 @@ class ResearchPlanner(AbstractPlanner):
             self.scorer._multi_metrics[:,rejected] = 0.
             self.scorer._collision_time_idcs[rejected] = 0.
             self.scorer._ttc_time_idcs[rejected] = 0.
+        approach = None
+        if self.lattice_indices and self.blockers:
+            from pass_approach import approach_credit
+            from rule_candidates import approaching_red_signal
+            if not approaching_red_signal(self.base, ego, lights):
+                approach = approach_credit(self, ego, obs, tracked8)
+                eligible = (scores > 0) & (self.scorer._ttc_time_idcs * .1 > 3.)
+                scores = scores + self.config['approach_weight'] * approach * eligible
+        contact = None
         selected=self.choose(scores)
+        if not self.blockers and selected == self.road_brake_idx:
+            nominal = np.delete(np.arange(len(scores)), self.road_brake_idx)
+            selected = int(nominal[np.argmax(scores[nominal])])
+        if self.blockers:
+            from parked_guard import first_contact
+            contact = first_contact(self,ego,obs,tracked8)
+            ttc = self.scorer._ttc_time_idcs * self.score_sampling.interval_length
+            if np.isfinite(contact[selected]) or ttc[selected] <= 1.5:
+                possible = (scores > 0) & ~np.isfinite(contact) & (ttc > 1.5)
+                if possible.any():
+                    selected = self.choose(np.where(possible,scores,0.))
+                else:
+                    # Give dynamic collisions and geometric validity equal standing when
+                    # every positive-scoring alternative intersects the parked footprint.
+                    dynamic = self.scorer._collision_time_idcs * self.score_sampling.interval_length
+                    viable = np.flatnonzero(self.scorer._multi_metrics[1:].prod(axis=0)>0)
+                    if len(viable):
+                        selected = max(viable, key=lambda i: (min(contact[i],dynamic[i],5.1),min(ttc[i],1.6),scores[i],-i))
+
+        # Refresh the cached geometric pass when none of its tracked speed
+        # profiles can clear the obstacle and remain on the mapped road.
+        stalled = False
+        if contact is not None and self.lattice_indices:
+            indices = np.asarray(self.lattice_indices)
+            viable = ((scores[indices] > 0) & ~np.isfinite(contact[indices])
+                      & (self.scorer._ttc_time_idcs[indices] * self.score_sampling.interval_length > 1.5))
+            stalled = not viable.any()
+        self.stalled_pass_steps = getattr(self, 'stalled_pass_steps', 0) + 1 if stalled else 0
+        self.refresh_pass = self.stalled_pass_steps >= 5
+        from road_recovery import edge_excursion
+        surface=self.base._drivable_area_map.surface
+        exposure=edge_excursion(surface,tracked8[selected:selected+1],ego.car_footprint.vehicle_parameters)
+        previous_selection=selected
+        if exposure.max() > .12:
+            distances=edge_excursion(surface,tracked8,ego.car_footprint.vehicle_parameters)
+            collision=self.scorer._collision_time_idcs*self.score_sampling.interval_length
+            ttc=self.scorer._ttc_time_idcs*self.score_sampling.interval_length
+            safe=(collision>3.) & (ttc>1.5) & (self.scorer._multi_metrics[2]>0)
+            if contact is not None:
+                safe &= ~np.isfinite(contact)
+            clear=safe & (distances.max(axis=1)<.08)
+            if np.any(clear):
+                candidates=np.flatnonzero(clear)
+                selected=max(candidates,key=lambda i:(scores[i],self.scorer._progress_raw[i],-i))
+            elif np.any(safe) and exposure[:,:10].max()>.12:
+                # Prefer a smaller near-term violation if nominal options all leave the road.
+                candidates=np.flatnonzero(safe)
+                alternative=min(candidates,key=lambda i:(distances[i,:10].max(),distances[i].max(),-scores[i]))
+                if distances[alternative,:10].max()+.05<exposure[:,:10].max():
+                    selected=alternative
         if self.config.get('verify_optimization') and self.iteration<5 and predictions is not None:
             ref=self.forecast.reference_result
             reference_world=np.einsum('bnti,nij->bntj',ref,rotation)+features['origin'].numpy()[None,:,None]+origin
@@ -425,7 +501,10 @@ class ResearchPlanner(AbstractPlanner):
         # Return the reference once, as upstream PDM does; simulator tracks it once.
         trajectory=brake if brake is not None else InterpolatedTrajectory(state_array_to_ego_states(raw[selected],[TimePoint(ego.time_point.time_us+i*100000) for i in range(81)],ego.car_footprint.vehicle_parameters))
         self.sync();times['return_preparation']=time.perf_counter()-stamp
-        record=dict(iteration=self.iteration,selected=selected,cv_selected=cv_selected,candidates=len(raw),reactors=reactors,targets=len(ids),scores=scores.tolist(),cv_scores=cv_scores.tolist(),multi_metrics=mm.tolist(),weighted_metrics=ww.tolist(),brake=brake is not None,timing=times,total_s=time.perf_counter()-started)
+        record=dict(iteration=self.iteration,selected=int(selected),cv_selected=int(cv_selected),candidates=len(raw),reactors=reactors,targets=len(ids),scores=scores.tolist(),cv_scores=cv_scores.tolist(),multi_metrics=mm.tolist(),weighted_metrics=ww.tolist(),brake=brake is not None,timing=times,total_s=time.perf_counter()-started)
+        record['road_intervention'] = bool(selected != previous_selection)
+        if contact is not None:record['parked_contact_s']=[float(x) if np.isfinite(x) else None for x in contact]
+        if approach is not None:record['approach_credit']=approach.tolist()
         if nearfield_safe is not None:record['nearfield_cv_safe']=nearfield_safe.tolist()
         if self.config.get('lattice_detour'):record.update(lattice_indices=self.lattice_indices,lattice_diagnostic=self.lattice_diagnostic)
         if self.config.get('crosswise_blocker_bypass'):record['crosswise_blockers']=self.crosswise_blocker_ids
