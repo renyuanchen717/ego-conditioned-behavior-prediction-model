@@ -1,0 +1,69 @@
+{
+  "purpose": "Paired development screen. Two tokens per type, selected by fixed hash order with no score input.",
+  "rows": [
+    {
+      "type": "approaching_construction_zone",
+      "token": "71f182558ee95100-s5"
+    },
+    {
+      "type": "approaching_construction_zone",
+      "token": "5016a2a4ad1350d6-s2"
+    },
+    {
+      "type": "avoid_crashed_cars",
+      "token": "2d62c3139aa95007-s2"
+    },
+    {
+      "type": "avoid_crashed_cars",
+      "token": "c710330e5114501c-s2"
+    },
+    {
+      "type": "high_traffic_density",
+      "token": "feb82815b92a5512-dhglom"
+    },
+    {
+      "type": "high_traffic_density",
+      "token": "feb82815b92a5512-dhgrom"
+    },
+    {
+      "type": "jaywalking_pedestrian",
+      "token": "2d62c3139aa95007-s10"
+    },
+    {
+      "type": "jaywalking_pedestrian",
+      "token": "71f182558ee95100-s7"
+    },
+    {
+      "type": "low_traffic_density",
+      "token": "7bc92573f75d5a4c-dlgrom"
+    },
+    {
+      "type": "low_traffic_density",
+      "token": "feb82815b92a5512-dlgloa"
+    },
+    {
+      "type": "medium_traffic_density",
+      "token": "feb82815b92a5512-dmgroc"
+    },
+    {
+      "type": "medium_traffic_density",
+      "token": "feb82815b92a5512-dmgroa"
+    },
+    {
+      "type": "nudge_around_parked_vehicle",
+      "token": "81f400b414215325-s1"
+    },
+    {
+      "type": "nudge_around_parked_vehicle",
+      "token": "2d62c3139aa95007-s3"
+    },
+    {
+      "type": "overtake_parked_vehicle",
+      "token": "9e7581ef72155c9f-s0"
+    },
+    {
+      "type": "overtake_parked_vehicle",
+      "token": "2d62c3139aa95007-s13"
+    }
+  ]
+}
