@@ -175,6 +175,9 @@ class ResearchPlanner(AbstractPlanner):
             from rule_candidates import stopping_references
             extra = stopping_references(b, ego, raw.shape[-1], hard_stop=self.config.get('hard_stop', False))
             raw = np.concatenate([raw, extra])
+        if self.blockers:
+            from parked_guard import braking_reference
+            raw=np.concatenate((raw,braking_reference(ego,raw.shape[-1])[None]))
         tracked8=self.simulator.simulate_proposals(raw,ego)
         if fast:tracked4=tracked8[:,:41].copy()
         if stopping and not fast:
@@ -427,7 +430,23 @@ class ResearchPlanner(AbstractPlanner):
                 approach = approach_credit(self, ego, obs, tracked8)
                 eligible = (scores > 0) & (self.scorer._ttc_time_idcs * .1 > 3.)
                 scores = scores + self.config['approach_weight'] * approach * eligible
+        contact = None
         selected=self.choose(scores)
+        if self.blockers:
+            from parked_guard import first_contact
+            contact = first_contact(self,ego,obs,tracked8)
+            if np.isfinite(contact[selected]):
+                possible = (scores > 0) & ~np.isfinite(contact)
+                if possible.any():
+                    selected = self.choose(np.where(possible,scores,0.))
+                else:
+                    # Give dynamic collisions and geometric validity equal standing when
+                    # every positive-scoring alternative intersects the parked footprint.
+                    dynamic = self.scorer._collision_time_idcs * self.score_sampling.interval_length
+                    viable = np.flatnonzero(self.scorer._multi_metrics[1:].prod(axis=0)>0)
+                    if len(viable):
+                        selected = max(viable, key=lambda i: (min(contact[i],dynamic[i],5.1),scores[i],-i))
+
         if self.config.get('verify_optimization') and self.iteration<5 and predictions is not None:
             ref=self.forecast.reference_result
             reference_world=np.einsum('bnti,nij->bntj',ref,rotation)+features['origin'].numpy()[None,:,None]+origin
@@ -448,6 +467,7 @@ class ResearchPlanner(AbstractPlanner):
         trajectory=brake if brake is not None else InterpolatedTrajectory(state_array_to_ego_states(raw[selected],[TimePoint(ego.time_point.time_us+i*100000) for i in range(81)],ego.car_footprint.vehicle_parameters))
         self.sync();times['return_preparation']=time.perf_counter()-stamp
         record=dict(iteration=self.iteration,selected=selected,cv_selected=cv_selected,candidates=len(raw),reactors=reactors,targets=len(ids),scores=scores.tolist(),cv_scores=cv_scores.tolist(),multi_metrics=mm.tolist(),weighted_metrics=ww.tolist(),brake=brake is not None,timing=times,total_s=time.perf_counter()-started)
+        if contact is not None:record['parked_contact_s']=[float(x) if np.isfinite(x) else None for x in contact]
         if approach is not None:record['approach_credit']=approach.tolist()
         if nearfield_safe is not None:record['nearfield_cv_safe']=nearfield_safe.tolist()
         if self.config.get('lattice_detour'):record.update(lattice_indices=self.lattice_indices,lattice_diagnostic=self.lattice_diagnostic)
