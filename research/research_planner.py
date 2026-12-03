@@ -168,9 +168,14 @@ class ResearchPlanner(AbstractPlanner):
                 b._generator.generate_trajectory(i)
         raw=b._generator._state_array.copy()
         assert np.array_equal(raw[:,:41],prefix[:,:41])
+        stopping = self.config.get('stopping_candidates')
+        if fast and stopping:
+            from rule_candidates import stopping_references
+            extra = stopping_references(b, ego, raw.shape[-1], hard_stop=self.config.get('hard_stop', False))
+            raw = np.concatenate([raw, extra])
         tracked8=self.simulator.simulate_proposals(raw,ego)
         if fast:tracked4=tracked8[:,:41].copy()
-        if self.config.get('stopping_candidates'):
+        if stopping and not fast:
             from rule_candidates import stopping_references
             extra=stopping_references(b,ego,raw.shape[-1],hard_stop=self.config.get('hard_stop',False))
             full_extra=self.simulator.simulate_proposals(extra,ego)
