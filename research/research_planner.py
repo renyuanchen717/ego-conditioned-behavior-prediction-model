@@ -467,7 +467,7 @@ class ResearchPlanner(AbstractPlanner):
         # Return the reference once, as upstream PDM does; simulator tracks it once.
         trajectory=brake if brake is not None else InterpolatedTrajectory(state_array_to_ego_states(raw[selected],[TimePoint(ego.time_point.time_us+i*100000) for i in range(81)],ego.car_footprint.vehicle_parameters))
         self.sync();times['return_preparation']=time.perf_counter()-stamp
-        record=dict(iteration=self.iteration,selected=selected,cv_selected=cv_selected,candidates=len(raw),reactors=reactors,targets=len(ids),scores=scores.tolist(),cv_scores=cv_scores.tolist(),multi_metrics=mm.tolist(),weighted_metrics=ww.tolist(),brake=brake is not None,timing=times,total_s=time.perf_counter()-started)
+        record=dict(iteration=self.iteration,selected=int(selected),cv_selected=int(cv_selected),candidates=len(raw),reactors=reactors,targets=len(ids),scores=scores.tolist(),cv_scores=cv_scores.tolist(),multi_metrics=mm.tolist(),weighted_metrics=ww.tolist(),brake=brake is not None,timing=times,total_s=time.perf_counter()-started)
         if contact is not None:record['parked_contact_s']=[float(x) if np.isfinite(x) else None for x in contact]
         if approach is not None:record['approach_credit']=approach.tolist()
         if nearfield_safe is not None:record['nearfield_cv_safe']=nearfield_safe.tolist()
