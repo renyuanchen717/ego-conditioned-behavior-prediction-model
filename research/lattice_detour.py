@@ -48,11 +48,19 @@ def search(base, ego, observation, max_expansions=20000, clearance=.3,
         angle=np.arctan2(np.sin(pose[2]-goal[2]),np.cos(pose[2]-goal[2]))
         if station>=goal_station-1 and np.linalg.norm(np.array(pose[:2])-goal[:2])<1.5 and abs(angle)<.5:
             found=index;break
-        for curvature in (-.2,-.1,0.,.1,.2):
-            middle=advance(pose,curvature,.5);end=advance(pose,curvature,1.)
-            if np.linalg.norm(np.array(end[:2])-origin)>75:continue
-            boxes=[footprint(middle),footprint(end)]
-            if not all(shapely.covers(road,boxes)) or any(shapely.intersects(obstacles,boxes)):continue
+        controls=(-.2,-.1,0.,.1,.2)
+        children=[(advance(pose,k,.5),advance(pose,k,1.)) for k in controls]
+        states=np.asarray(children)
+        h=states[:,:,2,None]
+        c,sn=np.cos(h),np.sin(h)
+        corners=np.stack([states[:,:,0,None]+local[:,0]*c-local[:,1]*sn,
+                          states[:,:,1,None]+local[:,0]*sn+local[:,1]*c],axis=-1)
+        boxes=shapely.polygons(corners)
+        if not prebuffer_maps:
+            boxes=shapely.buffer(boxes,clearance,quad_segs=16)
+        valid=shapely.covers(road,boxes).all(axis=1) & ~shapely.intersects(obstacles,boxes).any(axis=1)
+        for curvature,(_,end),ok in zip(controls,children,valid):
+            if not ok or np.linalg.norm(np.asarray(end[:2])-origin)>75:continue
             new_cost=cost+1.+.15*abs(curvature);state_key=key(end)
             if new_cost>=best.get(state_key,float('inf'))-1e-8:continue
             best[state_key]=new_cost;nodes.append((end,index,new_cost));heapq.heappush(queue,(new_cost+heuristic_weight*heuristic(end),len(nodes)-1))
