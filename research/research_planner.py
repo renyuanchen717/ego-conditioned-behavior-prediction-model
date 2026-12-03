@@ -205,8 +205,12 @@ class ResearchPlanner(AbstractPlanner):
             from lattice_detour import references
             extra,self.lattice_diagnostic=references(self,ego,obs,lights,raw.shape[-1])
             if len(extra):
-                self.lattice_indices=list(range(len(raw),len(raw)+len(extra)))
+                from track_correction import correct
                 full_extra=self.simulator.simulate_proposals(extra,ego)
+                corrected, tracked_corrected = correct(extra,full_extra,self.simulator,ego)
+                extra = np.concatenate((extra, corrected))
+                full_extra = np.concatenate((full_extra, tracked_corrected))
+                self.lattice_indices=list(range(len(raw),len(raw)+len(extra)))
                 tracked4=np.concatenate([tracked4,full_extra[:,:41]])
                 tracked8=np.concatenate([tracked8,full_extra]);raw=np.concatenate([raw,extra])
         self.creep_indices = []
