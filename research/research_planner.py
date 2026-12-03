@@ -451,6 +451,16 @@ class ResearchPlanner(AbstractPlanner):
                     if len(viable):
                         selected = max(viable, key=lambda i: (min(contact[i],dynamic[i],5.1),min(ttc[i],1.6),scores[i],-i))
 
+        # Refresh the cached geometric pass when none of its tracked speed
+        # profiles can clear the obstacle and remain on the mapped road.
+        stalled = False
+        if contact is not None and self.lattice_indices:
+            indices = np.asarray(self.lattice_indices)
+            viable = ((scores[indices] > 0) & ~np.isfinite(contact[indices])
+                      & (self.scorer._ttc_time_idcs[indices] * self.score_sampling.interval_length > 1.5))
+            stalled = not viable.any()
+        self.stalled_pass_steps = getattr(self, 'stalled_pass_steps', 0) + 1 if stalled else 0
+        self.refresh_pass = self.stalled_pass_steps >= 5
         from road_recovery import edge_excursion
         surface=self.base._drivable_area_map.surface
         exposure=edge_excursion(surface,tracked8[selected:selected+1],ego.car_footprint.vehicle_parameters)

@@ -2,6 +2,14 @@
   "purpose": "Matched obstacle and road-edge development cases followed by controls; scheduling only.",
   "rows": [
     {
+      "token": "168c4e592f1b5984-s2",
+      "type": "overtake_parked_vehicle"
+    },
+    {
+      "token": "cd0e827efbe85a8f-s1",
+      "type": "avoid_crashed_cars"
+    },
+    {
       "type": "high_traffic_density",
       "token": "7bc92573f75d5a4c-dhgrom"
     },
@@ -22,15 +30,7 @@
       "type": "avoid_crashed_cars"
     },
     {
-      "token": "cd0e827efbe85a8f-s1",
-      "type": "avoid_crashed_cars"
-    },
-    {
       "token": "2d62c3139aa95007-s14",
-      "type": "overtake_parked_vehicle"
-    },
-    {
-      "token": "168c4e592f1b5984-s2",
       "type": "overtake_parked_vehicle"
     },
     {

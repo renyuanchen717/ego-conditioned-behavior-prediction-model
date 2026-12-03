@@ -86,7 +86,10 @@ def references(planner, ego, observation, lights, state_size):
         cached=None;planner.lattice_path=None
     if cached is not None and cached.linestring.distance(Point(*ego.rear_axle.point.array))>2.5:
         cached=None;planner.lattice_path=None
-    if cached is None and ids and ego.dynamic_car_state.speed<9 and b._iteration-getattr(planner,'lattice_last_search',-100)>=30:
+    prior_path = cached
+    prior_goal = getattr(planner, 'lattice_goal', None)
+    refresh = cached is not None and getattr(planner, 'refresh_pass', False)
+    if (cached is None or refresh) and ids and ego.dynamic_car_state.speed<9 and b._iteration-getattr(planner,'lattice_last_search',-100)>=30:
         planner.lattice_last_search=b._iteration
         margin = planner.config.get('lattice_rejoin_margin')
         options=dict(
@@ -104,6 +107,11 @@ def references(planner, ego, observation, lights, state_size):
             first_attempt=diagnostic
             cached,goal,diagnostic=search(b, ego, observation, clearance=fallback_clearance, **options)
             diagnostic.update(first_attempt=first_attempt, search_s=first_attempt['search_s']+diagnostic['search_s'])
+        if refresh:
+            diagnostic['refresh_after_failed_rollouts'] = True
+            if cached is None:
+                cached, goal = prior_path, prior_goal
+                diagnostic['retained_previous_path'] = True
         planner.lattice_path=cached;planner.lattice_goal=goal;report.update(diagnostic)
     if cached is None:return np.empty((0,81,state_size)),report
     start=cached.linestring.project(Point(*ego.rear_axle.point.array));result=[]
