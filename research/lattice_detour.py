@@ -114,6 +114,22 @@ def references(planner, ego, observation, lights, state_size):
             first_attempt=diagnostic
             cached,goal,diagnostic=search(b, ego, observation, clearance=fallback_clearance, **options)
             diagnostic.update(first_attempt=first_attempt, search_s=first_attempt['search_s']+diagnostic['search_s'])
+        if cached is not None:
+            planner.narrow_path = None
+            if diagnostic['clearance_m'] > .3:
+                # Keep the compact route too. A wide pass may require lateral
+                # motion that the controller cannot execute at the current speed.
+                compact_options = dict(options, steering_cost=0.)
+                narrow, _, detail = search(b, ego, observation, clearance=.3,
+                                           max_expansions=5500, **compact_options)
+                diagnostic['compact_search'] = detail
+                if narrow is not None:
+                    stations = np.arange(2., min(30., narrow.length, cached.length), 2.)
+                    if len(stations):
+                        difference = np.linalg.norm(narrow.interpolate(stations, as_array=True)[:,:2]
+                                                    - cached.interpolate(stations, as_array=True)[:,:2], axis=1)
+                        if difference.max() > .25:
+                            planner.narrow_path = narrow
         if refresh:
             diagnostic['refresh_after_failed_rollouts'] = True
             if cached is None:
@@ -121,6 +137,17 @@ def references(planner, ego, observation, lights, state_size):
                 diagnostic['retained_previous_path'] = True
         planner.lattice_path=cached;planner.lattice_goal=goal;report.update(diagnostic)
     if cached is None:return np.empty((0,81,state_size)),report
+    start=cached.linestring.project(Point(*ego.rear_axle.point.array))
+    result=path_references(cached, ego, state_size)
+    narrow = getattr(planner, 'narrow_path', None)
+    if narrow is not None and ids and narrow.linestring.distance(Point(*ego.rear_axle.point.array)) < 2.5:
+        result.extend(path_references(narrow, ego, state_size))
+        report['compact_candidates'] = True
+    report.update(active=True,path_distance_m=float(cached.linestring.distance(Point(*ego.rear_axle.point.array))),remaining_path_m=float(cached.length-start))
+    return np.array(result),report
+
+
+def path_references(cached, ego, state_size):
     start=cached.linestring.project(Point(*ego.rear_axle.point.array));result=[]
     for target_speed in (2.,3.):
         velocity=float(ego.dynamic_car_state.speed);acceleration=float(ego.dynamic_car_state.rear_axle_acceleration_2d.x);progress=[start]
@@ -128,5 +155,4 @@ def references(planner, ego, observation, lights, state_size):
             desired=np.clip(target_speed-velocity,-2.,1.);acceleration+=np.clip(desired-acceleration,-.15,.15)
             following=max(0.,velocity+.1*acceleration);progress.append(min(cached.length,progress[-1]+.05*(velocity+following)));velocity=following
         reference=np.zeros((81,state_size));reference[:,:3]=cached.interpolate(np.array(progress),as_array=True);result.append(reference)
-    report.update(active=True,path_distance_m=float(cached.linestring.distance(Point(*ego.rear_axle.point.array))),remaining_path_m=float(cached.length-start))
-    return np.array(result),report
+    return result
