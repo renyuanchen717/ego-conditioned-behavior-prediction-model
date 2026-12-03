@@ -85,7 +85,11 @@ def references(planner, ego, observation, lights, state_size):
             heuristic_weight=planner.config.get('lattice_heuristic_weight', 1.),
             rejoin_after_blockers=(set(ids), margin) if margin is not None else None,
             prebuffer_maps=planner.config.get('lattice_prebuffer_maps', False))
-        cached,goal,diagnostic=search(b, ego, observation, **options)
+        cached,goal,diagnostic=search(b, ego, observation, clearance=planner.config['passing_room_m'], **options)
+        if cached is None:
+            wide_attempt=diagnostic
+            cached,goal,diagnostic=search(b, ego, observation, clearance=.3, **options)
+            diagnostic.update(wide_attempt=wide_attempt, search_s=wide_attempt['search_s']+diagnostic['search_s'])
         fallback_clearance=planner.config.get('lattice_fallback_clearance')
         if cached is None and fallback_clearance is not None:
             assert 0 < fallback_clearance < .3
