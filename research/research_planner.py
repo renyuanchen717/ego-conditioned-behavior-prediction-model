@@ -347,13 +347,16 @@ class ResearchPlanner(AbstractPlanner):
         if self.config['prediction']!='cv':
             from direct_dm2i_live_context import context
             from planner_experiments.risk import headings
-            self.signals.append((ego.time_point.time_s,lights));self.signals=self.signals[-21:]
-            ctx,origin=context(inp,self.base._map_api,self.signals)
-            self.sync();t=time.perf_counter();times['input_preparation']=t-stamp;stamp=t
-            try:features=self.frozen.extract(ctx,max_targets=len(ctx['metadata']['ordered_track_ids']),target_types=(1,2,3))
-            except ValueError as exc:
-                if str(exc)!='No history-selected targets':raise
-                features={'metadata':{'track_ids':[]}}
+            if hasattr(self,'prior_for_scoring'):
+                ctx,origin,features=self.prior_for_scoring(inp,lights)
+            else:
+                self.signals.append((ego.time_point.time_s,lights));self.signals=self.signals[-21:]
+                ctx,origin=context(inp,self.base._map_api,self.signals)
+                self.sync();t=time.perf_counter();times['input_preparation']=t-stamp;stamp=t
+                try:features=self.frozen.extract(ctx,max_targets=len(ctx['metadata']['ordered_track_ids']),target_types=(1,2,3))
+                except ValueError as exc:
+                    if str(exc)!='No history-selected targets':raise
+                    features={'metadata':{'track_ids':[]}}
             self.sync();t=time.perf_counter();times['backbone']=t-stamp;stamp=t
             objects={o.track_token:o for o in obs.tracked_objects.tracked_objects}
             ids=features['metadata']['track_ids']
