@@ -54,6 +54,51 @@ class VERoutePortfolio(ResearchPlanner):
 
     def generate(self,ego,obs,lights):
         raw,short,full=super().generate(ego,obs,lights)
+        need_alternate_lane = False
+        if self.blockers:
+            from pass_approach import approach_credit
+            # A searched path can be geometrically feasible while the controller
+            # cannot follow it. Check the physical rollouts before expanding lanes.
+            need_alternate_lane = not self.lattice_indices or not np.any(
+                approach_credit(self,ego,obs,full)[self.lattice_indices] > .25
+            )
+        if need_alternate_lane:
+            from rad_topology import PaperRAD
+            if not hasattr(self, 'passing_paths'):
+                self.passing_paths = PaperRAD(self.init.map_api, self.init.route_roadblock_ids,
+                                              np.empty((0, 81, 3)))
+            proposals = self.passing_paths.generate(ego, obs, lights)
+            indices = [i for i, meta in enumerate(proposals['metadata'])
+                       if meta['topology'] != 'route']
+            if indices:
+                tracked_extra = proposals['tracked'][indices]
+                b = self.base
+                geometry = self.new_scorer()
+                geometry._reset(tracked_extra[:, :41], ego, b._observation, b._centerline,
+                                b._route_lane_dict, b._drivable_area_map, b._map_api)
+                geometry._calculate_ego_area()
+                geometry._calculate_drivable_area_compliance()
+                geometry._calculate_driving_direction_compliance()
+                viable = (geometry._multi_metrics[1:] > 0).all(axis=0)
+                indices = np.asarray(indices)[viable]
+                if len(indices):
+                    # Prefer alternatives with genuinely different controller rollouts.
+                    # Sample planar separation in metres at 1, 2, 3 and 4 seconds.
+                    samples = proposals['tracked'][indices, 10:41:10, :2]
+                    old = full[:, 10:41:10, :2]
+                    def separation(a, b):
+                        return np.linalg.norm(a - b, axis=-1).max(axis=-1)
+                    distance = separation(samples[:, None], old[None]).min(axis=1)
+                    keep = []
+                    while len(keep) < 12 and distance.max() > .5:
+                        i = int(distance.argmax())
+                        keep.append(indices[i])
+                        distance = np.minimum(distance, separation(samples, samples[i]))
+                    if keep:
+                        extra = proposals['tracked'][keep]
+                        raw = np.concatenate((raw, proposals['raw'][keep]))
+                        full = np.concatenate((full, extra))
+                        short = np.concatenate((short, extra[:, :short.shape[1]]))
         states=ego_states_to_state_array(self.vec_reference.get_sampled_trajectory())
         assert states.shape==(81,raw.shape[2]) and np.isfinite(states).all()
         tracked=self.simulator.simulate_proposals(states[None],ego)

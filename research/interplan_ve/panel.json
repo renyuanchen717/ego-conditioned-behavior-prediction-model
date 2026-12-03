@@ -6,16 +6,16 @@
       "type": "avoid_crashed_cars"
     },
     {
-      "token": "cd0e827efbe85a8f-s1",
-      "type": "avoid_crashed_cars"
+      "token": "5016a2a4ad1350d6-s3",
+      "type": "approaching_construction_zone"
     },
     {
       "token": "6dd2064204c654b7-s2",
       "type": "avoid_crashed_cars"
     },
     {
-      "token": "5016a2a4ad1350d6-s3",
-      "type": "approaching_construction_zone"
+      "token": "cd0e827efbe85a8f-s1",
+      "type": "avoid_crashed_cars"
     },
     {
       "token": "2d62c3139aa95007-s14",
