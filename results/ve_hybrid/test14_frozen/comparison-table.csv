@@ -1,0 +1,7 @@
+planner,InterPlan80,Test14_reactive,source
+PDM-Closed,41.6761,75.1878,historical reference
+RTV-G,62.6851,68.5377,historical reference
+Frozen V4,63.41,76.58,historical reference (seed 0)
+Original VE-hybrid,46.9166,84.2653196108151,historical reference (seed 3407)
+Multi-clearance tree,73.71927551799814,83.73441401647912,prospectively frozen (seed 3407)
+Static-blocker tree,74.75845827722351,83.67845286468815,prospectively frozen (seed 3407)

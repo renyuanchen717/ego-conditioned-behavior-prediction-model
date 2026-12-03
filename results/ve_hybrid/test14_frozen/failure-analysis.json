@@ -1,0 +1,32 @@
+{
+  "multi": {
+    "zero_count": 17,
+    "zero_score_gate_counts": {
+      "no_ego_at_fault_collisions": 4,
+      "drivable_area_compliance": 3,
+      "driving_direction_compliance": 2,
+      "ego_is_making_progress": 10
+    },
+    "ttc_noncompliance": 31,
+    "lowest_type": "high_lateral_acceleration",
+    "smallest_type_gain_vs_v4": "high_lateral_acceleration",
+    "worse_than_v4": 36,
+    "worse_than_rtvg": 57,
+    "ve_score_delta": -0.5309055943359766
+  },
+  "static": {
+    "zero_count": 17,
+    "zero_score_gate_counts": {
+      "no_ego_at_fault_collisions": 4,
+      "drivable_area_compliance": 3,
+      "driving_direction_compliance": 2,
+      "ego_is_making_progress": 10
+    },
+    "ttc_noncompliance": 31,
+    "lowest_type": "high_lateral_acceleration",
+    "smallest_type_gain_vs_v4": "high_lateral_acceleration",
+    "worse_than_v4": 38,
+    "worse_than_rtvg": 58,
+    "ve_score_delta": -0.5868667461269439
+  }
+}

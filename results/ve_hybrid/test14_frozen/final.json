@@ -1,0 +1,79 @@
+{
+  "multi": {
+    "commit": "e037fad8d0b79d6bc875db194c53ab4bea9e4dc2",
+    "coverage": 272,
+    "scenario_types": 14,
+    "metrics_percent": {
+      "drivable_area_compliance": 98.8970588235294,
+      "driving_direction_compliance": 98.34558823529412,
+      "ego_is_comfortable": 86.76470588235294,
+      "ego_is_making_progress": 96.32352941176471,
+      "ego_progress_along_expert_route": 82.16675848582766,
+      "no_ego_at_fault_collisions": 98.16176470588235,
+      "speed_limit_compliance": 99.09369387441109,
+      "time_to_collision_within_bound": 88.6029411764706,
+      "score": 83.73441401647912
+    },
+    "metric_nonnull": {
+      "drivable_area_compliance": 272,
+      "driving_direction_compliance": 272,
+      "ego_is_comfortable": 272,
+      "ego_is_making_progress": 272,
+      "ego_progress_along_expert_route": 272,
+      "no_ego_at_fault_collisions": 272,
+      "speed_limit_compliance": 272,
+      "time_to_collision_within_bound": 272,
+      "score": 272
+    },
+    "zero_scores": 17,
+    "ticks": 40562,
+    "latency_seconds": {
+      "mean": 1.2490840332174724,
+      "median": 0.9868737086653709,
+      "p95": 3.089686126261949,
+      "maximum": 22.925035819411278
+    },
+    "first_start": 1796316664.6482077,
+    "last_completion": 1796339445.704604,
+    "output_bytes": 1309248332
+  },
+  "static": {
+    "commit": "1291e804bfb3e21277e91799ca8436947b16653e",
+    "coverage": 272,
+    "scenario_types": 14,
+    "metrics_percent": {
+      "drivable_area_compliance": 98.8970588235294,
+      "driving_direction_compliance": 98.34558823529412,
+      "ego_is_comfortable": 87.13235294117646,
+      "ego_is_making_progress": 96.32352941176471,
+      "ego_progress_along_expert_route": 82.30140419507178,
+      "no_ego_at_fault_collisions": 97.9779411764706,
+      "speed_limit_compliance": 99.01243086682467,
+      "time_to_collision_within_bound": 88.6029411764706,
+      "score": 83.67845286468815
+    },
+    "metric_nonnull": {
+      "drivable_area_compliance": 272,
+      "driving_direction_compliance": 272,
+      "ego_is_comfortable": 272,
+      "ego_is_making_progress": 272,
+      "ego_progress_along_expert_route": 272,
+      "no_ego_at_fault_collisions": 272,
+      "speed_limit_compliance": 272,
+      "time_to_collision_within_bound": 272,
+      "score": 272
+    },
+    "zero_scores": 17,
+    "ticks": 40562,
+    "latency_seconds": {
+      "mean": 1.2045913404374977,
+      "median": 0.9532774351537228,
+      "p95": 2.9957960803061714,
+      "maximum": 22.852146293967962
+    },
+    "first_start": 1796316664.6480565,
+    "last_completion": 1796339448.56092,
+    "output_bytes": 1310371148
+  },
+  "wall_seconds": 22783.912863492966
+}

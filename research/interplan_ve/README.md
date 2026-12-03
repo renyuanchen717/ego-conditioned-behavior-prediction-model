@@ -19,7 +19,7 @@ At each planning step, VE-hybrid generates a native Vec-QMDP trajectory and trac
 | Driving-direction compliance (%) | 98.75 | 95.625 |
 | Mean of per-scenario mean planning times (s) | 0.649 | 1.189 |
 
-The planner recovered 25 baseline zeros and preserved every positive baseline score. The full evaluation took 96 minutes 50 seconds on two A800 GPUs with other experiments running concurrently. The 80 scenarios informed planner development. Held-out performance is unmeasured. A same-seed diagnostic repeat showed variation in the official lane-change metric for one scenario.
+The planner recovered 25 baseline zeros and preserved every positive baseline score. The full evaluation took 96 minutes 50 seconds on two A800 GPUs with other experiments running concurrently. The 80 scenarios informed planner development. The frozen multi-clearance tree subsequently scored 83.7344 on all 272 Test14-hard reactive scenarios. [Cross-benchmark evaluation](../../results/ve_hybrid/test14_frozen/README.md) A same-seed diagnostic repeat showed variation in the official lane-change metric for one scenario.
 
 ## Reproduce in the prepared AutoDL workspace
 
