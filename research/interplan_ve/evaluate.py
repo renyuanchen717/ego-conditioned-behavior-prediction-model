@@ -45,7 +45,14 @@ assert len(manifest) == len({r['token'] for r in manifest}) == 80
 panel = [r['token'] for r in load(HERE/'panel.json')['rows']]
 tokens = panel[:2] if args.phase == 'smoke' else panel.copy()
 if args.phase == 'full':
-    tokens += [r['token'] for r in manifest if r['token'] not in panel]
+    # Dispatch long simulations first so one GPU is less likely to finish far ahead
+    # of the other. Durations are used only by this offline job queue.
+    def baseline_duration(token):
+        case = BASE / 'runs' / token
+        return (case / 'complete.json').stat().st_mtime - (case / 'command.json').stat().st_mtime
+
+    remaining = [r['token'] for r in manifest if r['token'] not in panel]
+    tokens += sorted(remaining, key=baseline_duration, reverse=True)
 commit = subprocess.check_output(['git','-C',str(REPO),'rev-parse','HEAD'],text=True).strip()
 assert not subprocess.check_output(['git','-C',str(REPO),'status','--porcelain','--untracked-files=no'])
 protocol = dict(commit=commit, config=load(config), baseline=load(BASE/'protocol.json'),
