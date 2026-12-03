@@ -36,5 +36,6 @@
   "lattice_prebuffer_maps": true,
   "lattice_fallback_clearance": 0.12,
   "lattice_heuristic_weight": 1.6,
-  "skip_raster_preprocessing": true
+  "skip_raster_preprocessing": true,
+  "lattice_rejoin_margin": 10.0
 }
