@@ -9,7 +9,7 @@ from tuplan_garage.planning.simulation.planner.pdm_planner.utils.pdm_path import
 
 
 def search(base, ego, observation, max_expansions=20000, clearance=.3,
-           heuristic_weight=1., rejoin_after_blockers=None, prebuffer_maps=False):
+           heuristic_weight=1., rejoin_after_blockers=None, prebuffer_maps=False, steering_cost=0.):
     began=time.perf_counter();vp=ego.car_footprint.vehicle_parameters
     route=base._centerline;line=route.linestring;origin=ego.rear_axle.point.array
     start_station=line.project(Point(*origin))
@@ -41,9 +41,11 @@ def search(base, ego, observation, max_expansions=20000, clearance=.3,
         return (x+(np.sin(h+k*d)-np.sin(h))/k,y+(-np.cos(h+k*d)+np.cos(h))/k,h+k*d)
     def heuristic(pose):return max(0.,float(np.linalg.norm(np.array(pose[:2])-goal[:2]))-1.5)
     start=tuple(ego.rear_axle.serialize());nodes=[(start,-1,0.)];queue=[(heuristic(start),0)];best={key(start):0.};found=None;expansions=0
+    initial_curvature = np.tan(ego.tire_steering_angle) / vp.wheel_base
+    arrival_curvature = [initial_curvature]
     while queue and expansions<max_expansions:
         _,index=heapq.heappop(queue);pose,parent,cost=nodes[index]
-        if cost>best.get(key(pose),float('inf'))+1e-8:continue
+        if cost>best.get(key(pose) + ((arrival_curvature[index],) if steering_cost and index else ()),float('inf'))+1e-8:continue
         expansions+=1;station=line.project(Point(*pose[:2]))
         angle=np.arctan2(np.sin(pose[2]-goal[2]),np.cos(pose[2]-goal[2]))
         if station>=goal_station-1 and np.linalg.norm(np.array(pose[:2])-goal[:2])<1.5 and abs(angle)<.5:
@@ -61,9 +63,13 @@ def search(base, ego, observation, max_expansions=20000, clearance=.3,
         valid=shapely.covers(road,boxes).all(axis=1) & ~shapely.intersects(obstacles,boxes).any(axis=1)
         for curvature,(_,end),ok in zip(controls,children,valid):
             if not ok or np.linalg.norm(np.asarray(end[:2])-origin)>75:continue
-            new_cost=cost+1.+.15*abs(curvature);state_key=key(end)
+            # Integrate a steering-change cost in addition to arc length. Keep the
+            # incoming steering in the search state because it affects the next cost.
+            change = abs(curvature-arrival_curvature[index])
+            new_cost = cost + 1. + .15*abs(curvature) + steering_cost*change
+            state_key = key(end) + ((curvature,) if steering_cost else ())
             if new_cost>=best.get(state_key,float('inf'))-1e-8:continue
-            best[state_key]=new_cost;nodes.append((end,index,new_cost));heapq.heappush(queue,(new_cost+heuristic_weight*heuristic(end),len(nodes)-1))
+            best[state_key]=new_cost;arrival_curvature.append(curvature);nodes.append((end,index,new_cost));heapq.heappush(queue,(new_cost+heuristic_weight*heuristic(end),len(nodes)-1))
     report=dict(found=found is not None,expansions=expansions,search_s=time.perf_counter()-began,clearance_m=clearance)
     if rejoin_after_blockers:
         report.update(rejoin_distance_m=rejoin_distance, heuristic_weight=heuristic_weight)
@@ -93,6 +99,7 @@ def references(planner, ego, observation, lights, state_size):
         planner.lattice_last_search=b._iteration
         margin = planner.config.get('lattice_rejoin_margin')
         options=dict(
+            steering_cost=planner.config.get('lattice_steering_cost', 0.),
             heuristic_weight=planner.config.get('lattice_heuristic_weight', 1.),
             rejoin_after_blockers=(set(ids), margin) if margin is not None else None,
             prebuffer_maps=planner.config.get('lattice_prebuffer_maps', False))
