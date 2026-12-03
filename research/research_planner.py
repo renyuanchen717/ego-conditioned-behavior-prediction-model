@@ -415,6 +415,14 @@ class ResearchPlanner(AbstractPlanner):
             self.scorer._multi_metrics[:,rejected] = 0.
             self.scorer._collision_time_idcs[rejected] = 0.
             self.scorer._ttc_time_idcs[rejected] = 0.
+        approach = None
+        if self.lattice_indices and self.blockers:
+            from pass_approach import approach_credit
+            from rule_candidates import approaching_red_signal
+            if not approaching_red_signal(self.base, ego, lights):
+                approach = approach_credit(self, ego, obs, tracked8)
+                eligible = (scores > 0) & (self.scorer._ttc_time_idcs * .1 > 3.)
+                scores = scores + self.config['approach_weight'] * approach * eligible
         selected=self.choose(scores)
         if self.config.get('verify_optimization') and self.iteration<5 and predictions is not None:
             ref=self.forecast.reference_result
@@ -436,6 +444,7 @@ class ResearchPlanner(AbstractPlanner):
         trajectory=brake if brake is not None else InterpolatedTrajectory(state_array_to_ego_states(raw[selected],[TimePoint(ego.time_point.time_us+i*100000) for i in range(81)],ego.car_footprint.vehicle_parameters))
         self.sync();times['return_preparation']=time.perf_counter()-stamp
         record=dict(iteration=self.iteration,selected=selected,cv_selected=cv_selected,candidates=len(raw),reactors=reactors,targets=len(ids),scores=scores.tolist(),cv_scores=cv_scores.tolist(),multi_metrics=mm.tolist(),weighted_metrics=ww.tolist(),brake=brake is not None,timing=times,total_s=time.perf_counter()-started)
+        if approach is not None:record['approach_credit']=approach.tolist()
         if nearfield_safe is not None:record['nearfield_cv_safe']=nearfield_safe.tolist()
         if self.config.get('lattice_detour'):record.update(lattice_indices=self.lattice_indices,lattice_diagnostic=self.lattice_diagnostic)
         if self.config.get('crosswise_blocker_bypass'):record['crosswise_blockers']=self.crosswise_blocker_ids
