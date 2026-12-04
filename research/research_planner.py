@@ -396,7 +396,9 @@ class ResearchPlanner(AbstractPlanner):
             ids=features['metadata']['track_ids']
             assert all(token in objects for token in ids)
             if ids:
-                self.forecast.prepare(features,ctx,ids,self.base._map_api,ego,origin)
+                pending=getattr(self,'pending_relation',None)
+                if pending is None:self.forecast.prepare(features,ctx,ids,self.base._map_api,ego,origin)
+                else:pending.result()
                 reactors=self.forecast.last['reactors']
                 if self.config.get('verify_relation'):
                     (self.output/'relation_agreement.json').write_text(json.dumps(self.forecast.relation.agreement,indent=2))

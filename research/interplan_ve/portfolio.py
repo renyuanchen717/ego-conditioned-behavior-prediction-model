@@ -1,5 +1,7 @@
 """Rank a Vec-QMDP reference alongside tracked route and clearance proposals."""
 from types import SimpleNamespace
+from concurrent.futures import ThreadPoolExecutor
+import os
 import numpy as np
 import torch
 from planner import VEHybridPlanner
@@ -15,18 +17,28 @@ class PriorProposal(VEHybridPlanner):
         self.signal_history=[]
         self.static_map_cache=({}, {})
 
-    @torch.inference_mode()
-    def prepare_prediction(self,inp):
-        ego=inp.history.current_state[0]
-        self.signal_history.append((ego.time_point.time_s,list(inp.traffic_light_data)))
+    def scene_context(self,inp):
+        self.signal_history.append((inp.history.current_state[0].time_point.time_s,list(inp.traffic_light_data)))
         self.signal_history=self.signal_history[-21:]
         self.ctx,self.scene_origin=context(inp,self._map_api,self.signal_history,self.static_map_cache)
+
+    @torch.inference_mode()
+    def extract_features(self):
         ids=self.ctx['metadata']['ordered_track_ids']
         try:
-            self.f=self.frozen.extract(self.ctx,max_targets=len(ids),target_types=(1,2,3))
+            return self.frozen.extract(self.ctx,max_targets=len(ids),target_types=(1,2,3))
         except ValueError as exc:
             if str(exc)!='No history-selected targets':raise
-            self.f=None
+            return None
+
+    @torch.inference_mode()
+    def prepare_prediction(self,inp):
+        pending=getattr(self,'pending_features',None)
+        if pending is None:
+            self.scene_context(inp)
+            self.f=self.extract_features()
+        else:
+            self.f=pending.result()
         self.target_ids=self.f['metadata']['track_ids'] if self.f is not None else []
         arrays=self.pack_belief(None,None)
         names=('pred_traj_x','pred_traj_y','pred_traj_v','pred_traj_theta','pred_traj_theta_cos','pred_traj_theta_sin','pred_pi')
@@ -41,13 +53,42 @@ class VERoutePortfolio(ResearchPlanner):
         self.prior=PriorProposal(8.,.1,SimpleNamespace(token='online'))
         self.prior.initialize(initialization)
         self.prior.frozen=self.frozen
+        self.scene_worker=ThreadPoolExecutor(max_workers=1) if os.environ.get('VE_SCENE_OVERLAP') else None
 
     def __getstate__(self):
         return {'_compute_trajectory_runtimes':self._compute_trajectory_runtimes}
 
     def compute_planner_trajectory(self,inp):
-        self.vec_reference=self.prior.compute_planner_trajectory(inp)
-        return super().compute_planner_trajectory(inp)
+        if self.scene_worker is None:
+            self.vec_reference=self.prior.compute_planner_trajectory(inp)
+            return super().compute_planner_trajectory(inp)
+        ego=inp.history.current_state[0]
+        self.prior.scene_context(inp)
+        self.prior.pending_features=self.scene_worker.submit(self.prior.extract_features)
+        self.pending_input=inp
+        relation=self.forecast.relation
+        try:
+            # Resolve map queries on the simulator thread before transferring read-only arrays.
+            decoded=relation.roadgraph(self.base._map_api,ego.center.point,self.prior.scene_origin)
+            def prepare_relation():
+                features=self.prior.pending_features.result()
+                if features is not None and features['metadata']['track_ids']:
+                    relation.prepared_roads=decoded
+                    try:
+                        self.forecast.prepare(features,self.prior.ctx,features['metadata']['track_ids'],
+                                              self.base._map_api,ego,self.prior.scene_origin)
+                    finally:
+                        relation.prepared_roads=None
+            self.pending_relation=self.scene_worker.submit(prepare_relation)
+            return super().compute_planner_trajectory(inp)
+        finally:
+            try:
+                self.prior.pending_features.result()
+                if getattr(self,'pending_relation',None) is not None:self.pending_relation.result()
+            finally:
+                self.pending_relation=None
+                self.prior.pending_features=None
+                self.pending_input=None
 
     def prior_for_scoring(self,inp,lights):
         f=self.prior.f if self.prior.f is not None else {'metadata':{'track_ids':[]}}
@@ -100,6 +141,8 @@ class VERoutePortfolio(ResearchPlanner):
                         raw = np.concatenate((raw, proposals['raw'][keep]))
                         full = np.concatenate((full, extra))
                         short = np.concatenate((short, extra[:, :short.shape[1]]))
+        if self.scene_worker is not None:
+            self.vec_reference=self.prior.compute_planner_trajectory(self.pending_input)
         states=ego_states_to_state_array(self.vec_reference.get_sampled_trajectory())
         assert states.shape==(81,raw.shape[2]) and np.isfinite(states).all()
         tracked=self.simulator.simulate_proposals(states[None],ego)

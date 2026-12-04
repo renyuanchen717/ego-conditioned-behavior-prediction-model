@@ -10,6 +10,7 @@ class FastRelation(RelationPredictor):
   self.skip_raster_preprocessing=skip_raster_preprocessing;self.encoding_agreement=[]
   assert not skip_raster_preprocessing or skip_unused_raster
  def roadgraph(self,api,point,origin):
+  if getattr(self,'prepared_roads',None) is not None:return self.prepared_roads
   if not os.environ.get('VE_RELATION_MAP_CACHE'):
    return super().roadgraph(api,point,origin)
   from relation_roadgraph import encode_roads
