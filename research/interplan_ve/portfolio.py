@@ -57,6 +57,7 @@ class VERoutePortfolio(ResearchPlanner):
         self.prior.frozen=self.frozen
         from scene_process import SceneProcess
         self.scene_process = SceneProcess() if os.environ.get('VE_SCENE_PROCESS') else None
+        self.native_worker=ThreadPoolExecutor(max_workers=1) if os.environ.get("VE_NATIVE_OVERLAP") else None
         self.scene_worker=ThreadPoolExecutor(max_workers=1) if os.environ.get('VE_SCENE_OVERLAP') else None
 
     def __getstate__(self):
@@ -71,6 +72,7 @@ class VERoutePortfolio(ResearchPlanner):
         self.prior.pending_features=(self.scene_worker.submit(self.scene_process.extract,self.prior.ctx)
                                      if self.scene_process else self.scene_worker.submit(self.prior.extract_features))
         self.pending_input=inp
+        self.pending_native=None
         relation=self.forecast.relation
         try:
             # Resolve map queries on the simulator thread before transferring read-only arrays.
@@ -85,9 +87,12 @@ class VERoutePortfolio(ResearchPlanner):
                     finally:
                         relation.prepared_roads=None
             self.pending_relation=self.scene_worker.submit(prepare_relation)
+            if self.native_worker:
+                self.pending_native=self.native_worker.submit(self.prior.compute_planner_trajectory,inp)
             return super().compute_planner_trajectory(inp)
         finally:
             try:
+                if self.pending_native is not None:self.pending_native.result()
                 self.prior.pending_features.result()
                 if getattr(self,'pending_relation',None) is not None:self.pending_relation.result()
             finally:
@@ -147,7 +152,8 @@ class VERoutePortfolio(ResearchPlanner):
                         full = np.concatenate((full, extra))
                         short = np.concatenate((short, extra[:, :short.shape[1]]))
         if self.scene_worker is not None:
-            self.vec_reference=self.prior.compute_planner_trajectory(self.pending_input)
+            self.vec_reference=(self.pending_native.result() if self.pending_native is not None
+                                else self.prior.compute_planner_trajectory(self.pending_input))
         states=self.vec_reference if self.prior.array_reference else ego_states_to_state_array(self.vec_reference.get_sampled_trajectory())
         assert states.shape==(81,raw.shape[2]) and np.isfinite(states).all()
         tracked=self.simulator.simulate_proposals(states[None],ego)
