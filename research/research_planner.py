@@ -413,6 +413,7 @@ class ResearchPlanner(AbstractPlanner):
         predictions=np.concatenate((xy,angle[...,None]),axis=-1)
         return predictions, choices, representatives
 
+    @torch.inference_mode()
     def compute_planner_trajectory(self,inp):
         started=time.perf_counter();times={}
         if self.config['prediction']=='official':
