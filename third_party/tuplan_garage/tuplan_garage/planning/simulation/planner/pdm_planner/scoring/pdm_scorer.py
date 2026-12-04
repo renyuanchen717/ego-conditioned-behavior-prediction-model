@@ -1,6 +1,8 @@
 import copy
 from typing import Dict, List, Optional
 
+import os
+
 import numpy as np
 import numpy.typing as npt
 from nuplan.common.actor_state.ego_state import EgoState
@@ -387,21 +389,8 @@ class PDMScorer:
 
         self._multi_metrics[MultiMetricIndex.NO_COLLISION] = no_collision_scores
 
-    def _calculate_ttc(self):
-        """
-        Re-implementation of nuPlan's time-to-collision metric.
-        """
-
-        ttc_scores = np.ones(self._num_proposals, dtype=np.float64)
-        temp_collided_track_ids = {
-            proposal_idx: copy.deepcopy(self._observation.collided_track_ids)
-            for proposal_idx in range(self._num_proposals)
-        }
-
-        # calculate TTC for 1s in the future with less temporal resolution.
-        future_time_idcs = np.arange(0, 10, 3)
+    def _project_ttc_polygons(self, speeds, future_time_idcs):
         n_future_steps = len(future_time_idcs)
-
         # create polygons for each ego position and 1s future projection
         coords_exterior = self._ego_coords.copy()
         coords_exterior[:, :, BBCoordsIndex.CENTER, :] = coords_exterior[
@@ -409,11 +398,6 @@ class PDMScorer:
         ]
         coords_exterior_time_steps = np.repeat(
             coords_exterior[:, :, None], n_future_steps, axis=2
-        )
-
-        speeds = np.hypot(
-            self._states[..., StateIndex.VELOCITY_X],
-            self._states[..., StateIndex.VELOCITY_Y],
         )
 
         dxy_per_s = np.stack(
@@ -430,7 +414,36 @@ class PDMScorer:
                 coords_exterior_time_steps[:, :, idx] + dxy_per_s[:, :, None] * delta_t
             )
 
-        polygons = creation.polygons(coords_exterior_time_steps)
+        return creation.polygons(coords_exterior_time_steps)
+
+    def _calculate_ttc(self):
+        """
+        Re-implementation of nuPlan's time-to-collision metric.
+        """
+
+        ttc_scores = np.ones(self._num_proposals, dtype=np.float64)
+        temp_collided_track_ids = {
+            proposal_idx: copy.deepcopy(self._observation.collided_track_ids)
+            for proposal_idx in range(self._num_proposals)
+        }
+
+        # calculate TTC for 1s in the future with less temporal resolution.
+        future_time_idcs = np.arange(0, 10, 3)
+        n_future_steps = len(future_time_idcs)
+
+        speeds = np.hypot(
+            self._states[..., StateIndex.VELOCITY_X],
+            self._states[..., StateIndex.VELOCITY_Y],
+        )
+
+        reuse = bool(os.environ.get("VE_TTC_REUSE"))
+        if reuse and getattr(self, "_ttc_source_states", None) is self._states:
+            polygons = self._ttc_projections
+        else:
+            polygons = self._project_ttc_polygons(speeds, future_time_idcs)
+            if reuse:
+                self._ttc_source_states = self._states
+                self._ttc_projections = polygons
 
         # check collision for each proposal and projection
         for time_idx in range(self._proposal_sampling.num_poses + 1):
@@ -445,6 +458,8 @@ class PDMScorer:
                     continue
 
                 for proposal_idx, geometry_idx in zip(intersecting[0], intersecting[1]):
+                    if reuse and ttc_scores[proposal_idx] == 0:
+                        continue
                     token = self._observation[current_time_idx].tokens[geometry_idx]
                     if (
                         (self._observation.red_light_token in token)

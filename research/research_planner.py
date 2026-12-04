@@ -316,6 +316,9 @@ class ResearchPlanner(AbstractPlanner):
                     setattr(s,name,getattr(shared,name)[indices].copy())
                 s._multi_metrics=shared._multi_metrics[:,indices].copy()
                 s._weighted_metrics=shared._weighted_metrics[:,indices].copy()
+                if getattr(shared, "_ttc_source_states", None) is states:
+                    s._ttc_source_states = s._states
+                    s._ttc_projections = shared._ttc_projections[indices]
                 s._calculate_no_at_fault_collision();s._calculate_ttc()
             if mm is None:
                 mm=np.zeros((len(s._multi_metrics),count));ww=np.zeros((len(s._weighted_metrics),count))

@@ -30,12 +30,15 @@ for source in sorted((work/'runtime-output/three-plan-base-clean').glob('*/first
     with np.load(source,allow_pickle=True) as data:
         raw,pred,ids = data['raw'],data['predictions'],data['ids'].tolist()
     rows = {}
-    for arm in ('reference','native','solve'):
+    for arm in ('reference','native','solve','ttc'):
         os.environ.pop('VE_ROLLOUT_LIBRARY',None)
         os.environ.pop('VE_PROFILE_CHOLESKY',None)
         if arm != 'reference':
             os.environ['VE_ROLLOUT_LIBRARY']=str(work/'runtime-output/three-plan-build/rollout.so')
-        if arm == 'solve':
+        os.environ.pop('VE_TTC_REUSE',None)
+        if arm == 'ttc':
+            os.environ['VE_TTC_REUSE']='1'
+        if arm in ('solve','ttc'):
             os.environ['VE_PROFILE_CHOLESKY']='1'
         simulator = PDMSimulator(TrajectorySampling(num_poses=80,interval_length=.1))
         tracked = simulator.simulate_proposals(raw,ego)
