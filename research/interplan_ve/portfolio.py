@@ -53,6 +53,8 @@ class VERoutePortfolio(ResearchPlanner):
         self.prior=PriorProposal(8.,.1,SimpleNamespace(token='online'))
         self.prior.initialize(initialization)
         self.prior.frozen=self.frozen
+        from scene_process import SceneProcess
+        self.scene_process = SceneProcess() if os.environ.get('VE_SCENE_PROCESS') else None
         self.scene_worker=ThreadPoolExecutor(max_workers=1) if os.environ.get('VE_SCENE_OVERLAP') else None
 
     def __getstate__(self):
@@ -64,7 +66,8 @@ class VERoutePortfolio(ResearchPlanner):
             return super().compute_planner_trajectory(inp)
         ego=inp.history.current_state[0]
         self.prior.scene_context(inp)
-        self.prior.pending_features=self.scene_worker.submit(self.prior.extract_features)
+        self.prior.pending_features=(self.scene_worker.submit(self.scene_process.extract,self.prior.ctx)
+                                     if self.scene_process else self.scene_worker.submit(self.prior.extract_features))
         self.pending_input=inp
         relation=self.forecast.relation
         try:
