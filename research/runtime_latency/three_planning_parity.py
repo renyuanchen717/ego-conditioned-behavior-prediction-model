@@ -48,7 +48,7 @@ for source in sorted((work/'runtime-output/three-plan-base-clean').glob('*/first
         os.environ.pop('VE_ROLLOUT_LIBRARY',None)
         os.environ.pop('VE_PROFILE_CHOLESKY',None)
         if arm != 'reference':
-            os.environ['VE_ROLLOUT_LIBRARY']=str(work/'runtime-output/three-plan-build/rollout.so')
+            os.environ['VE_ROLLOUT_LIBRARY']=os.environ['VE_COMPARE_LIBRARY']
         os.environ.pop('VE_TTC_REUSE',None)
         if arm == 'ttc':
             os.environ['VE_TTC_REUSE']='1'
