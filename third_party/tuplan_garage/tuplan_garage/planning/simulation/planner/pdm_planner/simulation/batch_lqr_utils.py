@@ -206,7 +206,7 @@ def _fit_initial_curvature_and_curvature_rate_profile(
     return initial_curvature, curvature_rate_profile
 
 
-def get_velocity_curvature_profiles_with_derivatives_from_poses(
+def _frozen_profiles(
     discretization_time: float,
     poses: npt.NDArray[np.float64],
     jerk_penalty: float,
@@ -269,3 +269,50 @@ def get_velocity_curvature_profiles_with_derivatives_from_poses(
         curvature_profile,
         curvature_rate_profile,
     )
+# Each candidate solves independent least-squares systems using the frozen solver.
+from concurrent.futures import ThreadPoolExecutor
+from functools import lru_cache
+import os
+
+@lru_cache(maxsize=1)
+def _profile_pool(workers):
+    return ThreadPoolExecutor(max_workers=workers, thread_name_prefix="pdm-profile")
+
+def get_velocity_curvature_profiles_with_derivatives_from_poses(
+    discretization_time, poses, jerk_penalty, curvature_rate_penalty
+):
+    workers = min(int(os.environ.get("VE_TRACK_THREADS", "4")), len(poses))
+    def fit(chunk):
+        return _frozen_profiles(discretization_time, chunk, jerk_penalty, curvature_rate_penalty)
+    if workers <= 1:
+        return fit(poses)
+    def parallel():
+        chunks = np.array_split(poses, workers, axis=0)
+        return tuple(np.concatenate(parts, axis=0) for parts in
+                     zip(*_profile_pool(workers).map(fit, chunks)))
+    if not os.environ.get("VE_TRACK_AUDIT"):
+        return parallel()
+    import json
+    from pathlib import Path
+    from time import perf_counter
+    log = Path(os.environ["VE_OUTPUT"]) / "tracker-parity.jsonl"
+    global _audit_calls
+    _audit_calls = globals().get("_audit_calls", 0) + 1
+    def timed(fn):
+        start = perf_counter()
+        value = fn()
+        return value, perf_counter() - start
+    if _audit_calls % 2:
+        frozen, serial_s = timed(lambda: fit(poses))
+        fast, parallel_s = timed(parallel)
+    else:
+        fast, parallel_s = timed(parallel)
+        frozen, serial_s = timed(lambda: fit(poses))
+    equal = [a.shape == b.shape and a.dtype == b.dtype and a.tobytes() == b.tobytes()
+             for a,b in zip(frozen, fast)]
+    with log.open("a") as stream:
+        print(json.dumps(dict(count=len(poses), equal=equal, serial_s=serial_s,
+                              parallel_s=parallel_s)), file=stream)
+    if not all(equal):
+        raise AssertionError("Frozen and threaded tracking profiles differ")
+    return fast
