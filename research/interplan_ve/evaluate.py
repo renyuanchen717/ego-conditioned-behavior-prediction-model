@@ -104,7 +104,7 @@ def run(slot):
             start=time.time()
             with (case/'console.log').open('w') as stream:
                 worker=subprocess.Popen(cmd,cwd=HERE,stdout=stream,stderr=subprocess.STDOUT,
-                    env=dict(env,VE_OUTPUT=str(case),RAD_OUTPUT=str(case),CUDA_VISIBLE_DEVICES=str(slot)))
+                    env=dict(env,VE_OUTPUT=str(case),RAD_OUTPUT=str(case),CUDA_VISIBLE_DEVICES=str(slot % 2)))
                 with mutex:
                     state['active'][str(slot)]=dict(token=token,pid=worker.pid,started=start)
                     update()
@@ -132,7 +132,7 @@ def run(slot):
                 state['active'].pop(str(slot),None)
                 update()
 update()
-with ThreadPoolExecutor(2) as pool:list(pool.map(run,[0,1]))
+with ThreadPoolExecutor(4) as pool:list(pool.map(run,range(4)))
 state['phase']='failed' if state['errors'] else 'finished' if args.phase=='full' else args.phase+'_complete'
 update()
 if state['errors']:raise SystemExit(1)

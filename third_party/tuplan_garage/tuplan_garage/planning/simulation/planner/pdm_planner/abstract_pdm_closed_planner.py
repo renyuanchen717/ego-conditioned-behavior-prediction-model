@@ -117,6 +117,12 @@ class AbstractPDMClosedPlanner(AbstractPDMPlanner):
         :param current_lane: current or starting lane of path-planning
         :return: lists of paths (0-index is centerline)
         """
+        key = (id(self._map_api), current_lane.id, type(current_lane),
+               tuple(self._route_roadblock_dict), tuple(self._route_lane_dict),
+               tuple(self._lateral_offsets) if self._lateral_offsets is not None else None)
+        if getattr(self, "_path_cache_key", None) == key:
+            self._centerline = self._path_cache[0]
+            return list(self._path_cache)
         centerline_discrete_path = self._get_discrete_centerline(current_lane)
         self._centerline = PDMPath(centerline_discrete_path)
 
@@ -131,6 +137,8 @@ class AbstractPDMClosedPlanner(AbstractPDMPlanner):
                 )
                 output_paths.append(PDMPath(offset_discrete_path))
 
+        self._path_cache_key = key
+        self._path_cache = tuple(output_paths)
         return output_paths
 
     def _get_closed_loop_trajectory(

@@ -176,20 +176,14 @@ class PDMObservation:
 
         traffic_light_polygons = np.array(traffic_light_polygons, dtype=np.object_)
 
-        for sample in np.arange(
-            0,
-            self._observation_samples + self._observation_sample_res,
-            self._observation_sample_res,
-        ):
-            if has_dynamic_object:
-                delta_t = float(sample) * self._sample_interval
-                dynamic_object_coords_t = (
-                    dynamic_object_coords + delta_t * dynamic_object_dxy[:, None]
-                )
-                dynamic_object_polygons = shapely.creation.polygons(
-                    dynamic_object_coords_t
-                )
-
+        samples=np.arange(0,self._observation_samples+self._observation_sample_res,self._observation_sample_res)
+        if has_dynamic_object:
+            deltas=samples.astype(np.float64)*self._sample_interval
+            corners=dynamic_object_coords[None]+deltas[:,None,None,None]*dynamic_object_dxy[None,:,None,:]
+            all_dynamic=shapely.creation.polygons(corners)
+        tokens=static_object_tokens+dynamic_object_tokens+traffic_light_tokens
+        for index,sample in enumerate(samples):
+            if has_dynamic_object:dynamic_object_polygons=all_dynamic[index]
             all_polygons = np.concatenate(
                 [
                     static_object_polygons,
@@ -200,7 +194,7 @@ class PDMObservation:
             )
 
             occupancy_map = PDMOccupancyMap(
-                static_object_tokens + dynamic_object_tokens + traffic_light_tokens,
+                tokens,
                 all_polygons,
             )
             self._occupancy_maps.append(occupancy_map)
