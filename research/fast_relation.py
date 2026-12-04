@@ -1,4 +1,5 @@
 """Preserve M2I pair batches; vectorize leave-one-vector-out max pooling."""
+import os
 import torch
 import numpy as np
 from m2i_live import RelationPredictor
@@ -8,6 +9,14 @@ class FastRelation(RelationPredictor):
   super().__init__(checkpoint);self.verify=verify;self.skip_unused_raster=skip_unused_raster;self.packed=packed;self.calls=0;self.agreement=[]
   self.skip_raster_preprocessing=skip_raster_preprocessing;self.encoding_agreement=[]
   assert not skip_raster_preprocessing or skip_unused_raster
+ def roadgraph(self,api,point,origin):
+  if not os.environ.get('VE_RELATION_MAP_CACHE'):
+   return super().roadgraph(api,point,origin)
+  from relation_roadgraph import encode_roads
+  if getattr(self,'_map_cache_api',None) is not api:
+   self._map_cache_api=api
+   self._static_samples={}
+  return encode_roads(api,point,origin,self._static_samples)
  def encode(self,trajectory,valid,types,decoded):
   if not self.skip_raster_preprocessing:return super().encode(trajectory,valid,types,decoded)
   import m2i_live as base

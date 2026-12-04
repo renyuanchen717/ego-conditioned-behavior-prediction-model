@@ -26,6 +26,20 @@ for source in sorted((work/'runtime-output/three-plan-base-clean').glob('*/first
     p.initialize(PlannerInitialization(log.scenario.get_route_roadblock_ids(),log.scenario.get_mission_goal(),log.scenario.map_api))
     p.generate(ego,sample.observation,list(sample.traffic_light_status))
     p.lattice_indices = json.loads((source.parent/'steps.jsonl').read_text().splitlines()[0])['lattice_indices']
+    from fast_relation import FastRelation
+    from m2i_live import RelationPredictor
+    encoder=object.__new__(FastRelation)
+    map_checks=0
+    for frame in log.simulation_history.data[:18]:
+        point=frame.ego_state.center.point
+        origin=frame.ego_state.rear_axle.point.array
+        expected=RelationPredictor.roadgraph(encoder,log.scenario.map_api,point,origin)
+        os.environ['VE_RELATION_MAP_CACHE']='1'
+        actual=encoder.roadgraph(log.scenario.map_api,point,origin)
+        assert set(actual)==set(expected)
+        for key in expected:
+            np.testing.assert_array_equal(actual[key],expected[key])
+        map_checks+=1
     objects = {o.track_token:o for o in sample.observation.tracked_objects}
     with np.load(source,allow_pickle=True) as data:
         raw,pred,ids = data['raw'],data['predictions'],data['ids'].tolist()
@@ -53,7 +67,7 @@ for source in sorted((work/'runtime-output/three-plan-base-clean').glob('*/first
         outputs = [np.array(x,copy=True) for x in (tracked, cv, scores, p.scorer._multi_metrics,
                     p.scorer._ttc_time_idcs, p.scorer._collision_time_idcs)]
         if arm=='reference': reference=outputs
-        rows[arm] = dict(max_state_abs=float(np.max(np.abs(tracked-reference[0]))),
+        rows[arm] = dict(map_frames=map_checks, max_state_abs=float(np.max(np.abs(tracked-reference[0]))),
                      tracker_ms=timings, max_cv_abs=float(np.max(np.abs(cv-reference[1]))),
                      max_score_abs=float(np.max(np.abs(scores-reference[2]))),
                      safety_exact=all(np.array_equal(a,b) for a,b in zip(outputs[3:],reference[3:])),
