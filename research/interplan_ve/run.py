@@ -22,4 +22,7 @@ def checked(cfg,**kwargs):
     (Path(os.environ['VE_OUTPUT'])/'effective_config.yaml').write_text(OmegaConf.to_yaml(cfg,resolve=True))
     return simulate(cfg,**kwargs)
 runner.run_simulation=checked
+if os.environ.get('VE_SUB200_AUDIT'):
+    from sub200_audit import install
+    install()
 runner.main()
