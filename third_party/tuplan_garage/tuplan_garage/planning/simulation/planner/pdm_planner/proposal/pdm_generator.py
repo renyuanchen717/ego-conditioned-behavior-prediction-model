@@ -36,6 +36,9 @@ from tuplan_garage.planning.simulation.planner.pdm_planner.utils.pdm_geometry_ut
 )
 
 
+from .leader_footprint import leading_boxes
+
+
 class PDMGenerator:
     """Class to generate proposals in PDM."""
 
@@ -181,6 +184,7 @@ class PDMGenerator:
             dtype=np.float64,
         )  # progress, velocity, rear-length
 
+        self._leader_footprints = {}
         # reset caches
         self._driving_corridor_cache: Dict[int, Polygon] = {}
 
@@ -297,8 +301,12 @@ class PDMGenerator:
                     ].linestring.project(self._observation[time_idx][object].centroid)
                     object_progress_dict[object] = object_progress
 
-            # select leading agent for each proposal individually
-            for proposal_idx in lateral_batch_idcs:
+            boxes = None
+            if object_progress_dict:
+                poses = self._state_array[lateral_batch_idcs,time_idx-1,StateIndex.STATE_SE2]
+                boxes = leading_boxes(poses,self._vehicle_parameters,self._leader_footprints)
+            # Keep candidate ordering, including existing leader-field carry between rows.
+            for row, proposal_idx in enumerate(lateral_batch_idcs):
                 current_ego_progress = self._state_idm_array[
                     proposal_idx, time_idx - 1, StateIDMIndex.PROGRESS
                 ]
@@ -316,9 +324,7 @@ class PDMGenerator:
                             proposal_idx, time_idx - 1, StateIndex.STATE_SE2
                         ]
                     )
-                    ego_polygon: Polygon = CarFootprint.build_from_rear_axle(
-                        current_state_se2, self._vehicle_parameters
-                    ).oriented_box.geometry
+                    ego_polygon = boxes[row]
 
                     relative_distances = [
                         ego_polygon.distance(self._observation[time_idx][agent])
