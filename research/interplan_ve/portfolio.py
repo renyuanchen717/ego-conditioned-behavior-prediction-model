@@ -52,6 +52,7 @@ class VERoutePortfolio(ResearchPlanner):
         if os.environ.get("VE_SCENE_TF32"):torch.backends.cuda.matmul.allow_tf32=True
         super().initialize(initialization)
         self.prior=PriorProposal(8.,.1,SimpleNamespace(token='online'))
+        self.prior.array_reference=bool(os.environ.get("VE_ARRAY_REFERENCE"))
         self.prior.initialize(initialization)
         self.prior.frozen=self.frozen
         from scene_process import SceneProcess
@@ -147,7 +148,7 @@ class VERoutePortfolio(ResearchPlanner):
                         short = np.concatenate((short, extra[:, :short.shape[1]]))
         if self.scene_worker is not None:
             self.vec_reference=self.prior.compute_planner_trajectory(self.pending_input)
-        states=ego_states_to_state_array(self.vec_reference.get_sampled_trajectory())
+        states=self.vec_reference if self.prior.array_reference else ego_states_to_state_array(self.vec_reference.get_sampled_trajectory())
         assert states.shape==(81,raw.shape[2]) and np.isfinite(states).all()
         tracked=self.simulator.simulate_proposals(states[None],ego)
         return (np.concatenate((raw,states[None])),np.concatenate((short,tracked[:,:short.shape[1]])),np.concatenate((full,tracked)))
