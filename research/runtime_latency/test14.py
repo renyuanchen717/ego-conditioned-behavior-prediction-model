@@ -74,3 +74,16 @@ for names in [plan['local'],*plan['batches']]:
                 db.unlink()
         common.save(out/'status.json',dict(completed=sum(done(r) for r in common.M),total=len(common.M)))
 assert all(done(r) for r in common.M)
+frames=[]
+for r in common.M:
+    d=out/'runs/accelerated'/r['token']
+    m=common.load(d/'complete.json')
+    df=common.pd.read_parquet(d/m['metric'])
+    row=df[df.scenario==r['token']]
+    assert len(row)==1 and row.scenario_type.item()==r['scenario_type']
+    frames.append(row.iloc[0])
+df=common.pd.DataFrame(frames)
+reference=common.load(frozen/'final.json')['multi']['metrics_percent']
+metrics={k:float(100*df[k].mean()) for k in reference}
+df.to_csv(out/'per-scenario.csv',index=False)
+common.save(out/'quality.json',dict(coverage=len(df),metrics_percent=metrics,delta_points={k:metrics[k]-reference[k] for k in reference}))
