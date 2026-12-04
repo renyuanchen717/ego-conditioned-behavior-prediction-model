@@ -13,5 +13,6 @@ r=json.load(open(sys.argv[1]))
 print(r,flush=True)
 assert all(r['mismatches'][k]==0 for k in ('selected','candidates','nearfield_cv_safe','collision_times_s','ttc_times_s','multi_metrics')), 'Investigate diagnostic difference'
 PY
+bash research/runtime_latency/trace.sh > "$out/trace.log" 2>&1
 bash research/runtime_latency/evaluate.sh smoke
 bash research/runtime_latency/evaluate.sh full
