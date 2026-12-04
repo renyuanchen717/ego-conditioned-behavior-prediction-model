@@ -1,4 +1,6 @@
 from typing import Tuple
+import os
+from functools import lru_cache
 
 import numpy as np
 import numpy.typing as npt
@@ -17,6 +19,20 @@ INITIAL_CURVATURE_PENALTY = 1e-10
 
 # helper function to apply matrix multiplication over a batch-dim
 batch_matmul = lambda a, b: np.einsum("bij, bjk -> bik", a, b)
+
+
+if os.environ.get("VE_GRAM_LIBRARY"):
+    from .profile_gram import gram as design_gram
+else:
+    def design_gram(design):
+        return batch_matmul(design.transpose(0, 2, 1), design)
+
+
+@lru_cache(maxsize=16)
+def jerk_gram(size):
+    diff = _make_banded_difference_matrix(size - 2)
+    regularizer = np.pad(diff, ((0, 0), (1, 0)))[None]
+    return batch_matmul(regularizer.transpose(0, 2, 1), regularizer)
 
 
 def _generate_profile_from_initial_condition_and_derivatives(
@@ -127,17 +143,11 @@ def _fit_initial_velocity_and_acceleration_profile(
     # Regularization using jerk penalty, i.e. difference of acceleration values.
     # If there are M displacements, then we have M - 1 acceleration values.
     # That means we have M - 2 jerk values, thus we make a banded difference matrix of that size.
-    banded_matrix = _make_banded_difference_matrix(num_displacements - 2)
-    R: npt.NDArray[np.float64] = np.block(
-        [np.zeros((len(banded_matrix), 1)), banded_matrix]
-    )
-    R = np.repeat(R[None, ...], batch_size, axis=0)
-
-    A_T, R_T = np.transpose(A, (0, 2, 1)), np.transpose(R, (0, 2, 1))
+    A_T = A.transpose(0, 2, 1)
 
     # Compute regularized least squares solution.
     intermediate_solution = batch_matmul(
-        np.linalg.pinv(batch_matmul(A_T, A) + jerk_penalty * batch_matmul(R_T, R)), A_T
+        np.linalg.pinv(design_gram(A) + jerk_penalty * jerk_gram(num_displacements)), A_T
     )
     x = np.einsum("bij, bj -> bi", intermediate_solution, y)
 
@@ -196,7 +206,7 @@ def _fit_initial_curvature_and_curvature_rate_profile(
     # Compute regularized least squares solution.
     A_T = A.transpose(0, 2, 1)
 
-    intermediate = batch_matmul(np.linalg.pinv(batch_matmul(A_T, A) + Q), A_T)
+    intermediate = batch_matmul(np.linalg.pinv(design_gram(A) + Q), A_T)
     x = np.einsum("bij,bj->bi", intermediate, y)
 
     # Extract profile from solution.

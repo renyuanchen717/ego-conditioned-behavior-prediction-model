@@ -1,0 +1,6 @@
+#!/bin/bash
+set -eu
+repo=$(cd "$(dirname "$0")/../.." && pwd)
+build="$repo/../runtime-output/build"
+mkdir -p "$build"
+c++ -std=c++17 -O3 -ffp-contract=off -fPIC -shared "$repo/third_party/tuplan_garage/tuplan_garage/planning/simulation/planner/pdm_planner/simulation/profile_gram.cpp" -o "$build/gram.so"
