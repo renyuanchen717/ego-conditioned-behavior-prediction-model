@@ -408,7 +408,24 @@ class ResearchPlanner(AbstractPlanner):
                 plan[:,:,:2]-=origin
                 if self.config.get('shared_forecast_ablation'):
                     plan[:]=plan[cv_selected].copy()
-                local,choices=self.forecast.predict(features,torch.tensor(plan,dtype=torch.float32),ctx,ids)
+                budget=int(os.environ.get('VE_FORECAST_PLANS','0'))
+                representatives=[cv_selected]
+                if 0<budget<len(plan) and reactors:
+                    # Farthest-first coverage over the same absolute eight-second XY series.
+                    nearest=np.full(len(plan),np.inf)
+                    groups=np.zeros(len(plan),dtype=int)
+                    while True:
+                        distance=np.linalg.norm(plan[:,:,:2]-plan[representatives[-1],:,:2],axis=-1).max(axis=1)
+                        groups[distance<nearest]=len(representatives)-1
+                        nearest=np.minimum(nearest,distance)
+                        if len(representatives)>=budget or nearest.max()==0:break
+                        representatives.append(int(nearest.argmax()))
+                    decoded,mode=self.forecast.predict(features,torch.tensor(plan[representatives],dtype=torch.float32),ctx,ids)
+                    local=decoded[groups]
+                    choices=np.asarray(mode)[groups]
+                else:
+                    representatives=list(range(len(plan)))
+                    local,choices=self.forecast.predict(features,torch.tensor(plan,dtype=torch.float32),ctx,ids)
                 yaw=features['yaw'].numpy();c,s=np.cos(yaw),np.sin(yaw)
                 rotation=np.stack([c,s,-s,c],-1).reshape(-1,2,2)
                 world=np.einsum('bnti,nij->bntj',local,rotation)+features['origin'].numpy()[None,:,None]+origin
@@ -526,6 +543,7 @@ class ResearchPlanner(AbstractPlanner):
         trajectory=brake if brake is not None else InterpolatedTrajectory(state_array_to_ego_states(raw[selected],[TimePoint(ego.time_point.time_us+i*100000) for i in range(81)],ego.car_footprint.vehicle_parameters))
         self.sync();times['return_preparation']=time.perf_counter()-stamp
         record=dict(iteration=self.iteration,selected=int(selected),cv_selected=int(cv_selected),candidates=len(raw),reactors=reactors,targets=len(ids),scores=scores.tolist(),cv_scores=cv_scores.tolist(),multi_metrics=mm.tolist(),weighted_metrics=ww.tolist(),brake=brake is not None,timing=times,total_s=time.perf_counter()-started)
+        record['forecast_plan_count']=len(representatives) if predictions is not None and reactors else 0
         record['road_intervention'] = bool(selected != previous_selection)
         if contact is not None:record['parked_contact_s']=[float(x) if np.isfinite(x) else None for x in contact]
         if approach is not None:record['approach_credit']=approach.tolist()
