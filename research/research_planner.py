@@ -96,6 +96,7 @@ class ResearchPlanner(AbstractPlanner):
         self.init=initialization
         base_config=OmegaConf.load(bootstrap.REPO/'planners/rtvg/planner.yaml').pdm_closed_planner
         if 'lateral_offsets' in self.config:base_config.lateral_offsets=self.config['lateral_offsets']
+        if os.environ.get('VE_CENTER_IDM'):base_config.lateral_offsets=[]
         if 'map_radius' in self.config:base_config.map_radius=float(self.config['map_radius'])
         if os.environ.get('VE_SPEED_FRACTIONS'):
             fractions=[float(x) for x in os.environ['VE_SPEED_FRACTIONS'].split(',')]
@@ -170,7 +171,7 @@ class ResearchPlanner(AbstractPlanner):
             from rule_candidates import refresh_paths
             self.added_lanes=refresh_paths(b,ego,self.config.get('adjacent_lanes',False),self.config.get('persist_adjacent_paths',False),self.config.get('adjacent_connectors',False))
         else:b._update_proposal_manager(ego)
-        if os.environ.get('VE_ROUTE_PROPOSALS'):
+        if os.environ.get('VE_ROUTE_PROPOSALS') and not os.environ.get('VE_CENTER_IDM'):
             # Direct speed profiles are supplemental to the native traffic-aware proposal.
             from rule_candidates import free_flow_references
             current_speed=float(ego.dynamic_car_state.speed)
