@@ -42,6 +42,11 @@ for source in sorted((work/'runtime-output/three-plan-base-clean').glob('*/first
             os.environ['VE_PROFILE_CHOLESKY']='1'
         simulator = PDMSimulator(TrajectorySampling(num_poses=80,interval_length=.1))
         tracked = simulator.simulate_proposals(raw,ego)
+        timings=[]
+        for _ in range(5):
+            started=time.perf_counter()
+            tracked=simulator.simulate_proposals(raw,ego)
+            timings.append((time.perf_counter()-started)*1000)
         states = tracked[:,:41]
         cv = p.score(states,ego,p.base._observation).copy()
         scores = p.conditional_scores(states,ego,pred,ids,objects,cv_scorer=p.scorer) if pred.ndim==4 else cv
@@ -49,7 +54,7 @@ for source in sorted((work/'runtime-output/three-plan-base-clean').glob('*/first
                     p.scorer._ttc_time_idcs, p.scorer._collision_time_idcs)]
         if arm=='reference': reference=outputs
         rows[arm] = dict(max_state_abs=float(np.max(np.abs(tracked-reference[0]))),
-                     max_cv_abs=float(np.max(np.abs(cv-reference[1]))),
+                     tracker_ms=timings, max_cv_abs=float(np.max(np.abs(cv-reference[1]))),
                      max_score_abs=float(np.max(np.abs(scores-reference[2]))),
                      safety_exact=all(np.array_equal(a,b) for a,b in zip(outputs[3:],reference[3:])),
                      ranking_exact=bool(np.array_equal(np.argsort(scores,kind='stable'),np.argsort(reference[2],kind='stable'))),
