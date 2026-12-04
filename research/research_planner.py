@@ -39,7 +39,7 @@ def predicted_observation(base, trajectories, ids, objects):
         result._occupancy_maps.append(PDMOccupancyMap(occupancy.tokens,polygons))
     return result
 
-def predicted_observation_vectorized(base,trajectories,ids,objects,max_time_index=None):
+def predicted_observation_vectorized(base,trajectories,ids,objects,max_time_index=None,cache=None):
     result=copy.copy(base);result._occupancy_maps=[]
     occupancy_maps=base._occupancy_maps
     if max_time_index is not None:
@@ -51,14 +51,24 @@ def predicted_observation_vectorized(base,trajectories,ids,objects,max_time_inde
     heading=trajectories[:,:,2];c,s=np.cos(heading),np.sin(heading)
     rotation=np.stack([c,s,-s,c],-1).reshape(*heading.shape,2,2)
     corners=offsets@rotation+trajectories[:,:,:2,None].transpose(0,1,3,2)
-    polygons=shapely.polygons(corners)
-    for k,occupancy in enumerate(occupancy_maps):
+    if cache is None:cache={}
+    if 'indices' not in cache:
+        cache['indices']=[]
+        for occupancy in occupancy_maps:
+            pairs=[(occupancy.token_to_idx[token],i) for i,token in enumerate(ids) if token in occupancy.token_to_idx]
+            cache['indices'].append(np.asarray(pairs,dtype=int).reshape(-1,2).T)
+    polygons=np.empty(heading.shape,dtype=object)
+    for i,token in enumerate(ids):
+        key=(token,trajectories[i].tobytes())
+        if key not in cache:cache[key]=shapely.polygons(corners[i])
+        polygons[i]=cache[key]
+    for k,(occupancy,(dest,source)) in enumerate(zip(occupancy_maps,cache['indices'])):
+        updated=copy.copy(occupancy)
         geometry=occupancy._geometries.copy()
-        pairs=[(occupancy.token_to_idx[token],i) for i,token in enumerate(ids) if token in occupancy.token_to_idx]
-        if pairs:
-            destination,source=np.array(pairs).T
-            geometry[destination]=polygons[source,k*base._observation_sample_res]
-        result._occupancy_maps.append(PDMOccupancyMap(occupancy.tokens,geometry))
+        geometry[dest]=polygons[source,k*base._observation_sample_res]
+        updated._geometries=geometry
+        updated._str_tree=shapely.STRtree(geometry,node_capacity=occupancy._node_capacity)
+        result._occupancy_maps.append(updated)
     return result
 
 
@@ -86,7 +96,12 @@ class ResearchPlanner(AbstractPlanner):
         self.init=initialization
         base_config=OmegaConf.load(bootstrap.REPO/'planners/rtvg/planner.yaml').pdm_closed_planner
         if 'lateral_offsets' in self.config:base_config.lateral_offsets=self.config['lateral_offsets']
+        if os.environ.get('VE_CENTER_IDM')=='center':base_config.lateral_offsets=[]
         if 'map_radius' in self.config:base_config.map_radius=float(self.config['map_radius'])
+        if os.environ.get('VE_SPEED_FRACTIONS'):
+            fractions=[float(x) for x in os.environ['VE_SPEED_FRACTIONS'].split(',')]
+            assert fractions==sorted(set(fractions)) and all(0<x<=1 for x in fractions)
+            base_config.idm_policies.speed_limit_fraction=fractions
         self.base=instantiate(base_config)
         self.base.initialize(initialization)
         if self.config.get('full_observation'):
@@ -121,11 +136,18 @@ class ResearchPlanner(AbstractPlanner):
                 del self.forecast.relation
                 self.forecast.relation=FastRelation(os.environ['M2I_CHECKPOINT'],self.config.get('verify_relation',False),self.config.get('skip_unused_raster',False),self.config.get('packed_relation',False),self.config.get('skip_raster_preprocessing',False))
     def sync(self):
-        if self.config['prediction'] not in ('cv','official'):torch.cuda.synchronize()
+        # All prediction outputs consumed by the CPU have explicit transfers.
+        # Avoid waiting on unrelated GPU work while candidate generation is running.
+        if not os.environ.get('VE_HOST_STAGE_TIMING') and self.config['prediction'] not in ('cv','official'):
+            torch.cuda.synchronize()
     @cache_generation
     def generate(self,ego,obs,lights):
         b=self.base
-        if b._iteration==0:b._route_roadblock_correction(ego)
+        if b._iteration==0:
+            b._route_roadblock_correction(ego)
+            if os.environ.get('VE_IDM_LEADER_INTERVAL'):
+                b._generator._leading_agent_update=int(os.environ['VE_IDM_LEADER_INTERVAL'])
+                assert b._generator._leading_agent_update>=1
         b._drivable_area_map=get_drivable_area_map(b._map_api,ego,b._map_radius)
         from mapped_surface import mapped_surface
         b._drivable_area_map.surface = mapped_surface(b, ego)
@@ -149,27 +171,39 @@ class ResearchPlanner(AbstractPlanner):
             from rule_candidates import refresh_paths
             self.added_lanes=refresh_paths(b,ego,self.config.get('adjacent_lanes',False),self.config.get('persist_adjacent_paths',False),self.config.get('adjacent_connectors',False))
         else:b._update_proposal_manager(ego)
-        prefix=b._generator.generate_proposals(ego,b._observation,b._proposal_manager).copy()
-        # Exact upstream four-second tracking, before extending reference trajectories.
-        fast=self.config.get('fast_generation',False)
-        if fast:assert self.config.get('consistent_tracking')
-        tracked4=None if fast else b._simulator.simulate_proposals(prefix,ego)
-        times=list(b._generator._time_point_list)
-        if fast:
-            generator=b._generator
-            for indices in generator._get_lateral_batch_dict().values():
-                for t in range(41,81):
-                    # Keep upstream single-candidate leader state semantics.
-                    for i in indices:generator._update_leading_agents([i],t)
-                    generator._update_idm_states(indices,t)
-                    generator._update_states_se2(indices,t)
-            generator._time_point_list=[TimePoint(ego.time_point.time_us+i*100000) for i in range(81)]
+        if os.environ.get('VE_ROUTE_PROPOSALS') and not os.environ.get('VE_CENTER_IDM'):
+            # Direct speed profiles are supplemental to the native traffic-aware proposal.
+            from rule_candidates import free_flow_references
+            current_speed=float(ego.dynamic_car_state.speed)
+            limit=float(b._proposal_manager.max_target_velocity)
+            speeds=(min(limit,current_speed),limit)
+            raw=free_flow_references(b,ego,11,offsets=(0.,),relative=True,smooth=True,target_speeds=speeds)
+            fast=True
         else:
-            for i in range(len(prefix)):
-                b._generator._time_point_list=list(times)
-                b._generator.generate_trajectory(i)
-        raw=b._generator._state_array.copy()
-        assert np.array_equal(raw[:,:41],prefix[:,:41])
+            prefix=b._generator.generate_proposals(ego,b._observation,b._proposal_manager).copy()
+            # Exact upstream four-second tracking, before extending reference trajectories.
+            fast=self.config.get('fast_generation',False)
+            if fast:assert self.config.get('consistent_tracking')
+            tracked4=None if fast else b._simulator.simulate_proposals(prefix,ego)
+            times=list(b._generator._time_point_list)
+            if fast:
+                generator=b._generator
+                from tuplan_garage.planning.simulation.planner.pdm_planner.proposal.pdm_generator import rollout
+                for indices in generator._get_lateral_batch_dict().values():
+                    if rollout is not None and rollout(generator,indices,41,80,True):
+                        continue
+                    for t in range(41,81):
+                        # Keep upstream single-candidate leader state semantics.
+                        for i in indices:generator._update_leading_agents([i],t)
+                        generator._update_idm_states(indices,t)
+                        generator._update_states_se2(indices,t)
+                generator._time_point_list=[TimePoint(ego.time_point.time_us+i*100000) for i in range(81)]
+            else:
+                for i in range(len(prefix)):
+                    b._generator._time_point_list=list(times)
+                    b._generator.generate_trajectory(i)
+            raw=b._generator._state_array.copy()
+            assert np.array_equal(raw[:,:41],prefix[:,:41])
         stopping = self.config.get('stopping_candidates')
         if fast and stopping:
             from rule_candidates import stopping_references
@@ -267,12 +301,19 @@ class ResearchPlanner(AbstractPlanner):
         if self.config.get('risk_tie') and scores[selected]==0:
             selected=max(tied,key=lambda i:(float(np.prod(self.scorer._multi_metrics[1:,i])),float(min(self.scorer._collision_time_idcs[i],80)),float(min(self.scorer._ttc_time_idcs[i],80)),-int(i)))
         return int(selected)
-    def conditional_scores(self,states,ego,predictions,ids,objects):
+    def conditional_scores(self,states,ego,predictions,ids,objects,cv_scorer=None):
         if self.config.get('full_observation'):
             missing=set(ids)-set(self.base._observation[0].tokens)-set(self.base._observation.collided_track_ids)
             assert not missing, f'Valid forecasts missing from scorer occupancy: {missing}'
         shared=None
-        if self.config.get('reuse_scoring'):
+        if self.config.get('reuse_scoring') and cv_scorer is not None:
+            # Same proposals, map and ego state in this callback. Traffic-dependent
+            # collision and TTC values must start from fresh infraction times.
+            assert cv_scorer._states is states and cv_scorer._initial_ego_state is ego
+            shared=copy.copy(cv_scorer)
+            shared._collision_time_idcs=np.full(len(states),np.inf)
+            shared._ttc_time_idcs=np.full(len(states),np.inf)
+        elif self.config.get('reuse_scoring'):
             b=self.base
             shared=self.new_scorer()
             shared._reset(states,ego,b._observation,b._centerline,b._route_lane_dict,b._drivable_area_map,b._map_api)
@@ -282,14 +323,29 @@ class ResearchPlanner(AbstractPlanner):
             shared._calculate_progress()
             shared._calculate_is_comfortable()
         groups={}
-        for i,p in enumerate(predictions):groups.setdefault(p.tobytes(),[]).append(i)
-        count=len(states);mm=np.zeros((3,count));ww=np.zeros((4,count));progress=np.zeros(count);collision=np.zeros(count);ttc=np.zeros(count)
-        # Infer metric dimensions directly from upstream enums, avoiding hardcoded shapes.
-        mm=ww=None
-        for indices in groups.values():
+        count=len(states);progress=np.zeros(count);collision=np.zeros(count);ttc=np.zeros(count)
+        sparse=(cv_scorer is not None and shared is not None and self.base._observation._observation_sample_res==1
+                and self.config.get('vectorized_occupancy') and not os.environ.get('VE_EXHAUSTIVE_SCORING'))
+        if sparse:
+            from forecast_envelopes import relevant_forecasts
+            mask=relevant_forecasts(shared,self.base._observation,predictions,ids,objects)
+            mm=cv_scorer._multi_metrics.copy();ww=cv_scorer._weighted_metrics.copy()
+            progress=cv_scorer._progress_raw.copy()
+            collision=cv_scorer._collision_time_idcs.copy();ttc=cv_scorer._ttc_time_idcs.copy()
+        else:
+            mask=np.ones((count,len(ids)),bool);mm=ww=None
+        horizon=self.score_sampling.num_poses+10 if self.config.get('compact_occupancy') else predictions.shape[2]
+        for i,p in enumerate(predictions):
+            targets=tuple(np.flatnonzero(mask[i]))
+            if sparse and not targets:continue
+            key=(targets,p[list(targets),:horizon].tobytes())
+            groups.setdefault(key,[]).append(i)
+        caches={}
+        for (targets,_),indices in groups.items():
             factory=predicted_observation_vectorized if self.config.get('vectorized_occupancy') else predicted_observation
             kwargs={'max_time_index':self.score_sampling.num_poses+9} if self.config.get('compact_occupancy') else {}
-            occupancy=factory(self.base._observation,predictions[indices[0]],ids,objects,**kwargs)
+            if factory is predicted_observation_vectorized:kwargs['cache']=caches.setdefault(targets,{})
+            occupancy=factory(self.base._observation,predictions[indices[0],list(targets)], [ids[j] for j in targets],objects,**kwargs)
             if self.config.get('verify_occupancy') and self.iteration<5:
                 reference=predicted_observation(self.base._observation,predictions[indices[0]],ids,objects)
                 expected=self.score(states[indices],ego,reference)
@@ -306,6 +362,9 @@ class ResearchPlanner(AbstractPlanner):
                     setattr(s,name,getattr(shared,name)[indices].copy())
                 s._multi_metrics=shared._multi_metrics[:,indices].copy()
                 s._weighted_metrics=shared._weighted_metrics[:,indices].copy()
+                if getattr(shared, "_ttc_source_states", None) is states:
+                    s._ttc_source_states = s._states
+                    s._ttc_projections = shared._ttc_projections[indices]
                 s._calculate_no_at_fault_collision();s._calculate_ttc()
             if mm is None:
                 mm=np.zeros((len(s._multi_metrics),count));ww=np.zeros((len(s._weighted_metrics),count))
@@ -317,6 +376,43 @@ class ResearchPlanner(AbstractPlanner):
         if self.config.get('lattice_relax_direction') and getattr(self,'lattice_indices',[]):
             self.scorer._multi_metrics[2,self.lattice_indices]=1.
         return self.goal_scores(self.scorer._aggregate_scores(),states,ego)
+    @torch.inference_mode()
+    def decode_plans(self, tracked8, ego, obs, origin, features, ctx, ids, reactors, cv_selected):
+        from planner_experiments.risk import headings
+        objects={o.track_token:o for o in obs.tracked_objects.tracked_objects}
+        plan=tracked8[:,1:,:3].copy();vp=ego.car_footprint.vehicle_parameters
+        plan[:,:,:2]+=vp.rear_axle_to_center*np.stack([np.cos(plan[:,:,2]),np.sin(plan[:,:,2])],-1)
+        plan[:,:,:2]-=origin
+        if self.config.get('shared_forecast_ablation'):
+            plan[:]=plan[cv_selected].copy()
+        budget=int(os.environ.get('VE_FORECAST_PLANS','0'))
+        representatives=[cv_selected]
+        if 0<budget<len(plan) and reactors:
+            # Farthest-first coverage over the same absolute eight-second XY series.
+            nearest=np.full(len(plan),np.inf)
+            groups=np.zeros(len(plan),dtype=int)
+            while True:
+                distance=np.linalg.norm(plan[:,:,:2]-plan[representatives[-1],:,:2],axis=-1).max(axis=1)
+                groups[distance<nearest]=len(representatives)-1
+                nearest=np.minimum(nearest,distance)
+                if len(representatives)>=budget or nearest.max()==0:break
+                representatives.append(int(nearest.argmax()))
+            decoded,mode=self.forecast.predict(features,torch.tensor(plan[representatives],dtype=torch.float32),ctx,ids)
+            local=decoded[groups]
+            choices=np.asarray(mode)[groups]
+        else:
+            representatives=list(range(len(plan)))
+            local,choices=self.forecast.predict(features,torch.tensor(plan,dtype=torch.float32),ctx,ids)
+        yaw=features['yaw'].numpy();c,s=np.cos(yaw),np.sin(yaw)
+        rotation=np.stack([c,s,-s,c],-1).reshape(-1,2,2)
+        world=np.einsum('bnti,nij->bntj',local,rotation)+features['origin'].numpy()[None,:,None]+origin
+        current=np.array([[objects[u].center.x,objects[u].center.y] for u in ids]);angles=np.array([objects[u].center.heading for u in ids])
+        xy=np.concatenate((np.broadcast_to(current[None,:,None,:],(*world.shape[:2],1,2)),world),axis=2)
+        angle=headings(world,current,angles)
+        angle=np.concatenate((np.broadcast_to(angles[None,:,None],(*angle.shape[:2],1)),angle),axis=2)
+        predictions=np.concatenate((xy,angle[...,None]),axis=-1)
+        return predictions, choices, representatives
+
     @torch.inference_mode()
     def compute_planner_trajectory(self,inp):
         started=time.perf_counter();times={}
@@ -342,6 +438,17 @@ class ResearchPlanner(AbstractPlanner):
         states=tracked4 if self.config['horizon']==4 and not self.config.get('consistent_tracking') else tracked8[:,:self.score_sampling.num_poses+1]
         assert self.config['horizon']<=7, 'TTC needs 0.9s beyond scoring within the 8s model forecast'
         self.sync();stamp=time.perf_counter();times['generation']=stamp-started
+        decode_future=None
+        if os.environ.get('VE_ASYNC_DECODE') and getattr(self,'pending_relation',None) is not None:
+            ctx,origin,features=self.prior_for_scoring(inp,lights)
+            early_ids=features['metadata']['track_ids']
+            if early_ids:
+                relation_future=self.pending_relation
+                def decode_current():
+                    if relation_future.result()!=early_ids:raise RuntimeError('Scene and relation target ordering differs')
+                    with torch.inference_mode():
+                        return self.decode_plans(tracked8,ego,obs,origin,features,ctx,early_ids,self.forecast.last['reactors'],len(tracked8)-1)
+                decode_future=self.scene_worker.submit(decode_current)
         cv_scores=self.score(states,ego,self.base._observation)
         cv_selected=self.choose(cv_scores);cv_mm=self.scorer._multi_metrics.copy()
         ttc_consensus = float(self.config.get('cv_ttc_penalty', 0.))
@@ -371,32 +478,21 @@ class ResearchPlanner(AbstractPlanner):
             ids=features['metadata']['track_ids']
             assert all(token in objects for token in ids)
             if ids:
-                self.forecast.prepare(features,ctx,ids,self.base._map_api,ego,origin)
+                pending=getattr(self,'pending_relation',None)
+                if pending is None:self.forecast.prepare(features,ctx,ids,self.base._map_api,ego,origin)
+                else:pending.result()
                 reactors=self.forecast.last['reactors']
                 if self.config.get('verify_relation'):
                     (self.output/'relation_agreement.json').write_text(json.dumps(self.forecast.relation.agreement,indent=2))
                 self.sync();t=time.perf_counter();times['relation']=t-stamp;stamp=t
-                plan=tracked8[:,1:,:3].copy();vp=ego.car_footprint.vehicle_parameters
-                plan[:,:,:2]+=vp.rear_axle_to_center*np.stack([np.cos(plan[:,:,2]),np.sin(plan[:,:,2])],-1)
-                plan[:,:,:2]-=origin
-                if self.config.get('shared_forecast_ablation'):
-                    plan[:]=plan[cv_selected].copy()
-                local,choices=self.forecast.predict(features,torch.tensor(plan,dtype=torch.float32),ctx,ids)
-                yaw=features['yaw'].numpy();c,s=np.cos(yaw),np.sin(yaw)
-                rotation=np.stack([c,s,-s,c],-1).reshape(-1,2,2)
-                world=np.einsum('bnti,nij->bntj',local,rotation)+features['origin'].numpy()[None,:,None]+origin
-                current=np.array([[objects[u].center.x,objects[u].center.y] for u in ids]);angles=np.array([objects[u].center.heading for u in ids])
-                predictions=[]
-                for trajectory in world:
-                    angle=headings(trajectory,current,angles)
-                    xy=np.concatenate([current[:,None],trajectory],1)
-                    angle=np.concatenate([angles[:,None],angle],1)
-                    predictions.append(np.concatenate([xy,angle[...,None]],-1))
-                predictions=np.asarray(predictions)
+                if decode_future is None:
+                    predictions,choices,representatives=self.decode_plans(tracked8,ego,obs,origin,features,ctx,ids,reactors,cv_selected)
+                else:
+                    predictions,choices,representatives=decode_future.result()
             self.sync();t=time.perf_counter();times['conditional_inference']=t-stamp;stamp=t
         if predictions is not None:
-            scores=self.conditional_scores(states,ego,predictions,ids,objects)
-        else:scores=self.score(states,ego,self.base._observation)
+            scores=self.conditional_scores(states,ego,predictions,ids,objects,cv_scorer=self.scorer)
+        else:scores=cv_scores.copy()
         self.sync();t=time.perf_counter();times['scoring']=t-stamp;stamp=t
         assert np.isfinite(scores).all(), 'Non-finite candidate score'
         nearfield_seconds=float(self.config.get('nearfield_cv_collision_s',0.))
@@ -502,6 +598,7 @@ class ResearchPlanner(AbstractPlanner):
         trajectory=brake if brake is not None else InterpolatedTrajectory(state_array_to_ego_states(raw[selected],[TimePoint(ego.time_point.time_us+i*100000) for i in range(81)],ego.car_footprint.vehicle_parameters))
         self.sync();times['return_preparation']=time.perf_counter()-stamp
         record=dict(iteration=self.iteration,selected=int(selected),cv_selected=int(cv_selected),candidates=len(raw),reactors=reactors,targets=len(ids),scores=scores.tolist(),cv_scores=cv_scores.tolist(),multi_metrics=mm.tolist(),weighted_metrics=ww.tolist(),brake=brake is not None,timing=times,total_s=time.perf_counter()-started)
+        record['forecast_plan_count']=len(representatives) if predictions is not None and reactors else 0
         record['road_intervention'] = bool(selected != previous_selection)
         if contact is not None:record['parked_contact_s']=[float(x) if np.isfinite(x) else None for x in contact]
         if approach is not None:record['approach_credit']=approach.tolist()

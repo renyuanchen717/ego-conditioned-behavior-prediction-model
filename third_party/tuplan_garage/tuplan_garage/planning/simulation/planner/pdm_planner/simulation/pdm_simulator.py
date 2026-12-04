@@ -1,3 +1,5 @@
+import os
+
 import numpy as np
 import numpy.typing as npt
 from nuplan.common.actor_state.ego_state import EgoState
@@ -65,6 +67,16 @@ class PDMSimulator:
         current_iteration = SimulationIteration(current_time_point, 0)
         next_iteration = SimulationIteration(current_time_point + delta_time_point, 1)
 
+        library = os.environ.get("VE_ROLLOUT_LIBRARY")
+        compare = bool(os.environ.get("VE_ROLLOUT_COMPARE"))
+        if library:
+            from .rollout_native import simulate
+            native = simulate(library, self._tracker, self._motion_model, proposal_states,
+                              simulated_states.copy() if compare else simulated_states,
+                              current_iteration, delta_time_point.time_s)
+            if not compare:
+                return native
+
         for time_idx in range(1, self._proposal_sampling.num_poses + 1):
             sampling_time: TimePoint = (
                 next_iteration.time_point - current_iteration.time_point
@@ -87,4 +99,6 @@ class PDMSimulator:
                 current_iteration.time_point + delta_time_point, 1 + time_idx
             )
 
+        if library and compare:
+            np.testing.assert_allclose(native, simulated_states, atol=1e-8, rtol=0)
         return simulated_states

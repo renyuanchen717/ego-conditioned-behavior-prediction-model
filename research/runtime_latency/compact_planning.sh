@@ -1,0 +1,4 @@
+#!/bin/bash
+set -eu
+export VE_SCENE_OVERLAP=1 VE_FORECAST_PLANS=2 VE_RELATION_TARGETS=6 VE_HOST_STAGE_TIMING=1 VE_IDM_LEADER_INTERVAL=6 VE_SPEED_FRACTIONS=0.4,1.0
+bash "$(dirname "$0")/best_planning.sh" "$1"

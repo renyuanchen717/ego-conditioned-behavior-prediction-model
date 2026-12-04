@@ -1,4 +1,5 @@
 """Preserve M2I pair batches; vectorize leave-one-vector-out max pooling."""
+import os
 import torch
 import numpy as np
 from m2i_live import RelationPredictor
@@ -8,6 +9,38 @@ class FastRelation(RelationPredictor):
   super().__init__(checkpoint);self.verify=verify;self.skip_unused_raster=skip_unused_raster;self.packed=packed;self.calls=0;self.agreement=[]
   self.skip_raster_preprocessing=skip_raster_preprocessing;self.encoding_agreement=[]
   assert not skip_raster_preprocessing or skip_unused_raster
+ @torch.inference_mode()
+ def predict(self,ctx,target_ids,api,ego,origin):
+  budget=int(os.environ.get('VE_RELATION_TARGETS','0'))
+  if not 0<budget<len(target_ids):
+   return super().predict(ctx,target_ids,api,ego,origin)
+  agent=ctx['data']['agent']
+  ordered=ctx['metadata']['ordered_track_ids']; ego_index=ordered.index(ctx['metadata']['ego_track_id'])
+  indices=np.array([ordered.index(token) for token in target_ids])
+  xy=agent.position[:,10].numpy(); velocity=agent.velocity[:,10].numpy()
+  relative=xy[indices]-xy[ego_index]; dv=velocity[indices]-velocity[ego_index]
+  t=np.clip(-np.sum(relative*dv,axis=-1)/np.maximum(np.sum(dv*dv,axis=-1),1e-8),0,8)
+  distance=np.linalg.norm(relative+dv*t[:,None],axis=-1)
+  eligible=(agent.type.numpy()[indices]==1)&agent.observed_history_mask.numpy()[indices].all(axis=1)&agent.current_observed.numpy()[indices]
+  keep=np.flatnonzero(eligible)
+  keep=np.sort(keep[np.argsort(distance[keep],kind='stable')[:budget]])
+  partial=super().predict(ctx,[target_ids[i] for i in keep],api,ego,origin)
+  result=dict(track_ids=target_ids)
+  for key in ('classes','probability','ego_influencer','unsupported_fallback'):
+   values=partial[key]
+   fill={'classes':-1,'probability':0,'ego_influencer':False,'unsupported_fallback':True}[key]
+   result[key]=np.full((len(target_ids),*values.shape[1:]),fill,dtype=values.dtype)
+   result[key][keep]=values
+  return result
+ def roadgraph(self,api,point,origin):
+  if getattr(self,'prepared_roads',None) is not None:return self.prepared_roads
+  if not os.environ.get('VE_RELATION_MAP_CACHE'):
+   return super().roadgraph(api,point,origin)
+  from relation_roadgraph import encode_roads
+  if getattr(self,'_map_cache_api',None) is not api:
+   self._map_cache_api=api
+   self._static_samples={}
+  return encode_roads(api,point,origin,self._static_samples)
  def encode(self,trajectory,valid,types,decoded):
   if not self.skip_raster_preprocessing:return super().encode(trajectory,valid,types,decoded)
   import m2i_live as base

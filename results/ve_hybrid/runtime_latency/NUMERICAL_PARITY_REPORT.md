@@ -1,0 +1,5 @@
+# Parity evidence
+
+Layer test covers 30 frozen layers, with maximum absolute output difference below 1e-6 in FP32. The real-graph check compares the original and fused backbone with TF32 on 8 shared, nonempty observations. Maximum mode-trajectory displacement for fused+TF32 versus eager FP32 was 0.0527 m. Top mode agreement was 83/83. Individual arms and per-frame values are in scene-parity.json. The C++ broad phase reproduced CV scores, conditional scores, safety decisions and score rankings on the three archived initial observations. Changing the input graph, candidate set, precision, or representative budgets can change the published trajectory. The three-scenario results do not establish the InterPlan 80 score or Test14-hard performance.
+
+For the concurrent preserved-portfolio comparison, release_parity.json reports matched first-step inputs and intermediate arrays and counts bitwise-equal published trajectory digests over each scenario. Closed-loop inputs can diverge after the first difference.

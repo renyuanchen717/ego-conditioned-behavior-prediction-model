@@ -1,0 +1,10 @@
+{
+  "version": "stable",
+  "commit": "70d39e58252d3ca01f04dc0f65c2dc35e447310d",
+  "runs": [
+    "stable",
+    "stable_confirmation"
+  ],
+  "scenarios": 3,
+  "steps_per_run": 900
+}

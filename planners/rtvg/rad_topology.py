@@ -32,6 +32,7 @@ class PaperRAD:
         self.map_api=map_api;self.vocabulary=np.asarray(vocabulary)
         assert self.vocabulary.ndim==3 and self.vocabulary.shape[1:]==(81,3)
         self.include_opposing=include_opposing;self.calls=0
+        self._static_paths = {}
 
     def _branch_paths(self, start, reverse=False):
         # Deterministic bounded graph enumeration, a documented alternative to unknown RAD search.
@@ -77,11 +78,22 @@ class PaperRAD:
             if reverse and not self.include_opposing:continue
             seen.add(lane.id)
             tag=('opposing_' if reverse else 'adjacent_')+('left' if loc[1]>0 else 'right')
-            paths.extend((points,ids,tag) for points,ids in self._branch_paths(lane,reverse))
+            branch_key = (lane.id, reverse)
+            if branch_key not in self._static_paths:
+                self._static_paths[branch_key] = self._branch_paths(lane, reverse)
+            paths.extend((points,ids,tag) for points,ids in self._static_paths[branch_key])
         pdm_paths=[]; metadata=[]; unique=set()
         for points,ids,tag in paths:
             # Exact geometric duplicate paths only. No candidate truncation or safety pruning.
             for offset in [0.,-1.,1.]:
+                geometry_key = (tuple(ids), tag.startswith('opposing_'), offset)
+                if tag != 'route' and geometry_key in self._static_paths:
+                    key, path = self._static_paths[geometry_key]
+                    if key not in unique:
+                        unique.add(key)
+                        pdm_paths.append(path)
+                        metadata.append(dict(source='official_pdm_idm',topology=tag,lane_ids=ids,offset_m=offset))
+                    continue
                 shifted=points if offset==0 else parallel_discrete_path(points,offset)
                 # Preserve original route geometry byte-for-byte for upstream parity.
                 clean=list(shifted) if tag=='route' else [shifted[0]]
@@ -91,7 +103,10 @@ class PaperRAD:
                 if len(clean)<2:continue
                 key=tuple(np.round(np.array([[s.x,s.y,s.heading] for s in clean]).ravel(),5))
                 if key in unique:continue
-                unique.add(key);pdm_paths.append(PDMPath(clean))
+                path = PDMPath(clean)
+                if tag != 'route':
+                    self._static_paths[geometry_key] = (key, path)
+                unique.add(key);pdm_paths.append(path)
                 metadata.append(dict(source='official_pdm_idm',topology=tag,lane_ids=ids,offset_m=offset))
         manager=PDMProposalManager(pdm_paths,policies());manager.update(start.speed_limit_mps)
         obs=PDMObservation(self.sampling,self.sampling,150.)

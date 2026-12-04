@@ -25,7 +25,11 @@ def get_drivable_area_map(
 
     # query all drivable map elements around ego position
     position: Point2D = ego_state.center.point
-    drivable_area = map_api.get_proximal_map_objects(
+    try:
+        from live_map_query import nearby
+    except ImportError:
+        nearby = lambda api, *args: api.get_proximal_map_objects(*args)
+    drivable_area = nearby(map_api,
         position, map_radius, DRIVABLE_MAP_LAYERS
     )
 

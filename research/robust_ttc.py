@@ -25,7 +25,14 @@ class ResearchScorer(PDMScorer):
         assert ttc_weight is None or ttc_weight>=0
     def _calculate_ego_area(self):
         from tuplan_garage.planning.simulation.planner.pdm_planner.utils.pdm_enums import EgoAreaIndex
-        super()._calculate_ego_area()
+        coords=self._ego_coords
+        indices,contained=self._drivable_area_map.local_containment(coords.reshape(-1,2))
+        inside=contained.reshape((len(indices),*coords.shape[:-1]))
+        corners=inside[...,:4]
+        self._ego_areas[:,:,EgoAreaIndex.MULTIPLE_LANES]=(
+            (corners.any(axis=-1).sum(axis=0)>1) & ~corners.all(axis=-1).any(axis=0))
+        route=np.array([self._drivable_area_map.tokens[i] in self._route_lane_dict for i in indices],dtype=bool)
+        self._ego_areas[:,:,EgoAreaIndex.ONCOMING_TRAFFIC]=~inside[route,...,-1].any(axis=0)
         self._ego_areas[:, :, EgoAreaIndex.NON_DRIVABLE_AREA] = ~shapely.covers(
             self._drivable_area_map.surface, self._ego_polygons
         )

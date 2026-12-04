@@ -1,0 +1,3 @@
+# Protocol
+
+Compare complete calls from entry into nuPlan AbstractPlanner.compute_trajectory through return of the simulator trajectory. Include all 300 steps in each of three official closed-loop reactive scenarios, including first-step map and kernel work. Planner construction and checkpoint loading precede this boundary. Run one planner at a time on GPU 0, using benchmark seed 3407. Replay and parity diagnostics are separate. Retain a candidate with a repeated improvement, subset score within 0.5 points of the preceding confirmed reference and no decline in any of five safety/comfort metrics on any scenario.

@@ -1,6 +1,7 @@
 from enum import IntEnum
 from typing import Optional, Tuple
 
+import os
 import numpy as np
 import numpy.typing as npt
 from nuplan.common.actor_state.vehicle_parameters import (
@@ -394,6 +395,12 @@ class BatchLQRTracker:
         )
 
         batch_dim = velocity_profile.shape[0]
+
+        if os.environ.get("VE_LATERAL_LIBRARY"):
+            from .lateral_native import recurrence
+            A, B, g = recurrence(velocity_profile, curvature_profile,
+                                 self._discretization_time, self._wheel_base)
+            return self._solve_one_step_lateral_lqr(initial_lateral_state_vector, A, B, g).squeeze(-1)
 
         # Set up the lateral LQR problem using the constituent linear time-varying (affine) system dynamics.
         # Ultimately, we'll end up with the following problem structure where N = self._tracking_horizon:
