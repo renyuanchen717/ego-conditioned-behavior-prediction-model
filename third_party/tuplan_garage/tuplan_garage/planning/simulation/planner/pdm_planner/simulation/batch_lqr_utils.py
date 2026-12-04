@@ -35,6 +35,29 @@ def jerk_gram(size):
     return batch_matmul(regularizer.transpose(0, 2, 1), regularizer)
 
 
+def _fit_regularized(gram, transposed, observations):
+    if not os.environ.get("VE_PROFILE_CHOLESKY"):
+        inverse_design = batch_matmul(np.linalg.pinv(gram), transposed)
+        return np.einsum("bij,bj->bi", inverse_design, observations)
+
+    from scipy.linalg.lapack import dpocon, dpotrf, dpotrs
+    rhs = np.einsum("bij,bj->bi", transposed, observations)
+    result = np.empty_like(rhs)
+    for i, matrix in enumerate(gram):
+        factor, info = dpotrf(matrix, clean=False)
+        if info == 0:
+            reciprocal, info = dpocon(factor, np.linalg.norm(matrix, 1))
+            # Protect the SVD truncation boundary and ill-conditioned systems.
+            if info == 0 and reciprocal > 1e-10:
+                solution, info = dpotrs(factor, rhs[i])
+                if info == 0:
+                    result[i] = solution
+                    continue
+        inverse_design = batch_matmul(np.linalg.pinv(matrix[None]), transposed[i:i+1])
+        result[i] = np.einsum("bij,bj->bi", inverse_design, observations[i:i+1])[0]
+    return result
+
+
 def _generate_profile_from_initial_condition_and_derivatives(
     initial_condition: npt.NDArray[np.float64],
     derivatives: npt.NDArray[np.float64],
@@ -146,10 +169,7 @@ def _fit_initial_velocity_and_acceleration_profile(
     A_T = A.transpose(0, 2, 1)
 
     # Compute regularized least squares solution.
-    intermediate_solution = batch_matmul(
-        np.linalg.pinv(design_gram(A) + jerk_penalty * jerk_gram(num_displacements)), A_T
-    )
-    x = np.einsum("bij, bj -> bi", intermediate_solution, y)
+    x = _fit_regularized(design_gram(A) + jerk_penalty * jerk_gram(num_displacements), A_T, y)
 
     # Extract profile from solution.
     initial_velocity = x[:, 0]
@@ -206,8 +226,7 @@ def _fit_initial_curvature_and_curvature_rate_profile(
     # Compute regularized least squares solution.
     A_T = A.transpose(0, 2, 1)
 
-    intermediate = batch_matmul(np.linalg.pinv(design_gram(A) + Q), A_T)
-    x = np.einsum("bij,bj->bi", intermediate, y)
+    x = _fit_regularized(design_gram(A) + Q, A_T, y)
 
     # Extract profile from solution.
     initial_curvature = x[:, 0]
