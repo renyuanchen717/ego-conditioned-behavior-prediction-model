@@ -37,6 +37,11 @@ from tuplan_garage.planning.simulation.planner.pdm_planner.utils.pdm_geometry_ut
 
 
 from .leader_footprint import leading_boxes
+import os
+if os.environ.get("VE_IDM_LIBRARY"):
+    from .rollout_idm import rollout
+else:
+    rollout = None
 
 
 class PDMGenerator:
@@ -103,6 +108,8 @@ class PDMGenerator:
 
         for lateral_idx, lateral_batch_idcs in lateral_batch_dict.items():
             self._initialize_states(lateral_batch_idcs)
+            if rollout is not None and rollout(self,lateral_batch_idcs,1,self._proposal_sampling.num_poses,False):
+                continue
             for time_idx in range(1, self._proposal_sampling.num_poses + 1, 1):
                 self._update_leading_agents(lateral_batch_idcs, time_idx)
                 self._update_idm_states(lateral_batch_idcs, time_idx)

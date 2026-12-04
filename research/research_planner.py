@@ -157,7 +157,10 @@ class ResearchPlanner(AbstractPlanner):
         times=list(b._generator._time_point_list)
         if fast:
             generator=b._generator
+            from tuplan_garage.planning.simulation.planner.pdm_planner.proposal.pdm_generator import rollout
             for indices in generator._get_lateral_batch_dict().values():
+                if rollout is not None and rollout(generator,indices,41,80,True):
+                    continue
                 for t in range(41,81):
                     # Keep upstream single-candidate leader state semantics.
                     for i in indices:generator._update_leading_agents([i],t)
