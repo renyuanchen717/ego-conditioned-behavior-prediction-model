@@ -1,0 +1,36 @@
+{
+  "reference": {
+    "map_frames": 18,
+    "max_state_abs": 0.0,
+    "tracker_ms": [
+      52.05394700169563,
+      51.92330852150917,
+      51.914263516664505,
+      51.82990059256554,
+      51.787666976451874
+    ],
+    "max_cv_abs": 0.0,
+    "max_score_abs": 0.0,
+    "safety_exact": true,
+    "ranking_exact": true,
+    "selection": 22,
+    "candidates": 23
+  },
+  "broadphase": {
+    "map_frames": 18,
+    "max_state_abs": 0.0,
+    "tracker_ms": [
+      52.168793976306915,
+      51.80281028151512,
+      51.760535687208176,
+      51.82676762342453,
+      51.84795707464218
+    ],
+    "max_cv_abs": 0.0,
+    "max_score_abs": 0.0,
+    "safety_exact": true,
+    "ranking_exact": true,
+    "selection": 22,
+    "candidates": 23
+  }
+}

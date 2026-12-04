@@ -1,0 +1,18 @@
+[
+  "/root/autodl-tmp/ve-research/env/bin/python",
+  "/root/autodl-tmp/ve-research/baseline/launcher/run.py",
+  "+simulation=default_interplan_benchmark",
+  "planner=ve_hybrid",
+  "scenario_filter=interplan10",
+  "worker=sequential",
+  "scenario_builder.max_workers=1",
+  "scenario_builder.db_files=[\"/root/autodl-tmp/datasets/nuplan/nuplan-v1.1/splits/test/2021.05.25.12.30.39_veh-25_00321_01196.db\"]",
+  "scenario_filter.scenario_tokens=[\"d480a5d2b0fe5fe6-dhgloa\"]",
+  "output_dir=/root/autodl-tmp/ve-research/baseline/interplan80/runs/d480a5d2b0fe5fe6-dhgloa",
+  "experiment_name=VE_hybrid_InterPlan80",
+  "enable_simulation_progress_bar=false",
+  "verbose=false",
+  "seed=3407",
+  "~main_callback.metric_summary_callback",
+  "hydra.searchpath=[pkg://interplan.planning.script.config.common,pkg://interplan.planning.script.config.simulation,pkg://interplan.planning.script.experiments,pkg://nuplan.planning.script.config.common,pkg://nuplan.planning.script.config.simulation,pkg://nuplan.planning.script.experiments]"
+]

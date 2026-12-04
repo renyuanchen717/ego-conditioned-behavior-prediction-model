@@ -1,0 +1,672 @@
+{
+  "sub100-batch vs sub100-repeat": {
+    "7bc92573f75d5a4c-dlgrom": {
+      "first_step": {
+        "raw": {
+          "shapes": [
+            [
+              14,
+              81,
+              11
+            ],
+            [
+              14,
+              81,
+              11
+            ]
+          ],
+          "exact": true,
+          "max_abs": 0.0
+        },
+        "tracked4": {
+          "shapes": [
+            [
+              14,
+              41,
+              11
+            ],
+            [
+              14,
+              41,
+              11
+            ]
+          ],
+          "exact": true,
+          "max_abs": 0.0
+        },
+        "tracked8": {
+          "shapes": [
+            [
+              14,
+              81,
+              11
+            ],
+            [
+              14,
+              81,
+              11
+            ]
+          ],
+          "exact": true,
+          "max_abs": 0.0
+        },
+        "predictions": {
+          "shapes": [
+            [
+              14,
+              4,
+              81,
+              3
+            ],
+            [
+              14,
+              4,
+              81,
+              3
+            ]
+          ],
+          "exact": false,
+          "max_abs": 0.01116180419921875
+        },
+        "ids": {
+          "shapes": [
+            [
+              4
+            ],
+            [
+              4
+            ]
+          ],
+          "exact": true
+        },
+        "scores": {
+          "shapes": [
+            [
+              14
+            ],
+            [
+              14
+            ]
+          ],
+          "exact": true,
+          "max_abs": 0.0
+        },
+        "cv_scores": {
+          "shapes": [
+            [
+              14
+            ],
+            [
+              14
+            ]
+          ],
+          "exact": true,
+          "max_abs": 0.0
+        }
+      },
+      "first_selected": [
+        8,
+        8
+      ],
+      "same_published_trajectory_digests": 300,
+      "closed_loop_steps": 300
+    },
+    "2d62c3139aa95007-s12": {
+      "first_step": {
+        "raw": {
+          "shapes": [
+            [
+              14,
+              81,
+              11
+            ],
+            [
+              14,
+              81,
+              11
+            ]
+          ],
+          "exact": false,
+          "max_abs": 0.00047567766159772873
+        },
+        "tracked4": {
+          "shapes": [
+            [
+              14,
+              41,
+              11
+            ],
+            [
+              14,
+              41,
+              11
+            ]
+          ],
+          "exact": false,
+          "max_abs": 0.0001505499822087586
+        },
+        "tracked8": {
+          "shapes": [
+            [
+              14,
+              81,
+              11
+            ],
+            [
+              14,
+              81,
+              11
+            ]
+          ],
+          "exact": false,
+          "max_abs": 0.00017084224964492023
+        },
+        "predictions": {
+          "shapes": [
+            [
+              14,
+              11,
+              81,
+              3
+            ],
+            [
+              14,
+              11,
+              81,
+              3
+            ]
+          ],
+          "exact": false,
+          "max_abs": 0.013622283935546875
+        },
+        "ids": {
+          "shapes": [
+            [
+              11
+            ],
+            [
+              11
+            ]
+          ],
+          "exact": true
+        },
+        "scores": {
+          "shapes": [
+            [
+              14
+            ],
+            [
+              14
+            ]
+          ],
+          "exact": false,
+          "max_abs": 5.545823831054619e-06
+        },
+        "cv_scores": {
+          "shapes": [
+            [
+              14
+            ],
+            [
+              14
+            ]
+          ],
+          "exact": false,
+          "max_abs": 5.545823831165642e-06
+        }
+      },
+      "first_selected": [
+        11,
+        11
+      ],
+      "same_published_trajectory_digests": 300,
+      "closed_loop_steps": 300
+    },
+    "d480a5d2b0fe5fe6-dhgloa": {
+      "first_step": {
+        "raw": {
+          "shapes": [
+            [
+              12,
+              81,
+              11
+            ],
+            [
+              12,
+              81,
+              11
+            ]
+          ],
+          "exact": false,
+          "max_abs": 0.00077056884765625
+        },
+        "tracked4": {
+          "shapes": [
+            [
+              12,
+              41,
+              11
+            ],
+            [
+              12,
+              41,
+              11
+            ]
+          ],
+          "exact": false,
+          "max_abs": 0.00018295490781039536
+        },
+        "tracked8": {
+          "shapes": [
+            [
+              12,
+              81,
+              11
+            ],
+            [
+              12,
+              81,
+              11
+            ]
+          ],
+          "exact": false,
+          "max_abs": 0.0007516369223594666
+        },
+        "predictions": {
+          "shapes": [
+            [
+              12,
+              36,
+              81,
+              3
+            ],
+            [
+              12,
+              36,
+              81,
+              3
+            ]
+          ],
+          "exact": false,
+          "max_abs": 0.012115478515625
+        },
+        "ids": {
+          "shapes": [
+            [
+              36
+            ],
+            [
+              36
+            ]
+          ],
+          "exact": true
+        },
+        "scores": {
+          "shapes": [
+            [
+              12
+            ],
+            [
+              12
+            ]
+          ],
+          "exact": false,
+          "max_abs": 2.1011529827141828e-07
+        },
+        "cv_scores": {
+          "shapes": [
+            [
+              12
+            ],
+            [
+              12
+            ]
+          ],
+          "exact": false,
+          "max_abs": 2.1011529827141828e-07
+        }
+      },
+      "first_selected": [
+        11,
+        11
+      ],
+      "same_published_trajectory_digests": 0,
+      "closed_loop_steps": 300
+    }
+  },
+  "sub100-batch vs sub100-stable": {
+    "7bc92573f75d5a4c-dlgrom": {
+      "first_step": {
+        "raw": {
+          "shapes": [
+            [
+              14,
+              81,
+              11
+            ],
+            [
+              14,
+              81,
+              11
+            ]
+          ],
+          "exact": true,
+          "max_abs": 0.0
+        },
+        "tracked4": {
+          "shapes": [
+            [
+              14,
+              41,
+              11
+            ],
+            [
+              14,
+              41,
+              11
+            ]
+          ],
+          "exact": true,
+          "max_abs": 0.0
+        },
+        "tracked8": {
+          "shapes": [
+            [
+              14,
+              81,
+              11
+            ],
+            [
+              14,
+              81,
+              11
+            ]
+          ],
+          "exact": true,
+          "max_abs": 0.0
+        },
+        "predictions": {
+          "shapes": [
+            [
+              14,
+              4,
+              81,
+              3
+            ],
+            [
+              14,
+              4,
+              81,
+              3
+            ]
+          ],
+          "exact": false,
+          "max_abs": 0.00115203857421875
+        },
+        "ids": {
+          "shapes": [
+            [
+              4
+            ],
+            [
+              4
+            ]
+          ],
+          "exact": true
+        },
+        "scores": {
+          "shapes": [
+            [
+              14
+            ],
+            [
+              14
+            ]
+          ],
+          "exact": true,
+          "max_abs": 0.0
+        },
+        "cv_scores": {
+          "shapes": [
+            [
+              14
+            ],
+            [
+              14
+            ]
+          ],
+          "exact": true,
+          "max_abs": 0.0
+        }
+      },
+      "first_selected": [
+        8,
+        8
+      ],
+      "same_published_trajectory_digests": 300,
+      "closed_loop_steps": 300
+    },
+    "2d62c3139aa95007-s12": {
+      "first_step": {
+        "raw": {
+          "shapes": [
+            [
+              14,
+              81,
+              11
+            ],
+            [
+              14,
+              81,
+              11
+            ]
+          ],
+          "exact": false,
+          "max_abs": 0.0004583158006425947
+        },
+        "tracked4": {
+          "shapes": [
+            [
+              14,
+              41,
+              11
+            ],
+            [
+              14,
+              41,
+              11
+            ]
+          ],
+          "exact": false,
+          "max_abs": 7.396427099592984e-05
+        },
+        "tracked8": {
+          "shapes": [
+            [
+              14,
+              81,
+              11
+            ],
+            [
+              14,
+              81,
+              11
+            ]
+          ],
+          "exact": false,
+          "max_abs": 0.00043564647785387933
+        },
+        "predictions": {
+          "shapes": [
+            [
+              14,
+              11,
+              81,
+              3
+            ],
+            [
+              14,
+              11,
+              81,
+              3
+            ]
+          ],
+          "exact": false,
+          "max_abs": 0.00995635986328125
+        },
+        "ids": {
+          "shapes": [
+            [
+              11
+            ],
+            [
+              11
+            ]
+          ],
+          "exact": true
+        },
+        "scores": {
+          "shapes": [
+            [
+              14
+            ],
+            [
+              14
+            ]
+          ],
+          "exact": false,
+          "max_abs": 2.724771371198642e-06
+        },
+        "cv_scores": {
+          "shapes": [
+            [
+              14
+            ],
+            [
+              14
+            ]
+          ],
+          "exact": false,
+          "max_abs": 2.7247713714206867e-06
+        }
+      },
+      "first_selected": [
+        11,
+        11
+      ],
+      "same_published_trajectory_digests": 45,
+      "closed_loop_steps": 300
+    },
+    "d480a5d2b0fe5fe6-dhgloa": {
+      "first_step": {
+        "raw": {
+          "shapes": [
+            [
+              12,
+              81,
+              11
+            ],
+            [
+              12,
+              81,
+              11
+            ]
+          ],
+          "exact": false,
+          "max_abs": 0.00045669078826904297
+        },
+        "tracked4": {
+          "shapes": [
+            [
+              12,
+              41,
+              11
+            ],
+            [
+              12,
+              41,
+              11
+            ]
+          ],
+          "exact": false,
+          "max_abs": 0.00016367249190807343
+        },
+        "tracked8": {
+          "shapes": [
+            [
+              12,
+              81,
+              11
+            ],
+            [
+              12,
+              81,
+              11
+            ]
+          ],
+          "exact": false,
+          "max_abs": 0.00032260626907287815
+        },
+        "predictions": {
+          "shapes": [
+            [
+              12,
+              36,
+              81,
+              3
+            ],
+            [
+              12,
+              36,
+              81,
+              3
+            ]
+          ],
+          "exact": false,
+          "max_abs": 0.01070404052734375
+        },
+        "ids": {
+          "shapes": [
+            [
+              36
+            ],
+            [
+              36
+            ]
+          ],
+          "exact": true
+        },
+        "scores": {
+          "shapes": [
+            [
+              12
+            ],
+            [
+              12
+            ]
+          ],
+          "exact": false,
+          "max_abs": 1.5014172275451543e-06
+        },
+        "cv_scores": {
+          "shapes": [
+            [
+              12
+            ],
+            [
+              12
+            ]
+          ],
+          "exact": false,
+          "max_abs": 1.5014172275451543e-06
+        }
+      },
+      "first_selected": [
+        11,
+        11
+      ],
+      "same_published_trajectory_digests": 0,
+      "closed_loop_steps": 300
+    }
+  }
+}
