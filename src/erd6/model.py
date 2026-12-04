@@ -29,7 +29,7 @@ class StagedDecoder(nn.Module):
         w=score.masked_fill(~mask[:,None,None],-1e4).softmax(-1)*mask[:,None,None]
         w=w/w.sum(-1,keepdim=True).clamp_min(1e-9)
         return torch.einsum('bakm,bamd->bakd',w,values)
-    def forward(self,z,plans,modes,maps,x):
+    def forward(self,z,plans,modes,maps,x,planner_only=False):
         b,a,h=z.shape;q=self.norm(z[:,:,None]+modes+self.queries)
         vel=to_local(x['velocity'],torch.zeros_like(x['velocity']),x['yaw'])
         current=torch.zeros(b,a,6,2,device=z.device,dtype=z.dtype)
@@ -61,6 +61,8 @@ class StagedDecoder(nn.Module):
         ref=self.refine_cell(torch.cat([traj,mc,pc],-1).reshape(-1,3*h),q.reshape(-1,h)).reshape(b,a,6,h)
         refined=proposal.detach()+self.refine(ref).reshape(b,a,6,80,2)
         active=x['context_mask'][...,None,None,None]
+        if planner_only:
+            return {'new':refined*active,'logits':self.to_pi(ref).squeeze(-1)}
         return {'new':refined*active,'proposal':proposal*active,'scale_proposal':torch.nn.functional.elu(self.proposal_scale(q).reshape(b,a,6,80,2))+1.1,'scale_refine':torch.nn.functional.elu(self.refine_scale(ref).reshape(b,a,6,80,2))+1.1,'logits':self.to_pi(ref).squeeze(-1)}
 
 class ERD6(InteractionK12):
@@ -69,10 +71,10 @@ class ERD6(InteractionK12):
         self.ego.null.requires_grad_(not self.config['use_plan'])
         if not self.config['use_plan']:
             self.ego.plan.requires_grad_(False);self.ego.geometry.requires_grad_(False)
-    def forward(self,inputs):
+    def forward(self,inputs,planner_agents=None):
         # Reuse exactly the original input sanitation/context/ego/agent-interaction path.
-        return self._staged_forward(inputs)
-    def _staged_forward(self,inputs):
+        return self._staged_forward(inputs,planner_agents)
+    def _staged_forward(self,inputs,planner_agents=None):
         if set(inputs)!=set(INPUT_KEYS):raise ValueError('Inference requires only documented inputs, never GT/future_valid')
         x=dict(inputs);native=x['native']
         if native.shape[-3:]!=(6,80,2):raise ValueError('Expected native [B,A,6,80,2]')
@@ -93,6 +95,15 @@ class ERD6(InteractionK12):
         # History-only ablation keeps static interactions; direct-plan bypasses these layers.
         if self.config['post_interaction']:
             for layer in self.interaction:z=layer(z,x)
-        decoded=self.decoder(z,plans,modes,maps,x)
+        if planner_agents is None:
+            decoded=self.decoder(z,plans,modes,maps,x)
+        else:
+            # Agent interactions are complete. Each decoder row now depends
+            # only on its own agent context, plan encoding and map features.
+            x=dict(x)
+            for key in ('velocity','yaw','origin','context_mask'):
+                x[key]=x[key].index_select(1,planner_agents)
+            z,plans,modes,maps=(v.index_select(1,planner_agents) for v in (z,plans,modes,maps))
+            decoded=self.decoder(z,plans,modes,maps,x,planner_only=True)
         return {**decoded,'probability':decoded['logits'].softmax(-1)}
 
