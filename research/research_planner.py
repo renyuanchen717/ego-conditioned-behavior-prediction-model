@@ -39,7 +39,7 @@ def predicted_observation(base, trajectories, ids, objects):
         result._occupancy_maps.append(PDMOccupancyMap(occupancy.tokens,polygons))
     return result
 
-def predicted_observation_vectorized(base,trajectories,ids,objects,max_time_index=None):
+def predicted_observation_vectorized(base,trajectories,ids,objects,max_time_index=None,cache=None):
     result=copy.copy(base);result._occupancy_maps=[]
     occupancy_maps=base._occupancy_maps
     if max_time_index is not None:
@@ -51,14 +51,24 @@ def predicted_observation_vectorized(base,trajectories,ids,objects,max_time_inde
     heading=trajectories[:,:,2];c,s=np.cos(heading),np.sin(heading)
     rotation=np.stack([c,s,-s,c],-1).reshape(*heading.shape,2,2)
     corners=offsets@rotation+trajectories[:,:,:2,None].transpose(0,1,3,2)
-    polygons=shapely.polygons(corners)
-    for k,occupancy in enumerate(occupancy_maps):
+    if cache is None:cache={}
+    if 'indices' not in cache:
+        cache['indices']=[]
+        for occupancy in occupancy_maps:
+            pairs=[(occupancy.token_to_idx[token],i) for i,token in enumerate(ids) if token in occupancy.token_to_idx]
+            cache['indices'].append(np.asarray(pairs,dtype=int).reshape(-1,2).T)
+    polygons=np.empty(heading.shape,dtype=object)
+    for i,token in enumerate(ids):
+        key=(token,trajectories[i].tobytes())
+        if key not in cache:cache[key]=shapely.polygons(corners[i])
+        polygons[i]=cache[key]
+    for k,(occupancy,(dest,source)) in enumerate(zip(occupancy_maps,cache['indices'])):
+        updated=copy.copy(occupancy)
         geometry=occupancy._geometries.copy()
-        pairs=[(occupancy.token_to_idx[token],i) for i,token in enumerate(ids) if token in occupancy.token_to_idx]
-        if pairs:
-            destination,source=np.array(pairs).T
-            geometry[destination]=polygons[source,k*base._observation_sample_res]
-        result._occupancy_maps.append(PDMOccupancyMap(occupancy.tokens,geometry))
+        geometry[dest]=polygons[source,k*base._observation_sample_res]
+        updated._geometries=geometry
+        updated._str_tree=shapely.STRtree(geometry,node_capacity=occupancy._node_capacity)
+        result._occupancy_maps.append(updated)
     return result
 
 
@@ -296,9 +306,11 @@ class ResearchPlanner(AbstractPlanner):
         count=len(states);mm=np.zeros((3,count));ww=np.zeros((4,count));progress=np.zeros(count);collision=np.zeros(count);ttc=np.zeros(count)
         # Infer metric dimensions directly from upstream enums, avoiding hardcoded shapes.
         mm=ww=None
+        occupancy_cache={}
         for indices in groups.values():
             factory=predicted_observation_vectorized if self.config.get('vectorized_occupancy') else predicted_observation
             kwargs={'max_time_index':self.score_sampling.num_poses+9} if self.config.get('compact_occupancy') else {}
+            if factory is predicted_observation_vectorized:kwargs['cache']=occupancy_cache
             occupancy=factory(self.base._observation,predictions[indices[0]],ids,objects,**kwargs)
             if self.config.get('verify_occupancy') and self.iteration<5:
                 reference=predicted_observation(self.base._observation,predictions[indices[0]],ids,objects)
@@ -399,13 +411,10 @@ class ResearchPlanner(AbstractPlanner):
                 rotation=np.stack([c,s,-s,c],-1).reshape(-1,2,2)
                 world=np.einsum('bnti,nij->bntj',local,rotation)+features['origin'].numpy()[None,:,None]+origin
                 current=np.array([[objects[u].center.x,objects[u].center.y] for u in ids]);angles=np.array([objects[u].center.heading for u in ids])
-                predictions=[]
-                for trajectory in world:
-                    angle=headings(trajectory,current,angles)
-                    xy=np.concatenate([current[:,None],trajectory],1)
-                    angle=np.concatenate([angles[:,None],angle],1)
-                    predictions.append(np.concatenate([xy,angle[...,None]],-1))
-                predictions=np.asarray(predictions)
+                xy=np.concatenate((np.broadcast_to(current[None,:,None,:],(*world.shape[:2],1,2)),world),axis=2)
+                angle=headings(world,current,angles)
+                angle=np.concatenate((np.broadcast_to(angles[None,:,None],(*angle.shape[:2],1)),angle),axis=2)
+                predictions=np.concatenate((xy,angle[...,None]),axis=-1)
             self.sync();t=time.perf_counter();times['conditional_inference']=t-stamp;stamp=t
         if predictions is not None:
             scores=self.conditional_scores(states,ego,predictions,ids,objects,cv_scorer=self.scorer)

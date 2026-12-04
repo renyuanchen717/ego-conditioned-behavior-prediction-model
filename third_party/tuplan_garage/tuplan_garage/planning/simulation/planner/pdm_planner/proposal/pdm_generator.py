@@ -273,7 +273,7 @@ class PDMGenerator:
         self._state_idm_array[lateral_batch_idcs, time_idx] = next_idm_states
 
     def _update_leading_agents(
-        self, lateral_batch_idcs: List[int], time_idx: int
+        self, lateral_batch_idcs: List[int], time_idx: int, independent: bool = False
     ) -> None:
         """
         Update leading agent state array by searching for agents/obstacles in driving corridor.
@@ -314,6 +314,8 @@ class PDMGenerator:
                 boxes = leading_boxes(poses,self._vehicle_parameters,self._leader_footprints)
             # Keep candidate ordering, including existing leader-field carry between rows.
             for row, proposal_idx in enumerate(lateral_batch_idcs):
+                if independent:
+                    leading_agent_array.fill(0)
                 current_ego_progress = self._state_idm_array[
                     proposal_idx, time_idx - 1, StateIDMIndex.PROGRESS
                 ]

@@ -25,9 +25,7 @@ def rollout(g,indices,first,last,separate):
     assert path._states_se2_array.shape==(len(path._progress),3) and channels>=3
     step=first
     while step<=last:
-        if separate and step%g._leading_agent_update==0:
-            for i in indices:g._update_leading_agents([i],step)
-        else:g._update_leading_agents(indices,step)
+        g._update_leading_agents(indices,step,independent=separate)
         end=min(last,step+g._leading_agent_update-step%g._leading_agent_update-1)
         lib.rollout_idm(motion,leaders,state,params,path._progress,path._states_se2_array,
                         len(path._progress),count,ticks,channels,step,end,g._sample_interval)
