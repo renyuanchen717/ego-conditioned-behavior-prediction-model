@@ -21,6 +21,13 @@ from tuplan_garage.planning.simulation.planner.pdm_planner.utils.pdm_geometry_ut
 )
 
 
+import os
+if os.environ.get('VE_PATH_LIBRARY'):
+    from .native_path import interpolate as _native
+else:
+    _native = None
+
+
 class PDMPath:
     """Class representing a path to interpolate for PDM."""
 
@@ -69,8 +76,11 @@ class PDMPath:
         :param as_array: whether to return in array representation, defaults to False
         :return: array of StateSE2 class or (x,y,θ) values
         """
-        clipped_distances = np.clip(distances, 1e-5, self.length)
-        interpolated_se2_array = self._interpolator(clipped_distances)
+        if _native is not None and len(self._progress) >= 2:
+            interpolated_se2_array = _native(self._progress, self._states_se2_array, distances)
+        else:
+            clipped_distances = np.clip(distances, 1e-5, self.length)
+            interpolated_se2_array = self._interpolator(clipped_distances)
         interpolated_se2_array[..., 2] = normalize_angle(interpolated_se2_array[..., 2])
         interpolated_se2_array[np.isnan(interpolated_se2_array)] = 0.0
 
