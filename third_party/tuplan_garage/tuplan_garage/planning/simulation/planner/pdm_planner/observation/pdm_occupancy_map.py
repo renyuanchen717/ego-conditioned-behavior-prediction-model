@@ -92,23 +92,22 @@ class PDMOccupancyMap:
         :param points: input-points
         :return: boolean array of shape (polygons, input-points)
         """
-        output = np.zeros((len(self._geometries), len(points)), dtype=bool)
-        if not len(points) or not len(self._geometries):
-            return output
+        indices, mask = self.local_containment(points)
+        output = np.zeros((len(self._geometries),len(points)),dtype=bool)
+        output[indices] = mask
+        return output
+
+    def local_containment(self, points):
         finite=np.isfinite(points).all(axis=1)
-        if not finite.any():
-            return output
+        if not finite.any() or not len(self._geometries):
+            return np.empty(0,dtype=int), np.zeros((0,len(points)),dtype=bool)
         xy=points if finite.all() else points[finite]
-        lower=xy.min(axis=0)
-        upper=xy.max(axis=0)
-        # Bounding boxes only restrict work. GEOS still applies strict contains
-        # to every point which could be inside, including boundary candidates.
-        nearby=self._str_tree.query(shapely.box(*lower,*upper))
+        nearby=self._str_tree.query(shapely.box(*xy.min(axis=0),*xy.max(axis=0)))
+        mask=np.zeros((len(nearby),len(points)),dtype=bool)
         x,y=points.T
-        for i in nearby:
+        for row,i in enumerate(nearby):
             polygon=self._geometries[i]
             xmin,ymin,xmax,ymax=polygon.bounds
             possible=(x>=xmin)&(x<=xmax)&(y>=ymin)&(y<=ymax)
-            output[i,possible]=shapely.vectorized.contains(polygon,x[possible],y[possible])
-
-        return output
+            mask[row,possible]=shapely.vectorized.contains(polygon,x[possible],y[possible])
+        return nearby, mask

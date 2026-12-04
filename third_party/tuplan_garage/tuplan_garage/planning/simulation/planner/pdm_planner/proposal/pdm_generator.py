@@ -1,4 +1,5 @@
 import copy
+import shapely
 from typing import Dict, List, Optional
 
 import numpy as np
@@ -300,19 +301,20 @@ class PDMGenerator:
             )
 
             # collect all leading vehicles ones for all proposals (run-time)
-            object_progress_dict: Dict[str, float] = {}
-            for object in intersecting_objects:
-                if object not in self._observation.collided_track_ids:
-                    object_progress = self._proposal_manager[
-                        dummy_proposal_idx
-                    ].linestring.project(self._observation[time_idx][object].centroid)
-                    object_progress_dict[object] = object_progress
-
-            boxes = None
-            if object_progress_dict:
+            tokens = [token for token in intersecting_objects if token not in self._observation.collided_track_ids]
+            line = self._proposal_manager[dummy_proposal_idx].linestring
+            if tokens:
+                occupancy = self._observation[time_idx]
+                obstacles = np.array([occupancy[token] for token in tokens], dtype=object)
+                progress = shapely.line_locate_point(line, shapely.centroid(obstacles))
                 poses = self._state_array[lateral_batch_idcs,time_idx-1,StateIndex.STATE_SE2]
                 boxes = leading_boxes(poses,self._vehicle_parameters,self._leader_footprints)
-            # Keep candidate ordering, including existing leader-field carry between rows.
+                distances = shapely.distance(np.asarray(boxes)[:,None], obstacles)
+            else:
+                self._leading_agent_array[lateral_batch_idcs,time_idx] = [
+                    line.length, 0.0, self._vehicle_parameters.length/2
+                ]
+                return
             for row, proposal_idx in enumerate(lateral_batch_idcs):
                 if independent:
                     leading_agent_array.fill(0)
@@ -320,33 +322,11 @@ class PDMGenerator:
                     proposal_idx, time_idx - 1, StateIDMIndex.PROGRESS
                 ]
 
-                # filter all objects ahead
-                agents_ahead: Dict[str, float] = {
-                    agent: progress
-                    for agent, progress in object_progress_dict.items()
-                    if progress > current_ego_progress
-                }
-
-                if len(agents_ahead) > 0:  # red light, object or agent ahead
-                    current_state_se2 = StateSE2(
-                        *self._state_array[
-                            proposal_idx, time_idx - 1, StateIndex.STATE_SE2
-                        ]
-                    )
-                    ego_polygon = boxes[row]
-
-                    relative_distances = [
-                        ego_polygon.distance(self._observation[time_idx][agent])
-                        for agent in agents_ahead.keys()
-                    ]
-
-                    argmin = np.argmin(relative_distances)
-                    nearest_agent = list(agents_ahead.keys())[argmin]
-
-                    # add rel. distance for red light, object or agent
-                    relative_distance = (
-                        current_ego_progress + relative_distances[argmin]
-                    )
+                ahead = progress > current_ego_progress
+                if ahead.any():
+                    nearest = np.argmin(np.where(ahead,distances[row],np.inf))
+                    nearest_agent = tokens[nearest]
+                    relative_distance = current_ego_progress + distances[row,nearest]
                     leading_agent_array[LeadingAgentIndex.PROGRESS] = relative_distance
 
                     # calculate projected velocity if not red light
@@ -354,7 +334,7 @@ class PDMGenerator:
                         leading_agent_array[
                             LeadingAgentIndex.VELOCITY
                         ] = self._get_leading_agent_velocity(
-                            current_state_se2.heading,
+                            poses[row,2],
                             self._observation.unique_objects[nearest_agent],
                         )
 
