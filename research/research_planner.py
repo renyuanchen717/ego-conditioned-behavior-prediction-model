@@ -376,6 +376,42 @@ class ResearchPlanner(AbstractPlanner):
             self.scorer._multi_metrics[2,self.lattice_indices]=1.
         return self.goal_scores(self.scorer._aggregate_scores(),states,ego)
     @torch.inference_mode()
+    def decode_plans(self, tracked8, ego, obs, origin, features, ctx, ids, reactors, cv_selected):
+        from planner_experiments.risk import headings
+        objects={o.track_token:o for o in obs.tracked_objects.tracked_objects}
+        plan=tracked8[:,1:,:3].copy();vp=ego.car_footprint.vehicle_parameters
+        plan[:,:,:2]+=vp.rear_axle_to_center*np.stack([np.cos(plan[:,:,2]),np.sin(plan[:,:,2])],-1)
+        plan[:,:,:2]-=origin
+        if self.config.get('shared_forecast_ablation'):
+            plan[:]=plan[cv_selected].copy()
+        budget=int(os.environ.get('VE_FORECAST_PLANS','0'))
+        representatives=[cv_selected]
+        if 0<budget<len(plan) and reactors:
+            # Farthest-first coverage over the same absolute eight-second XY series.
+            nearest=np.full(len(plan),np.inf)
+            groups=np.zeros(len(plan),dtype=int)
+            while True:
+                distance=np.linalg.norm(plan[:,:,:2]-plan[representatives[-1],:,:2],axis=-1).max(axis=1)
+                groups[distance<nearest]=len(representatives)-1
+                nearest=np.minimum(nearest,distance)
+                if len(representatives)>=budget or nearest.max()==0:break
+                representatives.append(int(nearest.argmax()))
+            decoded,mode=self.forecast.predict(features,torch.tensor(plan[representatives],dtype=torch.float32),ctx,ids)
+            local=decoded[groups]
+            choices=np.asarray(mode)[groups]
+        else:
+            representatives=list(range(len(plan)))
+            local,choices=self.forecast.predict(features,torch.tensor(plan,dtype=torch.float32),ctx,ids)
+        yaw=features['yaw'].numpy();c,s=np.cos(yaw),np.sin(yaw)
+        rotation=np.stack([c,s,-s,c],-1).reshape(-1,2,2)
+        world=np.einsum('bnti,nij->bntj',local,rotation)+features['origin'].numpy()[None,:,None]+origin
+        current=np.array([[objects[u].center.x,objects[u].center.y] for u in ids]);angles=np.array([objects[u].center.heading for u in ids])
+        xy=np.concatenate((np.broadcast_to(current[None,:,None,:],(*world.shape[:2],1,2)),world),axis=2)
+        angle=headings(world,current,angles)
+        angle=np.concatenate((np.broadcast_to(angles[None,:,None],(*angle.shape[:2],1)),angle),axis=2)
+        predictions=np.concatenate((xy,angle[...,None]),axis=-1)
+        return predictions, choices, representatives
+
     def compute_planner_trajectory(self,inp):
         started=time.perf_counter();times={}
         if self.config['prediction']=='official':
@@ -400,6 +436,17 @@ class ResearchPlanner(AbstractPlanner):
         states=tracked4 if self.config['horizon']==4 and not self.config.get('consistent_tracking') else tracked8[:,:self.score_sampling.num_poses+1]
         assert self.config['horizon']<=7, 'TTC needs 0.9s beyond scoring within the 8s model forecast'
         self.sync();stamp=time.perf_counter();times['generation']=stamp-started
+        decode_future=None
+        if os.environ.get('VE_ASYNC_DECODE') and getattr(self,'pending_relation',None) is not None:
+            ctx,origin,features=self.prior_for_scoring(inp,lights)
+            early_ids=features['metadata']['track_ids']
+            if early_ids:
+                relation_future=self.pending_relation
+                def decode_current():
+                    relation_future.result()
+                    with torch.inference_mode():
+                        return self.decode_plans(tracked8,ego,obs,origin,features,ctx,early_ids,self.forecast.last['reactors'],len(tracked8)-1)
+                decode_future=self.scene_worker.submit(decode_current)
         cv_scores=self.score(states,ego,self.base._observation)
         cv_selected=self.choose(cv_scores);cv_mm=self.scorer._multi_metrics.copy()
         ttc_consensus = float(self.config.get('cv_ttc_penalty', 0.))
@@ -436,37 +483,10 @@ class ResearchPlanner(AbstractPlanner):
                 if self.config.get('verify_relation'):
                     (self.output/'relation_agreement.json').write_text(json.dumps(self.forecast.relation.agreement,indent=2))
                 self.sync();t=time.perf_counter();times['relation']=t-stamp;stamp=t
-                plan=tracked8[:,1:,:3].copy();vp=ego.car_footprint.vehicle_parameters
-                plan[:,:,:2]+=vp.rear_axle_to_center*np.stack([np.cos(plan[:,:,2]),np.sin(plan[:,:,2])],-1)
-                plan[:,:,:2]-=origin
-                if self.config.get('shared_forecast_ablation'):
-                    plan[:]=plan[cv_selected].copy()
-                budget=int(os.environ.get('VE_FORECAST_PLANS','0'))
-                representatives=[cv_selected]
-                if 0<budget<len(plan) and reactors:
-                    # Farthest-first coverage over the same absolute eight-second XY series.
-                    nearest=np.full(len(plan),np.inf)
-                    groups=np.zeros(len(plan),dtype=int)
-                    while True:
-                        distance=np.linalg.norm(plan[:,:,:2]-plan[representatives[-1],:,:2],axis=-1).max(axis=1)
-                        groups[distance<nearest]=len(representatives)-1
-                        nearest=np.minimum(nearest,distance)
-                        if len(representatives)>=budget or nearest.max()==0:break
-                        representatives.append(int(nearest.argmax()))
-                    decoded,mode=self.forecast.predict(features,torch.tensor(plan[representatives],dtype=torch.float32),ctx,ids)
-                    local=decoded[groups]
-                    choices=np.asarray(mode)[groups]
+                if decode_future is None:
+                    predictions,choices,representatives=self.decode_plans(tracked8,ego,obs,origin,features,ctx,ids,reactors,cv_selected)
                 else:
-                    representatives=list(range(len(plan)))
-                    local,choices=self.forecast.predict(features,torch.tensor(plan,dtype=torch.float32),ctx,ids)
-                yaw=features['yaw'].numpy();c,s=np.cos(yaw),np.sin(yaw)
-                rotation=np.stack([c,s,-s,c],-1).reshape(-1,2,2)
-                world=np.einsum('bnti,nij->bntj',local,rotation)+features['origin'].numpy()[None,:,None]+origin
-                current=np.array([[objects[u].center.x,objects[u].center.y] for u in ids]);angles=np.array([objects[u].center.heading for u in ids])
-                xy=np.concatenate((np.broadcast_to(current[None,:,None,:],(*world.shape[:2],1,2)),world),axis=2)
-                angle=headings(world,current,angles)
-                angle=np.concatenate((np.broadcast_to(angles[None,:,None],(*angle.shape[:2],1)),angle),axis=2)
-                predictions=np.concatenate((xy,angle[...,None]),axis=-1)
+                    predictions,choices,representatives=decode_future.result()
             self.sync();t=time.perf_counter();times['conditional_inference']=t-stamp;stamp=t
         if predictions is not None:
             scores=self.conditional_scores(states,ego,predictions,ids,objects,cv_scorer=self.scorer)
