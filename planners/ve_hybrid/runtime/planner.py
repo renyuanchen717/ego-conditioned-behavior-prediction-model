@@ -545,23 +545,9 @@ class VEHybridPlanner(AbstractPlanner, QCNetPredictorInference):
 
         # Convert planner output to EgoState sequence and wrap as interpolated trajectory
         start_timestamp = self._ego_agent.timestamp
-        if getattr(self,"array_reference",False):
-            return self._reference_state_array(planned_trajectory)
         trajectory_points = self._build_trajectory(planned_trajectory, start_timestamp)
 
         return InterpolatedTrajectory(trajectory_points)
-
-    def _reference_state_array(self, trajectory):
-        from tuplan_garage.planning.simulation.planner.pdm_planner.utils.pdm_enums import StateIndex
-        points=np.asarray(trajectory,dtype=np.float64)
-        state=np.zeros((len(points),StateIndex.size()),dtype=np.float64)
-        angle=points[:,2]
-        state[:,StateIndex.X]=points[:,0]-self._vehicle.rear_axle_to_center*np.cos(angle)+self._offset_x
-        state[:,StateIndex.Y]=points[:,1]-self._vehicle.rear_axle_to_center*np.sin(angle)+self._offset_y
-        state[:,StateIndex.HEADING]=angle
-        state[:,StateIndex.VELOCITY_X]=points[:,3]
-        state[:,StateIndex.ACCELERATION_X]=points[:,4]
-        return state
 
     def _build_trajectory(self, trajectory, start_timestamp):
         """
