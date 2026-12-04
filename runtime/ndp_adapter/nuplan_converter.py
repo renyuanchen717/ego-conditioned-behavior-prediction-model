@@ -25,39 +25,53 @@ def lane_info(city,kind,uid):
  if kind==0:
   relations += [(str(x.id),3+i) for i,x in enumerate(ob.adjacent_edges) if x is not None]
  return bounds,relations
-def map_graph(raw,origin):
+def map_graph(raw,origin,feature_cache=None):
  m=raw['map'];tl=raw['traffic_lights'];ci=int(raw['current_time_index']);polys=[];parts=[];relations=[];lookup={};unknown_speed=0
- def add(q,ptype,speed,features,key=None):
-  idx=len(polys);q=np.asarray(q);v=q[1]-q[0]
-  polys.append((q[0]-origin,np.arctan2(v[1],v[0]),ptype,speed))
-  for coords,typ,side in features:
-   coords=np.asarray(coords);delta=np.diff(coords,axis=0)
-   if len(delta):parts.append((coords[:-1]-origin,np.arctan2(delta[:,1],delta[:,0]),np.linalg.norm(delta,axis=1),typ,side,idx))
-  if key is not None:lookup[key]=idx
-  return idx
- for j,(uid,kind) in enumerate(zip(m['ids'],m['kind'])):
-  kind=int(kind)
-  if kind not in [0,1,3]:continue
+ def build(j,uid,kind):
+  records=[];edges=[];unknown=0
+  def add(q,ptype,speed,features,key=None):
+   v=q[1]-q[0]
+   components=[]
+   for coords,typ,side in features:
+    delta=np.diff(coords,axis=0)
+    if len(delta):components.append((coords[:-1],np.arctan2(delta[:,1],delta[:,0]),np.linalg.norm(delta,axis=1),typ,side))
+   records.append((q[0],np.arctan2(v[1],v[0]),ptype,speed,key,components))
   lo,hi=m['point_range'][j];q=resample(m['points'][lo:hi])
-  if len(q)<2:continue
+  if len(q)<2:return records,edges,unknown
   if kind in [0,1]:
-   bounds,edges=lane_info(raw['map_name'],kind,str(uid));speed=float(m['speed_limit_mps'][j]);unknown_speed+=int(not np.isfinite(speed))
+   bounds,edges=lane_info(raw['map_name'],kind,str(uid));speed=float(m['speed_limit_mps'][j]);unknown+=int(not np.isfinite(speed))
    # Unknown lane class / marking style stays UNDEFINED / ROAD_LINE_UNKNOWN.
-   idx=add(q,0,speed*2.2369362921 if np.isfinite(speed) else 0.,[(q,12,2)]+[(b,3,side) for side,b in bounds],str(uid))
-   relations.append((idx,edges))
+   add(q,0,speed*2.2369362921 if np.isfinite(speed) else 0.,[(q,12,2)]+[(b,3,side) for side,b in bounds],str(uid))
   else:
    from shapely.geometry import Polygon,LineString
    from shapely.geometry.polygon import orient
    poly=orient(Polygon(q).buffer(0),sign=1.)
-   if poly.geom_type!='Polygon' or poly.is_empty:continue
+   if poly.geom_type!='Polygon' or poly.is_empty:return records,edges,unknown
    box=np.asarray(poly.minimum_rotated_rectangle.exterior.coords)
    if np.linalg.norm(box[0]-box[1])>np.linalg.norm(box[1]-box[2]):a,b=(box[0]+box[3])/2,(box[1]+box[2])/2
    else:a,b=(box[0]+box[1])/2,(box[2]+box[3])/2
    seg=poly.intersection(LineString([a,b]))
    if seg.geom_type=='LineString':a,b=np.asarray(seg.coords)[[0,-1]]
    center=resample([a,b]);boundary=resample(poly.exterior.coords)
-   if len(center)<2:continue
+   if len(center)<2:return records,edges,unknown
    for c in [center,center[::-1]]:add(c,4,0.,[(boundary,13,2),(c,12,2)])
+  return records,edges,unknown
+ for j,(uid,kind) in enumerate(zip(m['ids'],m['kind'])):
+  if kind not in (0,1,3):continue
+  cache_key=(kind,uid)
+  if feature_cache is None:
+   value=build(j,uid,kind)
+  else:
+   if cache_key not in feature_cache:feature_cache[cache_key]=build(j,uid,kind)
+   value=feature_cache[cache_key]
+  records,edges,unknown=value
+  unknown_speed+=unknown
+  for pos,yaw,ptype,speed,key,components in records:
+   idx=len(polys);polys.append((pos-origin,yaw,ptype,speed))
+   if key is not None:
+    lookup[key]=idx;relations.append((idx,edges))
+   for xy,heading,magnitude,typ,side in components:
+    parts.append((xy-origin,heading,magnitude,typ,side,idx))
  assert polys and parts,'No usable map geometry'
  n=len(polys);p={};p['num_nodes']=n;p['position']=torch.tensor(np.array([x[0] for x in polys]),dtype=torch.float32);p['orientation']=torch.tensor([x[1] for x in polys],dtype=torch.float32);p['type']=torch.tensor([x[2] for x in polys],dtype=torch.uint8);p['speed_limit']=torch.tensor([x[3] for x in polys],dtype=torch.float32)
  p['stop_sign_mask']=torch.zeros(n,dtype=torch.bool);p['stop_sign_position']=torch.zeros(n,2)

@@ -13,13 +13,14 @@ class PriorProposal(VEHybridPlanner):
         # backend uses its prior for the proposal; the outer selector conditions
         # on each candidate after all proposal families are available.
         self.signal_history=[]
+        self.static_map_cache=({}, {})
 
     @torch.inference_mode()
     def prepare_prediction(self,inp):
         ego=inp.history.current_state[0]
         self.signal_history.append((ego.time_point.time_s,list(inp.traffic_light_data)))
         self.signal_history=self.signal_history[-21:]
-        self.ctx,self.scene_origin=context(inp,self._map_api,self.signal_history)
+        self.ctx,self.scene_origin=context(inp,self._map_api,self.signal_history,self.static_map_cache)
         ids=self.ctx['metadata']['ordered_track_ids']
         try:
             self.f=self.frozen.extract(self.ctx,max_targets=len(ids),target_types=(1,2,3))
