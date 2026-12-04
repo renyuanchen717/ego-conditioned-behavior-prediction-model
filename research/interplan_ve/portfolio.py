@@ -57,6 +57,7 @@ class VERoutePortfolio(ResearchPlanner):
         self.prior.frozen=self.frozen
         from scene_process import SceneProcess
         self.scene_process = SceneProcess() if os.environ.get('VE_SCENE_PROCESS') else None
+        self.relation_worker=ThreadPoolExecutor(max_workers=1) if os.environ.get("VE_PARALLEL_RELATION") else None
         self.native_worker=ThreadPoolExecutor(max_workers=1) if os.environ.get("VE_NATIVE_OVERLAP") else None
         self.scene_worker=ThreadPoolExecutor(max_workers=1) if os.environ.get('VE_SCENE_OVERLAP') else None
 
@@ -77,16 +78,33 @@ class VERoutePortfolio(ResearchPlanner):
         try:
             # Resolve map queries on the simulator thread before transferring read-only arrays.
             decoded=relation.roadgraph(self.base._map_api,ego.center.point,self.prior.scene_origin)
+            ctx=self.prior.ctx
             def prepare_relation():
-                features=self.prior.pending_features.result()
-                if features is not None and features['metadata']['track_ids']:
+                if self.relation_worker is None:
+                    features=self.prior.pending_features.result()
+                    ids=features['metadata']['track_ids'] if features is not None else []
+                else:
+                    # EForecast.prepare reads the scene graph and IDs only. Match
+                    # FrozenFeatures ordering, including its float32 distance and ID tie-break.
+                    agent=ctx['data']['agent']
+                    all_ids=ctx['metadata']['ordered_track_ids']
+                    ego_index=all_ids.index(ctx['metadata']['ego_track_id'])
+                    current=agent.current_observed.numpy()
+                    types=agent.type.numpy()
+                    xy=agent.position[:,10,:2]
+                    distance=((xy-xy[ego_index])**2).sum(-1).numpy()
+                    indices=[i for i in range(len(all_ids)) if current[i] and types[i] in (1,2,3) and i!=ego_index]
+                    ids=[all_ids[i] for i in sorted(indices,key=lambda i:(float(distance[i]),all_ids[i]))]
+                    features=None
+                if ids:
                     relation.prepared_roads=decoded
                     try:
-                        self.forecast.prepare(features,self.prior.ctx,features['metadata']['track_ids'],
-                                              self.base._map_api,ego,self.prior.scene_origin)
+                        self.forecast.prepare(features,ctx,ids,self.base._map_api,ego,self.prior.scene_origin)
                     finally:
                         relation.prepared_roads=None
-            self.pending_relation=self.scene_worker.submit(prepare_relation)
+                return ids
+            executor=self.relation_worker or self.scene_worker
+            self.pending_relation=executor.submit(prepare_relation)
             if self.native_worker:
                 self.pending_native=self.native_worker.submit(self.prior.compute_planner_trajectory,inp)
             return super().compute_planner_trajectory(inp)

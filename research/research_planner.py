@@ -445,7 +445,7 @@ class ResearchPlanner(AbstractPlanner):
             if early_ids:
                 relation_future=self.pending_relation
                 def decode_current():
-                    relation_future.result()
+                    if relation_future.result()!=early_ids:raise RuntimeError('Scene and relation target ordering differs')
                     with torch.inference_mode():
                         return self.decode_plans(tracked8,ego,obs,origin,features,ctx,early_ids,self.forecast.last['reactors'],len(tracked8)-1)
                 decode_future=self.scene_worker.submit(decode_current)
