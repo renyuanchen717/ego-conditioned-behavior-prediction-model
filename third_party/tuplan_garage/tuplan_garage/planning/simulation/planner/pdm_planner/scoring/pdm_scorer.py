@@ -389,7 +389,7 @@ class PDMScorer:
 
         self._multi_metrics[MultiMetricIndex.NO_COLLISION] = no_collision_scores
 
-    def _project_ttc_polygons(self, speeds, future_time_idcs):
+    def _project_ttc_polygons(self, speeds, future_time_idcs, raw=False):
         n_future_steps = len(future_time_idcs)
         # create polygons for each ego position and 1s future projection
         coords_exterior = self._ego_coords.copy()
@@ -414,6 +414,7 @@ class PDMScorer:
                 coords_exterior_time_steps[:, :, idx] + dxy_per_s[:, :, None] * delta_t
             )
 
+        if raw:return coords_exterior_time_steps
         return creation.polygons(coords_exterior_time_steps)
 
     def _calculate_ttc(self):
@@ -437,27 +438,44 @@ class PDMScorer:
         )
 
         reuse = bool(os.environ.get("VE_TTC_REUSE"))
-        if reuse and getattr(self, "_ttc_source_states", None) is self._states:
-            polygons = self._ttc_projections
+        if os.environ.get("VE_TTC_BROADPHASE"):
+            from ttc_broadphase import potential
+            coords=self._project_ttc_polygons(speeds,future_time_idcs,raw=True)
+            mask=potential(coords,self._observation)
+            cand,tick,proj=np.nonzero(mask)
+            polys=creation.polygons(coords[mask])
+            world=tick+future_time_idcs[proj]
+            hits={}
+            for w in np.unique(world):
+                positions=np.flatnonzero(world==w)
+                local,geometry=self._observation[w].query(polys[positions],predicate="intersects")
+                if len(local):
+                    idx=positions[local]
+                    for j in np.unique(proj[idx]):
+                        keep=proj[idx]==j
+                        hits[(w-future_time_idcs[j],j)]=(cand[idx[keep]],geometry[keep])
         else:
-            polygons = self._project_ttc_polygons(speeds, future_time_idcs)
-            if reuse:
-                self._ttc_source_states = self._states
-                self._ttc_projections = polygons
+            if reuse and getattr(self, "_ttc_source_states", None) is self._states:
+                polygons = self._ttc_projections
+            else:
+                polygons = self._project_ttc_polygons(speeds, future_time_idcs)
+                if reuse:
+                    self._ttc_source_states = self._states
+                    self._ttc_projections = polygons
 
-        # Query each world snapshot once, then consume results chronologically.
-        hits = {}
-        horizon = polygons.shape[1]
-        for world_time in range(horizon + int(future_time_idcs[-1])):
-            slots = [(world_time-int(offset),j) for j,offset in enumerate(future_time_idcs)
-                     if 0 <= world_time-int(offset) < horizon]
-            batch = np.concatenate([polygons[:,t,j] for t,j in slots])
-            rows, geometry = self._observation[world_time].query(batch,predicate="intersects")
-            if len(rows):
-                group, proposal = np.divmod(rows,self._num_proposals)
-                for i,slot in enumerate(slots):
-                    selected = group == i
-                    if selected.any():hits[slot]=(proposal[selected],geometry[selected])
+            # Query each world snapshot once, then consume results chronologically.
+            hits = {}
+            horizon = polygons.shape[1]
+            for world_time in range(horizon + int(future_time_idcs[-1])):
+                slots = [(world_time-int(offset),j) for j,offset in enumerate(future_time_idcs)
+                         if 0 <= world_time-int(offset) < horizon]
+                batch = np.concatenate([polygons[:,t,j] for t,j in slots])
+                rows, geometry = self._observation[world_time].query(batch,predicate="intersects")
+                if len(rows):
+                    group, proposal = np.divmod(rows,self._num_proposals)
+                    for i,slot in enumerate(slots):
+                        selected = group == i
+                        if selected.any():hits[slot]=(proposal[selected],geometry[selected])
         for (time_idx,step_idx),intersecting in sorted(hits.items()):
                 current_time_idx=time_idx+future_time_idcs[step_idx]
                 for proposal_idx, geometry_idx in zip(intersecting[0], intersecting[1]):
