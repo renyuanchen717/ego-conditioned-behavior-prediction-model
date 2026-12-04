@@ -16,3 +16,6 @@ PY
 bash research/runtime_latency/trace.sh > "$out/trace.log" 2>&1
 bash research/runtime_latency/evaluate.sh smoke
 bash research/runtime_latency/evaluate.sh full
+python research/runtime_latency/quality.py "$out/scoring-interplan80" "$VE_WORK/experiments/multiple-clearances/verified_summary.json"
+export ECP_ROOT="$repo" PYTHONDONTWRITEBYTECODE=1
+python research/runtime_latency/test14.py
