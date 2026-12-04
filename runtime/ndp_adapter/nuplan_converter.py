@@ -25,8 +25,29 @@ def lane_info(city,kind,uid):
  if kind==0:
   relations += [(str(x.id),3+i) for i,x in enumerate(ob.adjacent_edges) if x is not None]
  return bounds,relations
+def _place_map(template,lookup,raw,origin):
+ result=template.copy()
+ p=result['map_polygon']=template['map_polygon'].copy()
+ points=result['map_point']=template['map_point'].copy()
+ for store in (p,points):
+  store['position']=torch.tensor(store['position']-origin,dtype=torch.float32)
+ n=p['num_nodes'];tl=raw['traffic_lights'];ci=int(raw['current_time_index'])
+ p['trafic_signal_mask']=torch.zeros(n,11,dtype=torch.bool);p['traffic_signal_state']=torch.zeros(n,11,dtype=torch.uint8);p['stop_point']=torch.zeros(n,11,2)
+ for j,uid in enumerate(tl['lane_ids']):
+  if str(uid) not in lookup:continue
+  i=lookup[str(uid)];states=np.asarray(tl['states'])[ci-10:ci+1,j];mask=np.asarray(tl['valid'])[ci-10:ci+1,j]
+  # WOMD signal enum: unknown=0, stop=4, caution=5, go=6.
+  p['trafic_signal_mask'][i]=torch.from_numpy(mask.copy()).bool();p['traffic_signal_state'][i]=torch.tensor([{2:4,3:5,4:6}.get(int(s),0) for s in states],dtype=torch.uint8)
+  p['stop_point'][i]=torch.tensor(np.asarray(tl['stop_points'])[j]-origin,dtype=torch.float32)
+ return result
+
 def map_graph(raw,origin,feature_cache=None):
  m=raw['map'];tl=raw['traffic_lights'];ci=int(raw['current_time_index']);polys=[];parts=[];relations=[];lookup={};unknown_speed=0
+ if feature_cache is not None:
+  layout=tuple(zip(m['kind'],m['ids']))
+  prev=feature_cache.get('layout')
+  if prev is not None and prev[0]==layout:
+   return _place_map(prev[1],prev[2],raw,origin),prev[3]
  def build(j,uid,kind):
   records=[];edges=[];unknown=0
   def add(q,ptype,speed,features,key=None):
@@ -67,22 +88,17 @@ def map_graph(raw,origin,feature_cache=None):
   records,edges,unknown=value
   unknown_speed+=unknown
   for pos,yaw,ptype,speed,key,components in records:
-   idx=len(polys);polys.append((pos-origin,yaw,ptype,speed))
+   idx=len(polys);polys.append((pos,yaw,ptype,speed))
    if key is not None:
     lookup[key]=idx;relations.append((idx,edges))
    for xy,heading,magnitude,typ,side in components:
-    parts.append((xy-origin,heading,magnitude,typ,side,idx))
+    parts.append((xy,heading,magnitude,typ,side,idx))
  assert polys and parts,'No usable map geometry'
- n=len(polys);p={};p['num_nodes']=n;p['position']=torch.tensor(np.array([x[0] for x in polys]),dtype=torch.float32);p['orientation']=torch.tensor([x[1] for x in polys],dtype=torch.float32);p['type']=torch.tensor([x[2] for x in polys],dtype=torch.uint8);p['speed_limit']=torch.tensor([x[3] for x in polys],dtype=torch.float32)
+ n=len(polys);p={};p['num_nodes']=n;p['position']=np.array([x[0] for x in polys]);p['orientation']=torch.tensor([x[1] for x in polys],dtype=torch.float32);p['type']=torch.tensor([x[2] for x in polys],dtype=torch.uint8);p['speed_limit']=torch.tensor([x[3] for x in polys],dtype=torch.float32)
  p['stop_sign_mask']=torch.zeros(n,dtype=torch.bool);p['stop_sign_position']=torch.zeros(n,2)
- p['trafic_signal_mask']=torch.zeros(n,11,dtype=torch.bool);p['traffic_signal_state']=torch.zeros(n,11,dtype=torch.uint8);p['stop_point']=torch.zeros(n,11,2)
- for j,uid in enumerate(tl['lane_ids']):
-  if str(uid) not in lookup:continue
-  i=lookup[str(uid)];states=np.asarray(tl['states'])[ci-10:ci+1,j];mask=np.asarray(tl['valid'])[ci-10:ci+1,j]
-  # WOMD signal enum: unknown=0, stop=4, caution=5, go=6.
-  p['trafic_signal_mask'][i]=torch.from_numpy(mask.copy()).bool();p['traffic_signal_state'][i]=torch.tensor([{2:4,3:5,4:6}.get(int(s),0) for s in states],dtype=torch.uint8)
-  p['stop_point'][i]=torch.tensor(np.asarray(tl['stop_points'])[j]-origin,dtype=torch.float32)
- pt=dict(num_nodes=sum(len(x[0]) for x in parts),position=torch.tensor(np.concatenate([x[0] for x in parts]),dtype=torch.float32),orientation=torch.tensor(np.concatenate([x[1] for x in parts]),dtype=torch.float32),magnitude=torch.tensor(np.concatenate([x[2] for x in parts]),dtype=torch.float32),type=torch.tensor(np.concatenate([np.full(len(x[0]),x[3]) for x in parts]),dtype=torch.uint8),side=torch.tensor(np.concatenate([np.full(len(x[0]),x[4]) for x in parts]),dtype=torch.uint8))
+ pt=dict(num_nodes=sum(len(x[0]) for x in parts),position=np.concatenate([x[0] for x in parts]),orientation=torch.tensor(np.concatenate([x[1] for x in parts]),dtype=torch.float32),magnitude=torch.tensor(np.concatenate([x[2] for x in parts]),dtype=torch.float32),type=torch.tensor(np.concatenate([np.full(len(x[0]),x[3]) for x in parts]),dtype=torch.uint8),side=torch.tensor(np.concatenate([np.full(len(x[0]),x[4]) for x in parts]),dtype=torch.uint8))
  edges=[(lookup[uid],i,t) for i,rr in relations for uid,t in rr if uid in lookup]
  pe=torch.tensor([[a,b] for a,b,t in edges],dtype=torch.long).T if edges else torch.empty(2,0,dtype=torch.long)
- return {'map_polygon':p,'map_point':pt,('map_point','to','map_polygon'):{'edge_index':torch.stack([torch.arange(pt['num_nodes']),torch.tensor(np.concatenate([np.full(len(x[0]),x[5]) for x in parts]),dtype=torch.long)])},('map_polygon','to','map_polygon'):{'edge_index':pe,'type':torch.tensor([t for _,_,t in edges],dtype=torch.uint8)}},unknown_speed
+ template={'map_polygon':p,'map_point':pt,('map_point','to','map_polygon'):{'edge_index':torch.stack([torch.arange(pt['num_nodes']),torch.tensor(np.concatenate([np.full(len(x[0]),x[5]) for x in parts]),dtype=torch.long)])},('map_polygon','to','map_polygon'):{'edge_index':pe,'type':torch.tensor([t for _,_,t in edges],dtype=torch.uint8)}}
+ if feature_cache is not None:feature_cache['layout']=(layout,template,lookup,unknown_speed)
+ return _place_map(template,lookup,raw,origin),unknown_speed
