@@ -15,6 +15,18 @@ def context(inp, api, signal_history=(), static_cache=None):
     ego=egos[-1]; origin=np.array([ego.rear_axle.x,ego.rear_axle.y])
     types={'VEHICLE':1,'PEDESTRIAN':2,'BICYCLE':3}
     ids=['ego']+sorted({o.track_token for j in ix for o in obs[j].tracked_objects.tracked_objects if o.tracked_object_type.name in types})
+    cap=int(os.environ.get('VE_SCENE_ACTORS','0'))
+    if cap and len(ids)>cap+1:
+        # Rank by closest approach to the ego along current measured velocities.
+        velocity=ego.dynamic_car_state.center_velocity_2d.array
+        seen=[]
+        for obj in obs[ix[-1]].tracked_objects.tracked_objects:
+            if obj.tracked_object_type.name not in types:continue
+            delta=obj.center.point.array-ego.center.point.array
+            dv=obj.velocity.array-velocity
+            horizon=np.clip(-np.dot(delta,dv)/max(np.dot(dv,dv),1e-8),0.,8.)
+            seen.append((np.linalg.norm(delta+dv*horizon),obj.track_token))
+        ids=['ego']+sorted(uid for _,uid in sorted(seen)[:cap])
     lookup={s:i for i,s in enumerate(ids)}; n=len(ids)
     pos=np.zeros((n,91,2),np.float32);vel=pos.copy();head=np.zeros((n,91),np.float32);hv=np.zeros((n,11),bool);size=np.ones((n,3),np.float32);typ=np.ones(n,np.uint8)
     for t,j in enumerate(ix):

@@ -170,30 +170,39 @@ class ResearchPlanner(AbstractPlanner):
             from rule_candidates import refresh_paths
             self.added_lanes=refresh_paths(b,ego,self.config.get('adjacent_lanes',False),self.config.get('persist_adjacent_paths',False),self.config.get('adjacent_connectors',False))
         else:b._update_proposal_manager(ego)
-        prefix=b._generator.generate_proposals(ego,b._observation,b._proposal_manager).copy()
-        # Exact upstream four-second tracking, before extending reference trajectories.
-        fast=self.config.get('fast_generation',False)
-        if fast:assert self.config.get('consistent_tracking')
-        tracked4=None if fast else b._simulator.simulate_proposals(prefix,ego)
-        times=list(b._generator._time_point_list)
-        if fast:
-            generator=b._generator
-            from tuplan_garage.planning.simulation.planner.pdm_planner.proposal.pdm_generator import rollout
-            for indices in generator._get_lateral_batch_dict().values():
-                if rollout is not None and rollout(generator,indices,41,80,True):
-                    continue
-                for t in range(41,81):
-                    # Keep upstream single-candidate leader state semantics.
-                    for i in indices:generator._update_leading_agents([i],t)
-                    generator._update_idm_states(indices,t)
-                    generator._update_states_se2(indices,t)
-            generator._time_point_list=[TimePoint(ego.time_point.time_us+i*100000) for i in range(81)]
+        if os.environ.get('VE_ROUTE_PROPOSALS'):
+            # Direct speed profiles are supplemental to the native traffic-aware proposal.
+            from rule_candidates import free_flow_references
+            current_speed=float(ego.dynamic_car_state.speed)
+            limit=float(b._proposal_manager.max_target_velocity)
+            speeds=(min(limit,current_speed),limit)
+            raw=free_flow_references(b,ego,11,offsets=(0.,),relative=True,smooth=True,target_speeds=speeds)
+            fast=True
         else:
-            for i in range(len(prefix)):
-                b._generator._time_point_list=list(times)
-                b._generator.generate_trajectory(i)
-        raw=b._generator._state_array.copy()
-        assert np.array_equal(raw[:,:41],prefix[:,:41])
+            prefix=b._generator.generate_proposals(ego,b._observation,b._proposal_manager).copy()
+            # Exact upstream four-second tracking, before extending reference trajectories.
+            fast=self.config.get('fast_generation',False)
+            if fast:assert self.config.get('consistent_tracking')
+            tracked4=None if fast else b._simulator.simulate_proposals(prefix,ego)
+            times=list(b._generator._time_point_list)
+            if fast:
+                generator=b._generator
+                from tuplan_garage.planning.simulation.planner.pdm_planner.proposal.pdm_generator import rollout
+                for indices in generator._get_lateral_batch_dict().values():
+                    if rollout is not None and rollout(generator,indices,41,80,True):
+                        continue
+                    for t in range(41,81):
+                        # Keep upstream single-candidate leader state semantics.
+                        for i in indices:generator._update_leading_agents([i],t)
+                        generator._update_idm_states(indices,t)
+                        generator._update_states_se2(indices,t)
+                generator._time_point_list=[TimePoint(ego.time_point.time_us+i*100000) for i in range(81)]
+            else:
+                for i in range(len(prefix)):
+                    b._generator._time_point_list=list(times)
+                    b._generator.generate_trajectory(i)
+            raw=b._generator._state_array.copy()
+            assert np.array_equal(raw[:,:41],prefix[:,:41])
         stopping = self.config.get('stopping_candidates')
         if fast and stopping:
             from rule_candidates import stopping_references
