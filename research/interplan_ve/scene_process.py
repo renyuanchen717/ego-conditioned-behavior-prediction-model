@@ -42,6 +42,7 @@ def run(fd):
     try:
         from ndp_mode_adapter.frozen_features import FrozenFeatures
         import torch
+        torch.backends.cuda.matmul.allow_tf32=bool(os.environ.get("VE_SCENE_TF32"))
         backbone=FrozenFeatures(os.environ['NDPNET_CHECKPOINT'],'cuda')
         link.send_bytes(pickle.dumps((True,None)))
         with torch.inference_mode():

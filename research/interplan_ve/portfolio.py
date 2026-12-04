@@ -49,6 +49,7 @@ class VERoutePortfolio(ResearchPlanner):
     requires_scenario=False
 
     def initialize(self,initialization):
+        if os.environ.get("VE_SCENE_TF32"):torch.backends.cuda.matmul.allow_tf32=True
         super().initialize(initialization)
         self.prior=PriorProposal(8.,.1,SimpleNamespace(token='online'))
         self.prior.initialize(initialization)

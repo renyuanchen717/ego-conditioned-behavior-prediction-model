@@ -445,18 +445,21 @@ class PDMScorer:
                 self._ttc_source_states = self._states
                 self._ttc_projections = polygons
 
-        # check collision for each proposal and projection
-        for time_idx in range(self._proposal_sampling.num_poses + 1):
-            for step_idx, future_time_idx in enumerate(future_time_idcs):
-                current_time_idx = time_idx + future_time_idx
-                polygons_at_time_step = polygons[:, time_idx, step_idx]
-                intersecting = self._observation[current_time_idx].query(
-                    polygons_at_time_step, predicate="intersects"
-                )
-
-                if len(intersecting) == 0:
-                    continue
-
+        # Query each world snapshot once, then consume results chronologically.
+        hits = {}
+        horizon = polygons.shape[1]
+        for world_time in range(horizon + int(future_time_idcs[-1])):
+            slots = [(world_time-int(offset),j) for j,offset in enumerate(future_time_idcs)
+                     if 0 <= world_time-int(offset) < horizon]
+            batch = np.concatenate([polygons[:,t,j] for t,j in slots])
+            rows, geometry = self._observation[world_time].query(batch,predicate="intersects")
+            if len(rows):
+                group, proposal = np.divmod(rows,self._num_proposals)
+                for i,slot in enumerate(slots):
+                    selected = group == i
+                    if selected.any():hits[slot]=(proposal[selected],geometry[selected])
+        for (time_idx,step_idx),intersecting in sorted(hits.items()):
+                current_time_idx=time_idx+future_time_idcs[step_idx]
                 for proposal_idx, geometry_idx in zip(intersecting[0], intersecting[1]):
                     if reuse and ttc_scores[proposal_idx] == 0:
                         continue

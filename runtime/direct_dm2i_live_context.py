@@ -1,4 +1,5 @@
 """Live history adapter. No scenario or future ground truth is accessible here."""
+import os
 import bootstrap
 import numpy as np
 import torch
@@ -30,7 +31,7 @@ def context(inp, api, signal_history=(), static_cache=None):
     for j,key in enumerate(['length','width','height']):a[key]=torch.tensor(np.repeat(size[:,j,None],11,axis=1))
     APIS[api.map_name]=api
     from live_map_query import nearby
-    near=nearby(api,ego.center.point,120,[L.LANE,L.LANE_CONNECTOR,L.CROSSWALK])
+    near=nearby(api,ego.center.point,float(os.environ.get("VE_SCENE_MAP_RADIUS","120")),[L.LANE,L.LANE_CONNECTOR,L.CROSSWALK])
     points=[];ranges=[];uids=[];kinds=[];speeds=[]
     for layer,kind in [(L.LANE,0),(L.LANE_CONNECTOR,1),(L.CROSSWALK,3)]:
         for o in near[layer]:
