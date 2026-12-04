@@ -96,7 +96,7 @@ class ResearchPlanner(AbstractPlanner):
         self.init=initialization
         base_config=OmegaConf.load(bootstrap.REPO/'planners/rtvg/planner.yaml').pdm_closed_planner
         if 'lateral_offsets' in self.config:base_config.lateral_offsets=self.config['lateral_offsets']
-        if os.environ.get('VE_CENTER_IDM'):base_config.lateral_offsets=[]
+        if os.environ.get('VE_CENTER_IDM')=='center':base_config.lateral_offsets=[]
         if 'map_radius' in self.config:base_config.map_radius=float(self.config['map_radius'])
         if os.environ.get('VE_SPEED_FRACTIONS'):
             fractions=[float(x) for x in os.environ['VE_SPEED_FRACTIONS'].split(',')]

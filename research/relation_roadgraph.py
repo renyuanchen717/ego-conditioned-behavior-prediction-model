@@ -25,29 +25,40 @@ def encode_roads(api, point, origin, cache):
     layers = [Layer.LANE, Layer.LANE_CONNECTOR, Layer.CROSSWALK]
     from live_map_query import nearby
     objects = nearby(api,point, 120, layers)
-    features = []
-    for layer in layers:
-        for obj in sorted(objects[layer], key=lambda x: str(x.id)):
-            key = layer, obj.id
+    signature=tuple((layer,obj.id) for layer in layers for obj in sorted(objects[layer],key=lambda x:str(x.id)))
+    last=cache.get('packed_roads')
+    if last is None or last[0]!=signature:
+        features=[]
+        for key in signature:
             if key not in cache:
-                cache[key] = sample_object(obj, layer)
+                cache[key]=sample_object(api.get_map_object(key[1],key[0]),key[0])
             if cache[key] is not None:
-                features.append((cache[key] - origin, 18 if layer == Layer.CROSSWALK else 2))
-    assert len(features) < 1000
-    total = sum(len(xy) for xy,_ in features)
-    xyz = np.zeros((total, 3), np.float32)
-    direction = np.zeros_like(xyz)
-    types = np.empty(total, np.int32)
-    ids = np.empty_like(types)
-    start = 0
-    for i, (xy, typ) in enumerate(features):
-        assert len(xy) < 2500
-        rows = slice(start, start + len(xy))
-        delta = np.gradient(xy, axis=0)
-        delta /= np.linalg.norm(delta, axis=-1, keepdims=True).clip(1e-6)
-        xyz[rows,:2], direction[rows,:2] = xy, delta
-        types[rows], ids[rows] = typ, i
-        start = rows.stop
+                features.append((cache[key],18 if key[0]==Layer.CROSSWALK else 2))
+        assert len(features)<1000
+        lengths=np.array([len(xy) for xy,_ in features],dtype=int)
+        assert (lengths<2500).all()
+        absolute=np.concatenate([xy for xy,_ in features]) if features else np.empty((0,2))
+        ids=np.repeat(np.arange(len(features),dtype=np.int32),lengths)
+        types=np.repeat(np.array([typ for _,typ in features],dtype=np.int32),lengths)
+        index=np.arange(len(ids))
+        left=np.maximum(index-1,0)
+        right=np.minimum(index+1,len(ids)-1)
+        starts=lengths.cumsum()-lengths
+        ends=starts+lengths-1
+        left[starts]=starts
+        right[ends]=ends
+        scale=(1./(right-left))[:,None]
+        last=signature,absolute,ids,types,left,right,scale
+        cache['packed_roads']=last
+    _,absolute,ids,types,left,right,scale=last
+    local=absolute-origin
+    total=len(ids)
+    delta=(local[right]-local[left])*scale
+    delta/=np.linalg.norm(delta,axis=-1,keepdims=True).clip(1e-6)
+    xyz=np.zeros((total,3),np.float32)
+    direction=np.zeros_like(xyz)
+    xyz[:,:2]=local
+    direction[:,:2]=delta
     data = {f'roadgraph_samples/{k}': v for k,v in (
         ('xyz',xyz),('dir',direction),('type',types),('id',ids),('valid',np.ones(total,np.int32)))}
     for key in ['x','y','state','valid','id']:
