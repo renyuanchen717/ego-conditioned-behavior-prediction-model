@@ -93,7 +93,22 @@ class PDMOccupancyMap:
         :return: boolean array of shape (polygons, input-points)
         """
         output = np.zeros((len(self._geometries), len(points)), dtype=bool)
-        for i, polygon in enumerate(self._geometries):
-            output[i] = shapely.vectorized.contains(polygon, points[:, 0], points[:, 1])
+        if not len(points) or not len(self._geometries):
+            return output
+        finite=np.isfinite(points).all(axis=1)
+        if not finite.any():
+            return output
+        xy=points if finite.all() else points[finite]
+        lower=xy.min(axis=0)
+        upper=xy.max(axis=0)
+        # Bounding boxes only restrict work. GEOS still applies strict contains
+        # to every point which could be inside, including boundary candidates.
+        nearby=self._str_tree.query(shapely.box(*lower,*upper))
+        x,y=points.T
+        for i in nearby:
+            polygon=self._geometries[i]
+            xmin,ymin,xmax,ymax=polygon.bounds
+            possible=(x>=xmin)&(x<=xmax)&(y>=ymin)&(y<=ymax)
+            output[i,possible]=shapely.vectorized.contains(polygon,x[possible],y[possible])
 
         return output
