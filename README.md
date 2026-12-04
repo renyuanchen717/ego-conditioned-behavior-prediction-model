@@ -6,6 +6,8 @@ The optimized planner scored **73.7193** across all 80 official InterPlan develo
 
 On all 272 Test14-hard reactive scenarios, the frozen multi-clearance tree scored **83.7344** and the static-blocker tree scored **83.6785** (seed 3407). [Evaluation report and per-scenario results](results/ve_hybrid/test14_frozen/README.md)
 
+The accelerated multi-clearance planner uses four CPU workers for candidate tracking, C++ tracking kernels, and reuse of scoring intermediates. On three 12-step InterPlan prefixes, its mean full planning time fell from **849.4 ms to 649.7 ms**. All 36 fixed-input steps matched the frozen planner on candidate arrays, rankings, selection, collision and TTC times, and published trajectory digests. Independent runs also matched on rankings and published trajectories, with four differing score vectors. Full-benchmark scores above are for the frozen planners. [Implementation, timing and reproduction](RUNTIME_EXACT_DECISION.md)
+
 ## How V4 chooses a trajectory
 
 V4 uses E-NDPNet to predict how nearby vehicles may respond to each candidate ego plan. When a stationary vehicle blocks the route, the planner can search for a detour. If the first search finds no path, V4 retries with a smaller clearance margin of 0.12 m. The resulting detour becomes a candidate alongside the planner’s other options. [Frozen V4 configuration](results/v4/freeze/config.json) · [Detour search](research/lattice_detour.py)

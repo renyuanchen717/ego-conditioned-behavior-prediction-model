@@ -1,4 +1,6 @@
 from typing import Tuple
+import os
+from functools import lru_cache
 
 import numpy as np
 import numpy.typing as npt
@@ -17,6 +19,20 @@ INITIAL_CURVATURE_PENALTY = 1e-10
 
 # helper function to apply matrix multiplication over a batch-dim
 batch_matmul = lambda a, b: np.einsum("bij, bjk -> bik", a, b)
+
+
+if os.environ.get("VE_GRAM_LIBRARY"):
+    from .profile_gram import gram as design_gram
+else:
+    def design_gram(design):
+        return batch_matmul(design.transpose(0, 2, 1), design)
+
+
+@lru_cache(maxsize=16)
+def jerk_gram(size):
+    diff = _make_banded_difference_matrix(size - 2)
+    regularizer = np.pad(diff, ((0, 0), (1, 0)))[None]
+    return batch_matmul(regularizer.transpose(0, 2, 1), regularizer)
 
 
 def _generate_profile_from_initial_condition_and_derivatives(
@@ -127,17 +143,11 @@ def _fit_initial_velocity_and_acceleration_profile(
     # Regularization using jerk penalty, i.e. difference of acceleration values.
     # If there are M displacements, then we have M - 1 acceleration values.
     # That means we have M - 2 jerk values, thus we make a banded difference matrix of that size.
-    banded_matrix = _make_banded_difference_matrix(num_displacements - 2)
-    R: npt.NDArray[np.float64] = np.block(
-        [np.zeros((len(banded_matrix), 1)), banded_matrix]
-    )
-    R = np.repeat(R[None, ...], batch_size, axis=0)
-
-    A_T, R_T = np.transpose(A, (0, 2, 1)), np.transpose(R, (0, 2, 1))
+    A_T = A.transpose(0, 2, 1)
 
     # Compute regularized least squares solution.
     intermediate_solution = batch_matmul(
-        np.linalg.pinv(batch_matmul(A_T, A) + jerk_penalty * batch_matmul(R_T, R)), A_T
+        np.linalg.pinv(design_gram(A) + jerk_penalty * jerk_gram(num_displacements)), A_T
     )
     x = np.einsum("bij, bj -> bi", intermediate_solution, y)
 
@@ -196,7 +206,7 @@ def _fit_initial_curvature_and_curvature_rate_profile(
     # Compute regularized least squares solution.
     A_T = A.transpose(0, 2, 1)
 
-    intermediate = batch_matmul(np.linalg.pinv(batch_matmul(A_T, A) + Q), A_T)
+    intermediate = batch_matmul(np.linalg.pinv(design_gram(A) + Q), A_T)
     x = np.einsum("bij,bj->bi", intermediate, y)
 
     # Extract profile from solution.
@@ -206,7 +216,7 @@ def _fit_initial_curvature_and_curvature_rate_profile(
     return initial_curvature, curvature_rate_profile
 
 
-def get_velocity_curvature_profiles_with_derivatives_from_poses(
+def _native_profiles(
     discretization_time: float,
     poses: npt.NDArray[np.float64],
     jerk_penalty: float,
@@ -269,3 +279,55 @@ def get_velocity_curvature_profiles_with_derivatives_from_poses(
         curvature_profile,
         curvature_rate_profile,
     )
+# Each candidate solves independent least-squares systems using the frozen solver.
+from concurrent.futures import ThreadPoolExecutor
+from functools import lru_cache
+import os
+
+@lru_cache(maxsize=1)
+def _profile_pool(workers):
+    return ThreadPoolExecutor(max_workers=workers, thread_name_prefix="pdm-profile")
+
+def get_velocity_curvature_profiles_with_derivatives_from_poses(
+    discretization_time, poses, jerk_penalty, curvature_rate_penalty
+):
+    workers = min(int(os.environ.get("VE_TRACK_THREADS", "4")), len(poses))
+    def fit(chunk):
+        return _native_profiles(discretization_time, chunk, jerk_penalty, curvature_rate_penalty)
+    if workers <= 1:
+        return fit(poses)
+    def parallel():
+        chunks = np.array_split(poses, workers, axis=0)
+        return tuple(np.concatenate(parts, axis=0) for parts in
+                     zip(*_profile_pool(workers).map(fit, chunks)))
+    if not os.environ.get("VE_TRACK_AUDIT"):
+        return parallel()
+    import json
+    from pathlib import Path
+    from time import perf_counter
+    from importlib.util import spec_from_file_location, module_from_spec
+    spec = spec_from_file_location("tracker_oracle", os.environ["VE_TRACK_ORACLE"])
+    module = module_from_spec(spec)
+    spec.loader.exec_module(module)
+    oracle = module.get_velocity_curvature_profiles_with_derivatives_from_poses
+    log = Path(os.environ["VE_OUTPUT"]) / "tracker-parity.jsonl"
+    global _audit_calls
+    _audit_calls = globals().get("_audit_calls", 0) + 1
+    def timed(fn):
+        start = perf_counter()
+        value = fn()
+        return value, perf_counter() - start
+    if _audit_calls % 2:
+        frozen, serial_s = timed(lambda: oracle(discretization_time, poses, jerk_penalty, curvature_rate_penalty))
+        fast, parallel_s = timed(parallel)
+    else:
+        fast, parallel_s = timed(parallel)
+        frozen, serial_s = timed(lambda: oracle(discretization_time, poses, jerk_penalty, curvature_rate_penalty))
+    equal = [a.shape == b.shape and a.dtype == b.dtype and a.tobytes() == b.tobytes()
+             for a,b in zip(frozen, fast)]
+    with log.open("a") as stream:
+        print(json.dumps(dict(count=len(poses), equal=equal, serial_s=serial_s,
+                              parallel_s=parallel_s)), file=stream)
+    if not all(equal):
+        raise AssertionError("Frozen and threaded tracking profiles differ")
+    return fast
