@@ -131,11 +131,18 @@ class ResearchPlanner(AbstractPlanner):
                 del self.forecast.relation
                 self.forecast.relation=FastRelation(os.environ['M2I_CHECKPOINT'],self.config.get('verify_relation',False),self.config.get('skip_unused_raster',False),self.config.get('packed_relation',False),self.config.get('skip_raster_preprocessing',False))
     def sync(self):
-        if self.config['prediction'] not in ('cv','official'):torch.cuda.synchronize()
+        # All prediction outputs consumed by the CPU have explicit transfers.
+        # Avoid waiting on unrelated GPU work while candidate generation is running.
+        if not os.environ.get('VE_HOST_STAGE_TIMING') and self.config['prediction'] not in ('cv','official'):
+            torch.cuda.synchronize()
     @cache_generation
     def generate(self,ego,obs,lights):
         b=self.base
-        if b._iteration==0:b._route_roadblock_correction(ego)
+        if b._iteration==0:
+            b._route_roadblock_correction(ego)
+            if os.environ.get('VE_IDM_LEADER_INTERVAL'):
+                b._generator._leading_agent_update=int(os.environ['VE_IDM_LEADER_INTERVAL'])
+                assert b._generator._leading_agent_update>=1
         b._drivable_area_map=get_drivable_area_map(b._map_api,ego,b._map_radius)
         from mapped_surface import mapped_surface
         b._drivable_area_map.surface = mapped_surface(b, ego)
