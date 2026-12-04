@@ -9,7 +9,11 @@ def edge_excursion(surface, states, vehicle):
     dy=.5*vehicle.width*np.array([1,1,-1,-1])
     c,s=np.cos(poses[...,2,None]),np.sin(poses[...,2,None])
     xy=np.stack([poses[...,0,None]+c*dx-s*dy,poses[...,1,None]+s*dx+c*dy],axis=-1)
-    return shapely.distance(surface,shapely.points(xy)).max(axis=-1)
+    outside=~shapely.contains_xy(surface,xy[...,0],xy[...,1])
+    distances=np.zeros(outside.shape)
+    if outside.any():
+        distances[outside]=shapely.distance(surface,shapely.points(xy[outside]))
+    return distances.max(axis=-1)
 
 def braking_reference(ego,state_size):
     """Brake from the actual rear-axle pose, preserving initial curvature."""

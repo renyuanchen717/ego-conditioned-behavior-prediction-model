@@ -23,7 +23,8 @@ def sample_object(obj, layer):
 
 def encode_roads(api, point, origin, cache):
     layers = [Layer.LANE, Layer.LANE_CONNECTOR, Layer.CROSSWALK]
-    objects = api.get_proximal_map_objects(point, 120, layers)
+    from live_map_query import nearby
+    objects = nearby(api,point, 120, layers)
     features = []
     for layer in layers:
         for obj in sorted(objects[layer], key=lambda x: str(x.id)):

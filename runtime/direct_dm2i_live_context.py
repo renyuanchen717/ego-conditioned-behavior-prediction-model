@@ -29,7 +29,8 @@ def context(inp, api, signal_history=(), static_cache=None):
     a=dict(observed_history_mask=torch.from_numpy(hv.copy()),num_nodes=n,av_index=0,current_observed=torch.from_numpy(hv[:,-1].copy()),position=torch.from_numpy(pos),velocity=torch.from_numpy(vel),heading=torch.from_numpy(head),valid_mask=torch.from_numpy(valid),predict_mask=torch.from_numpy(pm),type=torch.from_numpy(typ),target_mask=torch.zeros(n,dtype=torch.bool),interact_mask=torch.zeros(n,dtype=torch.bool))
     for j,key in enumerate(['length','width','height']):a[key]=torch.tensor(np.repeat(size[:,j,None],11,axis=1))
     APIS[api.map_name]=api
-    near=api.get_proximal_map_objects(ego.center.point,120,[L.LANE,L.LANE_CONNECTOR,L.CROSSWALK])
+    from live_map_query import nearby
+    near=nearby(api,ego.center.point,120,[L.LANE,L.LANE_CONNECTOR,L.CROSSWALK])
     points=[];ranges=[];uids=[];kinds=[];speeds=[]
     for layer,kind in [(L.LANE,0),(L.LANE_CONNECTOR,1),(L.CROSSWALK,3)]:
         for o in near[layer]:
