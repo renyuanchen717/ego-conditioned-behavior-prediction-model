@@ -267,12 +267,19 @@ class ResearchPlanner(AbstractPlanner):
         if self.config.get('risk_tie') and scores[selected]==0:
             selected=max(tied,key=lambda i:(float(np.prod(self.scorer._multi_metrics[1:,i])),float(min(self.scorer._collision_time_idcs[i],80)),float(min(self.scorer._ttc_time_idcs[i],80)),-int(i)))
         return int(selected)
-    def conditional_scores(self,states,ego,predictions,ids,objects):
+    def conditional_scores(self,states,ego,predictions,ids,objects,cv_scorer=None):
         if self.config.get('full_observation'):
             missing=set(ids)-set(self.base._observation[0].tokens)-set(self.base._observation.collided_track_ids)
             assert not missing, f'Valid forecasts missing from scorer occupancy: {missing}'
         shared=None
-        if self.config.get('reuse_scoring'):
+        if self.config.get('reuse_scoring') and cv_scorer is not None:
+            # Same proposals, map and ego state in this callback. Traffic-dependent
+            # collision and TTC values must start from fresh infraction times.
+            assert cv_scorer._states is states and cv_scorer._initial_ego_state is ego
+            shared=copy.copy(cv_scorer)
+            shared._collision_time_idcs=np.full(len(states),np.inf)
+            shared._ttc_time_idcs=np.full(len(states),np.inf)
+        elif self.config.get('reuse_scoring'):
             b=self.base
             shared=self.new_scorer()
             shared._reset(states,ego,b._observation,b._centerline,b._route_lane_dict,b._drivable_area_map,b._map_api)
@@ -395,8 +402,8 @@ class ResearchPlanner(AbstractPlanner):
                 predictions=np.asarray(predictions)
             self.sync();t=time.perf_counter();times['conditional_inference']=t-stamp;stamp=t
         if predictions is not None:
-            scores=self.conditional_scores(states,ego,predictions,ids,objects)
-        else:scores=self.score(states,ego,self.base._observation)
+            scores=self.conditional_scores(states,ego,predictions,ids,objects,cv_scorer=self.scorer)
+        else:scores=cv_scores.copy()
         self.sync();t=time.perf_counter();times['scoring']=t-stamp;stamp=t
         assert np.isfinite(scores).all(), 'Non-finite candidate score'
         nearfield_seconds=float(self.config.get('nearfield_cv_collision_s',0.))

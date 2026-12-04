@@ -32,6 +32,23 @@ def timed(self, inp):
             with path.open("rb") as f:
                 return InterpolatedTrajectory(pickle.load(f))
         self.prior.compute_planner_trajectory = paired
+        if os.getenv("VE_PAIR_FORECAST"):
+            self.config["capture_iterations"] = list(range(int(os.environ["PREFIX_STEPS"])))
+            predict = self.forecast.predict
+            def paired_predict(features, plan, ctx, ids):
+                result = predict(features, plan, ctx, ids)
+                key = (list(ids), plan.dtype, plan.shape, hashlib.sha256(plan.numpy().tobytes()).hexdigest())
+                folder = Path(os.environ["VE_PROPOSAL_DIR"]) / out.name
+                path = folder / ("forecast-" + str(index) + ".pkl")
+                if mode == "record":
+                    with path.open("xb") as f:
+                        pickle.dump((key, result), f)
+                    return result
+                with path.open("rb") as f:
+                    frozen_key, frozen_result = pickle.load(f)
+                assert key == frozen_key, "actor IDs or candidate conditioning plans differ"
+                return frozen_result
+            self.forecast.predict = paired_predict
     cpu_start = time.process_time()
     if profile: profile.enable()
     start = time.perf_counter()
