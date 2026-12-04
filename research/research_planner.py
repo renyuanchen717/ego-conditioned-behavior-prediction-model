@@ -309,16 +309,29 @@ class ResearchPlanner(AbstractPlanner):
             shared._calculate_progress()
             shared._calculate_is_comfortable()
         groups={}
-        for i,p in enumerate(predictions):groups.setdefault(p.tobytes(),[]).append(i)
-        count=len(states);mm=np.zeros((3,count));ww=np.zeros((4,count));progress=np.zeros(count);collision=np.zeros(count);ttc=np.zeros(count)
-        # Infer metric dimensions directly from upstream enums, avoiding hardcoded shapes.
-        mm=ww=None
-        occupancy_cache={}
-        for indices in groups.values():
+        count=len(states);progress=np.zeros(count);collision=np.zeros(count);ttc=np.zeros(count)
+        sparse=(cv_scorer is not None and shared is not None and self.base._observation._observation_sample_res==1
+                and self.config.get('vectorized_occupancy') and not os.environ.get('VE_EXHAUSTIVE_SCORING'))
+        if sparse:
+            from forecast_envelopes import relevant_forecasts
+            mask=relevant_forecasts(shared,self.base._observation,predictions,ids,objects)
+            mm=cv_scorer._multi_metrics.copy();ww=cv_scorer._weighted_metrics.copy()
+            progress=cv_scorer._progress_raw.copy()
+            collision=cv_scorer._collision_time_idcs.copy();ttc=cv_scorer._ttc_time_idcs.copy()
+        else:
+            mask=np.ones((count,len(ids)),bool);mm=ww=None
+        horizon=self.score_sampling.num_poses+10 if self.config.get('compact_occupancy') else predictions.shape[2]
+        for i,p in enumerate(predictions):
+            targets=tuple(np.flatnonzero(mask[i]))
+            if sparse and not targets:continue
+            key=(targets,p[list(targets),:horizon].tobytes())
+            groups.setdefault(key,[]).append(i)
+        caches={}
+        for (targets,_),indices in groups.items():
             factory=predicted_observation_vectorized if self.config.get('vectorized_occupancy') else predicted_observation
             kwargs={'max_time_index':self.score_sampling.num_poses+9} if self.config.get('compact_occupancy') else {}
-            if factory is predicted_observation_vectorized:kwargs['cache']=occupancy_cache
-            occupancy=factory(self.base._observation,predictions[indices[0]],ids,objects,**kwargs)
+            if factory is predicted_observation_vectorized:kwargs['cache']=caches.setdefault(targets,{})
+            occupancy=factory(self.base._observation,predictions[indices[0],list(targets)], [ids[j] for j in targets],objects,**kwargs)
             if self.config.get('verify_occupancy') and self.iteration<5:
                 reference=predicted_observation(self.base._observation,predictions[indices[0]],ids,objects)
                 expected=self.score(states[indices],ego,reference)
