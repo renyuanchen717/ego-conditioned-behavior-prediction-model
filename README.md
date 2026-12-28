@@ -1,5 +1,7 @@
 # V4, RTV and RTV-G with E-NDPNet
 
+[**A2_all and A6** — prediction heads, checkpoints, multi-plan inference and All-576 benchmark results](research/gate_study/RELEASE.md)
+
 ## Optimized VE-hybrid
 
 The optimized planner scored **73.7193** across all 80 official InterPlan development scenarios at seed 3407. [Planner, results and reproduction instructions](research/interplan_ve/README.md)

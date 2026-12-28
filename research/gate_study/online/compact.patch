@@ -1,0 +1,68 @@
+--- all_planner.py
++++ all_planner.py
+@@ -143,20 +143,20 @@
+         if not self.all_enabled or cv_scorer is None:
+             return super().conditional_scores(states,ego,predictions,ids,objects,cv_scorer)
+         import copy
+-        assert len(states)==len(predictions)==len(self.names)
++        assert len(states)==len(self.names) and len(predictions)==len(self.take)
+         assert not set(ids)-set(self.base._observation[0].tokens)-set(self.base._observation.collided_track_ids)
+         s=copy.copy(self.compact_cv)
+         s._multi_metrics=s._multi_metrics.copy()
+         s._weighted_metrics=s._weighted_metrics.copy()
+         s._collision_time_idcs=np.full(len(self.take),np.inf)
+         s._ttc_time_idcs=np.full(len(self.take),np.inf)
+-        s._observation=indexed(self.base._observation,predictions[self.take],ids,objects,self.stages)
++        s._observation=indexed(self.base._observation,predictions,ids,objects,self.stages)
+         s._calculate_no_at_fault_collision()
+         s._calculate_ttc()
+         score=self.expand_scores(s,states,ego)
+         if self.check and self.iteration==0:
+             whole=self.scorer
+-            ref=super().conditional_scores(states,ego,predictions,ids,objects,cv_scorer)
++            ref=super().conditional_scores(states,ego,predictions[self.inverse],ids,objects,cv_scorer)
+             np.testing.assert_allclose(score,ref,rtol=0,atol=1e-10)
+             for name in ('_multi_metrics','_weighted_metrics','_collision_time_idcs','_ttc_time_idcs','_progress_raw'):
+                 np.testing.assert_allclose(getattr(whole,name),getattr(self.scorer,name),rtol=0,atol=1e-10)
+--- research_planner.py
++++ research_planner.py
+@@ -401,6 +401,18 @@
+                 predictions[:,:,0,2]=angles
+                 predictions[:,:,1:,:2]=world
+                 predictions[:,:,1:,2]=angle
++                if os.getenv('A2_VERIFY_COMPACT')=='1':
++                    # Reconstruct the original expanded CPU computation on the same inputs.
++                    expanded=np.einsum('bnti,nij->bntj',local[self.inverse],rotation)+features['origin'].numpy()[None,:,None]+origin
++                    expanded_angles=headings(expanded,current,angles)
++                    np.testing.assert_array_equal(expanded,world[self.inverse])
++                    np.testing.assert_array_equal(expanded_angles,angle[self.inverse])
++                    np.testing.assert_array_equal(expanded[self.take],world)
++                    np.testing.assert_array_equal(expanded_angles[self.take],angle)
++                    np.testing.assert_array_equal(np.asarray(choices)[self.inverse][self.take],choices)
++                    with (self.output/'compact_exact.jsonl').open('a') as fp:
++                        print(json.dumps(dict(step=self.iteration,rows=len(expanded),targets=len(ids),unique=len(local))),file=fp)
++                    del expanded,expanded_angles
+             self.sync();t=time.perf_counter();times['conditional_inference']=t-stamp;stamp=t
+         if predictions is not None:
+             scores=self.conditional_scores(states,ego,predictions,ids,objects,cv_scorer=self.scorer)
+@@ -543,6 +555,8 @@
+         record['ttc_times_s']=[float(x*.1) if np.isfinite(x) else None for x in self.scorer._ttc_time_idcs]
+         if hasattr(self,'report'):self.report(record,raw,tracked8,trajectory,initial_choice,before_safety)
+         with (self.output/'steps.jsonl').open('a') as f:f.write(json.dumps(record)+'\n')
++        if predictions is not None and (self.iteration in self.config.get('capture_iterations',[]) or (self.iteration==0 and self.check)):
++            predictions=predictions[self.inverse]
+         if self.iteration in self.config.get('capture_iterations',[]):
+             np.savez_compressed(self.output/f'replay_step_{self.iteration}.npz',raw=raw,tracked4=tracked4,tracked8=tracked8,predictions=predictions,ids=np.array(ids),scores=scores,cv_scores=cv_scores)
+         if self.iteration==0 and (not self.config.get('all576') or getattr(self,'check',False)):
+--- optimized_forecast.py
++++ optimized_forecast.py
+@@ -97,7 +97,7 @@
+                 targets=a,max_error=diff,same_modes=True)))
+         self.calls+=1
+         assert torch.isfinite(top).all()
+-        result=top[inverse].cpu().numpy()
+-        choices=pick[inverse].cpu().tolist()
++        result=top.cpu().numpy()
++        choices=pick.cpu().numpy()
+         self.seconds=time.perf_counter()-start
+         return result,choices

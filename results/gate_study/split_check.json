@@ -1,0 +1,37 @@
+{
+  "train": {
+    "scenes": 251997,
+    "has_pair": 251997,
+    "pairs": 374097,
+    "multi": 90643,
+    "original_train": 187381,
+    "outside_rule": 0,
+    "usable": 241430,
+    "reactor": 330120,
+    "bg": 232367,
+    "fit_scenes": 217357,
+    "fit_reactor": 297215,
+    "fit_bg": 209186
+  },
+  "val": {
+    "scenes": 31499,
+    "has_pair": 31499,
+    "pairs": 47084,
+    "multi": 11509,
+    "original_train": 23499,
+    "outside_rule": 0,
+    "usable": 30263,
+    "reactor": 41609,
+    "bg": 29126
+  },
+  "test": {
+    "scenes": 31500,
+    "has_pair": 31500,
+    "pairs": 46641,
+    "multi": 11287,
+    "original_train": 23286,
+    "outside_rule": 0,
+    "usable": 30120,
+    "reactor": 41060
+  }
+}

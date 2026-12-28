@@ -1,0 +1,187 @@
+{
+  "manifest_sha256": "0fcc763cb32617471fcbe86b626e2941f00071a4ddab0338410de5acd49156e2",
+  "arms": {
+    "primary": {
+      "scenes": 272,
+      "ticks": 40562,
+      "score": 82.64602188184854,
+      "zero": 23,
+      "fault_scenarios": 14,
+      "planner_ms": 1455.254697588673,
+      "elapsed_step_p95_ms": 3281.48218645947,
+      "oom_retries": 201
+    },
+    "A2": {
+      "scenes": 272,
+      "ticks": 40562,
+      "score": 81.1700580093151,
+      "zero": 28,
+      "fault_scenarios": 19,
+      "planner_ms": 1001.1757262740886,
+      "elapsed_step_p95_ms": 2506.6925324499603,
+      "oom_retries": 0
+    },
+    "A6": {
+      "scenes": 272,
+      "ticks": 40562,
+      "score": 80.52791327454236,
+      "zero": 29,
+      "fault_scenarios": 20,
+      "planner_ms": 1018.8319738162658,
+      "elapsed_step_p95_ms": 2542.020739708095,
+      "oom_retries": 0
+    }
+  },
+  "pairs": {
+    "A2_vs_primary": {
+      "n": 272,
+      "complete": true,
+      "delta": -1.475963872533432,
+      "new_zero": 7,
+      "recovered": 2,
+      "zero_transition_points": -1.19534278504816,
+      "other_points": -0.28062108748527176,
+      "new_fault": 6,
+      "resolved_fault": 1,
+      "groups": 160,
+      "primary": {
+        "score": 82.64602188184854,
+        "no_ego_at_fault_collisions": 95.40441176470588,
+        "time_to_collision_within_bound": 86.3970588235294,
+        "ego_progress_along_expert_route": 85.7413386363748,
+        "ego_is_comfortable": 86.02941176470588,
+        "routing_and_prediction": 487.90759922786737,
+        "elapsed": 1452.9624331324576,
+        "VRUs": 4,
+        "vehicles": 8,
+        "objects": 5,
+        "fault": 14
+      },
+      "A2": {
+        "score": 81.1700580093151,
+        "no_ego_at_fault_collisions": 93.75,
+        "time_to_collision_within_bound": 85.29411764705883,
+        "ego_progress_along_expert_route": 85.40163683216325,
+        "ego_is_comfortable": 86.02941176470588,
+        "routing_and_prediction": 57.65102349730991,
+        "elapsed": 998.7908911995366,
+        "VRUs": 8,
+        "vehicles": 8,
+        "objects": 6,
+        "fault": 19
+      },
+      "cluster_ci95": [
+        -3.338327565363098,
+        0.3090558318930942
+      ],
+      "wins": 45,
+      "losses": 52,
+      "ties": 175,
+      "parent_logs": 83,
+      "parent_ci95": [
+        -3.4119086662104547,
+        0.4164883915768211
+      ]
+    },
+    "A6_vs_primary": {
+      "n": 272,
+      "complete": true,
+      "delta": -2.118108607306185,
+      "new_zero": 8,
+      "recovered": 2,
+      "zero_transition_points": -1.5345941487519001,
+      "other_points": -0.583514458554285,
+      "new_fault": 8,
+      "resolved_fault": 2,
+      "groups": 160,
+      "primary": {
+        "score": 82.64602188184854,
+        "no_ego_at_fault_collisions": 95.40441176470588,
+        "time_to_collision_within_bound": 86.3970588235294,
+        "ego_progress_along_expert_route": 85.7413386363748,
+        "ego_is_comfortable": 86.02941176470588,
+        "routing_and_prediction": 487.90759922786737,
+        "elapsed": 1452.9624331324576,
+        "VRUs": 4,
+        "vehicles": 8,
+        "objects": 5,
+        "fault": 14
+      },
+      "A6": {
+        "score": 80.52791327454236,
+        "no_ego_at_fault_collisions": 93.01470588235294,
+        "time_to_collision_within_bound": 83.45588235294117,
+        "ego_progress_along_expert_route": 85.38738739741481,
+        "ego_is_comfortable": 86.02941176470588,
+        "routing_and_prediction": 55.17018636377843,
+        "elapsed": 1016.1318132848726,
+        "VRUs": 10,
+        "vehicles": 10,
+        "objects": 4,
+        "fault": 20
+      },
+      "cluster_ci95": [
+        -4.081845951661382,
+        -0.31561490906788026
+      ],
+      "wins": 43,
+      "losses": 58,
+      "ties": 171,
+      "parent_logs": 83,
+      "parent_ci95": [
+        -4.229577092673242,
+        -0.16862925189800215
+      ]
+    },
+    "A6_vs_A2": {
+      "n": 272,
+      "complete": true,
+      "delta": -0.6421447347727536,
+      "new_zero": 1,
+      "recovered": 0,
+      "zero_transition_points": -0.35119113064491014,
+      "other_points": -0.2909536041278433,
+      "new_fault": 3,
+      "resolved_fault": 2,
+      "groups": 160,
+      "A2": {
+        "score": 81.1700580093151,
+        "no_ego_at_fault_collisions": 93.75,
+        "time_to_collision_within_bound": 85.29411764705883,
+        "ego_progress_along_expert_route": 85.40163683216325,
+        "ego_is_comfortable": 86.02941176470588,
+        "routing_and_prediction": 57.65102349730991,
+        "elapsed": 998.7908911995366,
+        "VRUs": 8,
+        "vehicles": 8,
+        "objects": 6,
+        "fault": 19
+      },
+      "A6": {
+        "score": 80.52791327454236,
+        "no_ego_at_fault_collisions": 93.01470588235294,
+        "time_to_collision_within_bound": 83.45588235294117,
+        "ego_progress_along_expert_route": 85.38738739741481,
+        "ego_is_comfortable": 86.02941176470588,
+        "routing_and_prediction": 55.17018636377843,
+        "elapsed": 1016.1318132848726,
+        "VRUs": 10,
+        "vehicles": 10,
+        "objects": 4,
+        "fault": 20
+      },
+      "cluster_ci95": [
+        -1.877208269231458,
+        0.5126291096982133
+      ],
+      "wins": 33,
+      "losses": 47,
+      "ties": 192,
+      "parent_logs": 83,
+      "parent_ci95": [
+        -1.9367506380690598,
+        0.5056421668630449
+      ]
+    }
+  }
+}

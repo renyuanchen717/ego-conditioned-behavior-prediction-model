@@ -1,0 +1,28 @@
+[
+  {
+    "rows": 598,
+    "compact": 37,
+    "targets": 1,
+    "max_error": 4.470348358154297e-08,
+    "same_modes": true,
+    "token": "948201ecfe2c560a-s2",
+    "changed_scores": 69,
+    "first_selected": [
+      10,
+      10
+    ]
+  },
+  {
+    "rows": 594,
+    "compact": 120,
+    "targets": 18,
+    "max_error": 3.814697265625e-06,
+    "same_modes": true,
+    "token": "d453b49dafae5dd5",
+    "changed_scores": 0,
+    "first_selected": [
+      110,
+      110
+    ]
+  }
+]

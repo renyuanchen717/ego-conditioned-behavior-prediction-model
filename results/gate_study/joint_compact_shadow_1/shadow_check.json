@@ -1,0 +1,47 @@
+{
+  "948201ecfe2c560a-s2": {
+    "selected": 0,
+    "brake": 0,
+    "targets": 0,
+    "candidates": 0,
+    "selected_hash": 0,
+    "raw_hash": 4,
+    "track_hash": 1,
+    "selected_id": 0,
+    "cv_selected": 0,
+    "rows": 12,
+    "A4": 0,
+    "A5": 0,
+    "disagree": 0
+  },
+  "d173d3a1c8fb5e8a": {
+    "selected": 0,
+    "brake": 0,
+    "targets": 0,
+    "candidates": 0,
+    "selected_hash": 0,
+    "raw_hash": 12,
+    "track_hash": 12,
+    "selected_id": 0,
+    "cv_selected": 0,
+    "rows": 12,
+    "A4": 1,
+    "A5": 1,
+    "disagree": 0
+  },
+  "d453b49dafae5dd5": {
+    "selected": 6,
+    "brake": 0,
+    "targets": 0,
+    "candidates": 0,
+    "selected_hash": 0,
+    "raw_hash": 11,
+    "track_hash": 11,
+    "selected_id": 6,
+    "cv_selected": 6,
+    "rows": 12,
+    "A4": 0,
+    "A5": 0,
+    "disagree": 0
+  }
+}

@@ -1,0 +1,13 @@
+# WOMD_interaction
+
+Each manifest line identifies one native SDC scene and every outgoing reactor in its selected 8-second future. The scene ID is the split key. The split order is SHA-256 of `3407:<scenario_id>`. The three splits contain 251,997, 31,499 and 31,500 distinct scenes.
+
+The last five fields of each reactor entry are its track ID, Waymo object type, minimum cross-time XY distance divided by the half-width sum, and the two zero-based frame indices in the original Scenario. The threshold multiplier is 1. The first tied minimum on each trajectory is used, and equal arrival times count as ego passes. Missing future or unusable geometry cannot establish an interaction. For ordinary challenge examples the native prediction anchor is used. For unanchored 20-second sources the earliest qualifying anchor with 11 history and 80 future steps represents the segment once. This convention does not enumerate every possible sliding window of a long segment.
+
+The original records are copied unchanged into `records/{train,val,test}/`. Each shard's .index file contains scene ID, local protobuf payload offset, byte length and anchor. The JSONL source offsets resolve relative to the original Scenario root in dataset.json. Alternate records of the same ID are indexed under alternate_records. Their track IDs may differ. TF Example encodings and visualization assets are not counted again.
+
+The official relation pickle uses stale track IDs on no-relation rows. Calibration uses WOMD objects_of_interest to recover those pairs. Directional labels are matched to the original numeric track IDs. k was chosen by training ego-influencer F1; see calibration.json for five thresholds and type-specific held-out results.
+
+The training run freezes the supplied NDPNet and M2I checkpoints and optimizes a freshly initialized ERD-6 decoder for one pass, batch size 4, AdamW, learning rate 0.0002, weight decay 0.1, gradient clipping 2, seed 3407. Training requires a full recorded ego plan and at least one current reactor. Ineligible scenes remain in the dataset. Model comparisons use identical eligible reactor targets, the recorded ego plan, and the released vehicle-vehicle relation predictor with native fallback. The encoder and learned router receive history and map only. The pretrained NDPNet may have seen original WOMD training scenes that enter the custom evaluation splits. Scene-ID disjointness does not establish disjoint original drives or backbone pretraining.
+
+The metric summaries use the most probable mode for top-1, separate six-mode minima for ADE and FDE, all valid frames for ADE, and valid horizon endpoints for FDE. Full metrics and paired tables are written under run/.

@@ -1,0 +1,228 @@
+{
+  "2d62c3139aa95007-s12": {
+    "control": {
+      "elapsed": 1.8985509872436523,
+      "distance": 6.796163122460223,
+      "speed_end": 3.361969594439325,
+      "min_accel": -0.3789710830190274,
+      "low_ticks": 0,
+      "decel_intervals": 0,
+      "changed": 10,
+      "material": 3,
+      "followed": [],
+      "transfer": 1,
+      "road_intervention": 0
+    },
+    "apply": {
+      "elapsed": 1.8985509872436523,
+      "distance": 6.733417221196233,
+      "speed_end": 3.2881622048884265,
+      "min_accel": -0.3407607025513151,
+      "low_ticks": 0,
+      "decel_intervals": 0,
+      "changed": 8,
+      "material": 1,
+      "followed": [
+        1
+      ],
+      "transfer": 1,
+      "road_intervention": 0
+    },
+    "delta": -0.06274590126399016,
+    "max_gap": 0.11347082190120089,
+    "first_raw": 0,
+    "first_selected": 0
+  },
+  "5016a2a4ad1350d6-s2": {
+    "control": {
+      "elapsed": 1.8999788761138916,
+      "distance": 10.09011472297025,
+      "speed_end": 6.486623257778416,
+      "min_accel": 0.024593041613904354,
+      "low_ticks": 0,
+      "decel_intervals": 0,
+      "changed": 16,
+      "material": 16,
+      "followed": [],
+      "transfer": 1,
+      "road_intervention": 0
+    },
+    "apply": {
+      "elapsed": 1.8999788761138916,
+      "distance": 10.052829582703788,
+      "speed_end": 6.478549830250957,
+      "min_accel": 0.024593041613904354,
+      "low_ticks": 0,
+      "decel_intervals": 0,
+      "changed": 16,
+      "material": 15,
+      "followed": [
+        1,
+        3,
+        4,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "transfer": 3,
+      "road_intervention": 0
+    },
+    "delta": -0.037285140266462236,
+    "max_gap": 0.12421884855558356,
+    "first_raw": 0,
+    "first_selected": 1
+  },
+  "feb82815b92a5512-dmgloa": {
+    "control": {
+      "elapsed": 1.900965929031372,
+      "distance": 12.84195325201601,
+      "speed_end": 7.447892091407724,
+      "min_accel": -0.7028854662722052,
+      "low_ticks": 0,
+      "decel_intervals": 0,
+      "changed": 10,
+      "material": 4,
+      "followed": [],
+      "transfer": 0,
+      "road_intervention": 0
+    },
+    "apply": {
+      "elapsed": 1.900965929031372,
+      "distance": 12.842270170377056,
+      "speed_end": 7.44779825307265,
+      "min_accel": -0.702885466272214,
+      "low_ticks": 0,
+      "decel_intervals": 0,
+      "changed": 10,
+      "material": 4,
+      "followed": [
+        3,
+        10,
+        11,
+        12
+      ],
+      "transfer": 0,
+      "road_intervention": 0
+    },
+    "delta": 0.0003169183610456372,
+    "max_gap": 0.04769773174399666,
+    "first_raw": 0,
+    "first_selected": 0
+  },
+  "a10ebe68a57c5dda": {
+    "control": {
+      "elapsed": 1.9003169536590576,
+      "distance": 1.3966069974231379,
+      "speed_end": 1.9288576760171368,
+      "min_accel": 0.15475464672045544,
+      "low_ticks": 8,
+      "decel_intervals": 0,
+      "changed": 4,
+      "material": 0,
+      "followed": [],
+      "transfer": 0,
+      "road_intervention": 0
+    },
+    "apply": {
+      "elapsed": 1.9003169536590576,
+      "distance": 1.3963814969409751,
+      "speed_end": 1.9287537263347547,
+      "min_accel": 0.15475464672045544,
+      "low_ticks": 8,
+      "decel_intervals": 0,
+      "changed": 4,
+      "material": 0,
+      "followed": [],
+      "transfer": 0,
+      "road_intervention": 0
+    },
+    "delta": -0.00022550048216274377,
+    "max_gap": 0.00027047146136113196,
+    "first_raw": 0,
+    "first_selected": 1
+  },
+  "f3702a1cc1cb5c64": {
+    "control": {
+      "elapsed": 1.9000239372253418,
+      "distance": 1.411281887688015,
+      "speed_end": 1.8289626401655201,
+      "min_accel": 0.19060046398545732,
+      "low_ticks": 8,
+      "decel_intervals": 0,
+      "changed": 6,
+      "material": 4,
+      "followed": [],
+      "transfer": 0,
+      "road_intervention": 0
+    },
+    "apply": {
+      "elapsed": 1.9000239372253418,
+      "distance": 1.3683119376059791,
+      "speed_end": 1.7461355287843083,
+      "min_accel": 0.19060046398545732,
+      "low_ticks": 8,
+      "decel_intervals": 0,
+      "changed": 7,
+      "material": 4,
+      "followed": [
+        7,
+        8,
+        11,
+        12
+      ],
+      "transfer": 0,
+      "road_intervention": 0
+    },
+    "delta": -0.04296995008203597,
+    "max_gap": 0.04300098134634545,
+    "first_raw": 0,
+    "first_selected": 6
+  },
+  "ff4d69f4dd0c5474": {
+    "control": {
+      "elapsed": 1.8988020420074463,
+      "distance": 4.57108666012966,
+      "speed_end": 3.0555816973043517,
+      "min_accel": 0.4550009895732238,
+      "low_ticks": 0,
+      "decel_intervals": 0,
+      "changed": 13,
+      "material": 5,
+      "followed": [],
+      "transfer": 1,
+      "road_intervention": 0
+    },
+    "apply": {
+      "elapsed": 1.8988020420074463,
+      "distance": 4.556355495443434,
+      "speed_end": 3.0442680806571483,
+      "min_accel": 0.48824059134243064,
+      "low_ticks": 0,
+      "decel_intervals": 0,
+      "changed": 12,
+      "material": 5,
+      "followed": [
+        2,
+        3,
+        4,
+        5,
+        16
+      ],
+      "transfer": 1,
+      "road_intervention": 0
+    },
+    "delta": -0.014731164686225817,
+    "max_gap": 0.018028962897033866,
+    "first_raw": 0,
+    "first_selected": 2
+  }
+}

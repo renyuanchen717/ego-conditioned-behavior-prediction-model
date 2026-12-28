@@ -1,0 +1,464 @@
+diff --git a/planners/rtvg/endpnet.py b/planners/rtvg/endpnet.py
+index 60bafe2..0636d8d 100644
+--- a/planners/rtvg/endpnet.py
++++ b/planners/rtvg/endpnet.py
+@@ -8,6 +8,9 @@ from m2i_live import RelationPredictor
+ class EForecast:
+  def __init__(self):
+   ck=torch.load(os.environ.get('ERD6_CHECKPOINT',str(bootstrap.REPO/'checkpoints/erd6/conditional_best.pt')),map_location='cpu',weights_only=False)
++  if 'identity' not in ck:
++   from ndp_adapter.nuplan_converter import EXPECTED
++   ck['identity']={'config':{'model':ck['config']},'backbone_hash':EXPECTED}
+   self.model=ERD6(dict(ck['identity']['config']['model'],use_plan=True)).cuda().eval().requires_grad_(False);self.model.load_state_dict(ck['model'],strict=True)
+   self.backbone_hash=ck['identity']['backbone_hash'];self.relation=RelationPredictor(os.environ['M2I_CHECKPOINT']);self.last={}
+  @torch.inference_mode()
+diff --git a/planners/rtvg/m2i_live.py b/planners/rtvg/m2i_live.py
+index 8578fe0..e9fae1b 100644
+--- a/planners/rtvg/m2i_live.py
++++ b/planners/rtvg/m2i_live.py
+@@ -77,7 +77,7 @@ class RelationPredictor:
+   mappings=[];where=[];classes=np.full(len(target_ids),-1,np.int32);probs=np.zeros((len(target_ids),3),np.float32);gate=np.zeros(len(target_ids),bool)
+   for k,u in enumerate(target_ids):
+    j=ids.index(u)
+-   if types[j]!=1 or not current[j] or not hv[j].all():continue
++   if types[j]!=getattr(self,"target_type",1) or not current[j] or not hv[j].all():continue
+    pair=sorted([ei,j],key=lambda i:stable[ids[i]])
+    order=pair+[i for i in range(len(ids)) if current[i] and i not in pair]
+    mappings.append(self.encode(tg[order].copy(),vm[order],types[order],decoded));where.append((k,pair.index(ei)))
+diff --git a/planners/ve_hybrid/source/include/planning/all576.hpp b/planners/ve_hybrid/source/include/planning/all576.hpp
+new file mode 100644
+index 0000000..d613a8e
+--- /dev/null
++++ b/planners/ve_hybrid/source/include/planning/all576.hpp
+@@ -0,0 +1,21 @@
++#pragma once
++#include <array>
++#include <chrono>
++#include <stdexcept>
++#include <algorithm>
++namespace all576 {
++// One active simulator per process. Worker w owns exactly one disjoint slab.
++// planTrajectory waits for all futures before the snapshot becomes readable.
++inline double now(){return std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count();}
++struct Snapshot {
++    float data[8][72][81][5], reward[8][72];
++    int generation=0, winner=-1, ready[8]{};
++    bool stationary=false, emergency=false, short_stop=false;
++    double tree=0, gen[8]{}, copy[8]{};
++    void begin(bool stopped){
++        ++generation; stationary=stopped; winner=-1; short_stop=false; emergency=false; tree=0;
++        std::fill_n(ready,8,0); std::fill_n(gen,8,0.); std::fill_n(copy,8,0.);
++    }
++};
++inline Snapshot frame;
++}
+diff --git a/planners/ve_hybrid/source/src/planning/qmdp_trajectory_planner.cpp b/planners/ve_hybrid/source/src/planning/qmdp_trajectory_planner.cpp
+index 3d67b98..e9460a0 100644
+--- a/planners/ve_hybrid/source/src/planning/qmdp_trajectory_planner.cpp
++++ b/planners/ve_hybrid/source/src/planning/qmdp_trajectory_planner.cpp
+@@ -1,3 +1,4 @@
++#include "planning/all576.hpp"
+ /*
+  * Copyright (c) 2026 VecQMDP Contributors.
+  * All rights reserved.
+@@ -196,6 +197,7 @@ namespace vec_qmdp
+                 if(failure) std::rethrow_exception(failure);
+             }
+ 
++            all576::frame.winner=int(72*best_trajectory_thread_idx_+best_scenario_idx);
+             auto &final_inst = trajectory_opt_instances_[best_trajectory_thread_idx_];
+             best_trajectory_ = final_inst->getOptimizedTrajectory(ego_state, best_scenario_idx);
+             best_tracked_trajectory_ = final_inst->getOptimizedTrackedTrajectory(ego_state, best_scenario_idx);
+@@ -218,6 +220,8 @@ namespace vec_qmdp
+             std::cout << "Begin planning with ego state: " << ego_state->x() << ", " << ego_state->y() << ", "
+                       << ego_state->v() << ", " << ego_state->a() << ", " << ego_state->theta() << std::endl;
+ 
++            all576::frame.begin(static_motion);
++            if(num_threads_!=8) throw std::runtime_error("Expected eight optimizers");
+             if (static_motion)
+             {
+                 std::cout << "static motion" << std::endl;
+@@ -228,8 +232,10 @@ namespace vec_qmdp
+             }
+ 
+             // Run parallel BeliefTreeSearch; aggregated Q-values land inside qmdp_instance_.
++            double tree_begin=all576::now();
+             parallelBeliefTreeSearch(ego_state, belief, ego_ref_paths, curr_path_idx);
+ 
++            all576::frame.tree=all576::now()-tree_begin;
+             const auto &action_values = qmdp_instance_->getAggregatedActionValues();
+             float       curr_path_value = action_values[curr_path_idx * utils::NUM_LATERAL_OFFSETS + 1];
+ 
+diff --git a/planners/ve_hybrid/source/src/planning/trajectory_optimization.cpp b/planners/ve_hybrid/source/src/planning/trajectory_optimization.cpp
+index 28dcb45..41b4386 100644
+--- a/planners/ve_hybrid/source/src/planning/trajectory_optimization.cpp
++++ b/planners/ve_hybrid/source/src/planning/trajectory_optimization.cpp
+@@ -1,3 +1,4 @@
++#include "planning/all576.hpp"
+ /*
+  * Copyright (c) 2026 VecQMDP Contributors.
+  * All rights reserved.
+@@ -866,6 +867,7 @@ namespace vec_qmdp
+                 result = std::make_pair(constrained_max_idx, constrained_max_value);
+             }
+ 
++            std::copy_n(values_array.begin(),72,all576::frame.reward[thread_id]);
+             time_to_infraction_ =
+                 ve_used ? ve_collisions[result.first] : collided_timesteps[utils::div_mod<size_t>(result.first, utils::NUM_SCENARIOS_TRAJ_OPT_PER_THREAD)];
+ 
+@@ -1005,10 +1007,23 @@ namespace vec_qmdp
+             size_t                          interpolated_size = ego_xs_published_proposal_.size();
+             std::vector<std::vector<float>> optimized_trajectory(interpolated_size);
+ 
++            // Cross-check against the selected optimizer before either override.
++            const auto &snap=all576::frame;
++            if(snap.winner%72!=int(best_scenario)) throw std::runtime_error("Winner lane mismatch");
++            for(size_t t=0;t<81;t++){
++                const auto &a=snap.data[snap.winner/72][best_scenario][t];
++                if(a[0]!=ego_xs_published_proposal_[t][proposal_idx] ||
++                   a[1]!=ego_ys_published_proposal_[t][proposal_idx] ||
++                   a[2]!=ego_thetas_published_proposal_[t][proposal_idx] ||
++                   a[3]!=ego_vs_published_proposal_[t][proposal_idx] ||
++                   a[4]!=ego_as_published_proposal_[t][proposal_idx])
++                    throw std::runtime_error("Winner snapshot mismatch before brake");
++            }
+             // Check whether emergency braking should be applied
+             float step_move_len =
+                 checkAndGenerateEmergencyBrake(ego_state, best_lateral_offset, ego_idm_as_proposal_[1][proposal_idx],
+                                                ego_idm_as_proposal_[2][proposal_idx]);
++            all576::frame.emergency=(step_move_len != utils::EMERGENCY_BRAKE_INACTIVE_SENTINEL);
+             if (step_move_len != utils::EMERGENCY_BRAKE_INACTIVE_SENTINEL)
+             {
+                 float moving_len_x = step_move_len * std::cos(ego_state->theta());
+@@ -1035,6 +1050,7 @@ namespace vec_qmdp
+                 if (trajectory_length < utils::MIN_TRAJECTORY_LENGTH &&
+                     ego_state->v() < utils::NEAR_STOP_VELOCITY_THRESHOLD)
+                 {
++                    all576::frame.short_stop=true;
+                     return getStaticTrajectory(ego_state);
+                 }
+ 
+@@ -1123,7 +1139,27 @@ namespace vec_qmdp
+             importanceSampleScenarios(thread_id, belief, mode_info.need_target_path);
+ 
+             // 3. Generate proposals
++            static_assert(utils::PROPOSAL_BATCH_SIZE==72 && utils::PROPOSAL_PUBLISHED_TRAJECTORY_SIZE==81);
++            const double start=all576::now();
+             generateProposalTrajectory(mode_info);
++            const double copy_start=all576::now();
++            auto &snap=all576::frame;
++            snap.gen[thread_id]=copy_start-start;
++            if (snap.ready[thread_id] || ego_xs_published_proposal_.size()!=81)
++                throw std::runtime_error("Duplicate worker or unexpected horizon");
++            for(size_t k=0;k<72;++k){
++                const auto lane=utils::div_mod<size_t>(k,utils::NUM_SCENARIOS_TRAJ_OPT_PER_THREAD);
++                for(size_t t=0;t<81;++t){
++                    auto &a=snap.data[thread_id][k][t];
++                    a[0]=ego_xs_published_proposal_[t][lane];
++                    a[1]=ego_ys_published_proposal_[t][lane];
++                    a[2]=ego_thetas_published_proposal_[t][lane];
++                    a[3]=ego_vs_published_proposal_[t][lane];
++                    a[4]=ego_as_published_proposal_[t][lane];
++                }
++            }
++            snap.ready[thread_id]=snap.generation;
++            snap.copy[thread_id]=all576::now()-copy_start;
+         }
+ 
+         // Step 2: Evaluate (assumes tracking has been completed externally and
+diff --git a/planners/ve_hybrid/source/src/planning/vec_qmdp_closed_planner.cpp b/planners/ve_hybrid/source/src/planning/vec_qmdp_closed_planner.cpp
+index 94453d1..c4f5f09 100644
+--- a/planners/ve_hybrid/source/src/planning/vec_qmdp_closed_planner.cpp
++++ b/planners/ve_hybrid/source/src/planning/vec_qmdp_closed_planner.cpp
+@@ -1,3 +1,4 @@
++#include "planning/all576.hpp"
+ /*
+  * Copyright (c) 2026 VecQMDP Contributors.
+  * All rights reserved.
+@@ -316,12 +317,28 @@ namespace vec_qmdp
+ } // namespace vec_qmdp
+ 
+ // Export module to Python
++static boost::python::tuple proposals(){
++    namespace bp=boost::python;
++    namespace np=boost::python::numpy;
++    auto &s=all576::frame;
++    for(int stamp:s.ready) if(stamp!=(s.stationary?0:s.generation))
++        throw std::runtime_error("Incomplete or stale proposal frame");
++    if(!s.generation || (!s.stationary && (s.winner<0 || s.winner>=576)))
++        throw std::runtime_error("Missing internal winner");
++    int n=s.stationary?0:576;
++    auto a=np::empty(bp::make_tuple(n,81,5),np::dtype::get_builtin<float>());
++    auto r=np::empty(bp::make_tuple(n),np::dtype::get_builtin<float>());
++    if(n){std::memcpy(a.get_data(),s.data,sizeof(s.data));std::memcpy(r.get_data(),s.reward,sizeof(s.reward));}
++    return bp::make_tuple(a,r,s.winner,s.stationary,s.emergency,s.short_stop,s.generation,s.tree,
++        *std::max_element(s.gen,s.gen+8),*std::max_element(s.copy,s.copy+8));
++}
+ BOOST_PYTHON_MODULE(vec_qmdp_closed_planner)
+ {
+     using namespace boost::python;
+     using namespace boost::python::numpy;
+ 
+     boost::python::numpy::initialize();
++    def("AllProposals", &proposals);
+     def("SetConditionalPredictor", &vec_qmdp::planning::SetConditionalPredictor);
+ 
+     // Create bindings for trajectory point containers
+diff --git a/research/interplan_ve/portfolio.py b/research/interplan_ve/portfolio.py
+index 75ec3dd..b549ccf 100644
+--- a/research/interplan_ve/portfolio.py
++++ b/research/interplan_ve/portfolio.py
+@@ -1,3 +1,4 @@
++import time
+ """Rank a Vec-QMDP reference alongside tracked route and clearance proposals."""
+ from types import SimpleNamespace
+ import numpy as np
+@@ -19,13 +20,18 @@ class PriorProposal(VEHybridPlanner):
+         ego=inp.history.current_state[0]
+         self.signal_history.append((ego.time_point.time_s,list(inp.traffic_light_data)))
+         self.signal_history=self.signal_history[-21:]
++        t=time.perf_counter()
+         self.ctx,self.scene_origin=context(inp,self._map_api,self.signal_history)
++        self.timer=dict(preprocess=time.perf_counter()-t)
++        t=time.perf_counter()
+         ids=self.ctx['metadata']['ordered_track_ids']
+         try:
+             self.f=self.frozen.extract(self.ctx,max_targets=len(ids),target_types=(1,2,3))
+         except ValueError as exc:
+             if str(exc)!='No history-selected targets':raise
+             self.f=None
++        torch.cuda.synchronize()
++        self.timer['ndp']=time.perf_counter()-t
+         self.target_ids=self.f['metadata']['track_ids'] if self.f is not None else []
+         arrays=self.pack_belief(None,None)
+         names=('pred_traj_x','pred_traj_y','pred_traj_v','pred_traj_theta','pred_traj_theta_cos','pred_traj_theta_sin','pred_pi')
+@@ -99,6 +105,7 @@ class VERoutePortfolio(ResearchPlanner):
+                         raw = np.concatenate((raw, proposals['raw'][keep]))
+                         full = np.concatenate((full, extra))
+                         short = np.concatenate((short, extra[:, :short.shape[1]]))
++        if hasattr(self,"extend"):return self.extend(ego,raw,short,full)
+         states=ego_states_to_state_array(self.vec_reference.get_sampled_trajectory())
+         assert states.shape==(81,raw.shape[2]) and np.isfinite(states).all()
+         tracked=self.simulator.simulate_proposals(states[None],ego)
+diff --git a/research/optimized_forecast.py b/research/optimized_forecast.py
+index 1ee8ec2..709f5d2 100644
+--- a/research/optimized_forecast.py
++++ b/research/optimized_forecast.py
+@@ -1,3 +1,5 @@
++import os,time,json
++from pathlib import Path
+ """Behavior-checked candidate batching and per-step plan-independent context reuse."""
+ import torch
+ import numpy as np
+@@ -9,6 +11,8 @@ class BatchedForecast(EForecast):
+         super().__init__();self.batch_size=batch_size;self.verify=verify;self.calls=0;self.agreement=[]
+     @torch.inference_mode()
+     def predict(self,f,plans,ctx,target_ids):
++        began=time.perf_counter()
++        assert plans.shape[1:]==(80,3) and torch.isfinite(plans).all()
+         assert f['metadata']['checkpoint_hash']==self.backbone_hash
+         index=torch.tensor([f['metadata']['track_ids'].index(u) for u in target_ids],device='cuda')
+         native=f['mu'].to('cuda').index_select(0,index);choice=f['log_w'].to('cuda').index_select(0,index).argmax(-1)
+@@ -28,14 +32,83 @@ class BatchedForecast(EForecast):
+                 batch=inputs['ego_plan'].shape[0]
+                 return tuple(v.expand(batch,*v.shape[1:]) for v in cached)
+             self.model.context.forward=shared_context
++            def chunk(start,n,indices=None):
++                b={k:v[None].expand(n,*v.shape) for k,v in x.items()}
++                b['ego_plan']=gpu_plans[start:start+n] if indices is None else gpu_plans.index_select(0,indices)
++                y=self.model(b)
++                mu=y['new'].index_select(1,sel)
++                pick=y['probability'].index_select(1,sel).argmax(-1)
++                top=mu.gather(2,pick[...,None,None,None].expand(-1,-1,1,80,2)).squeeze(2)
++                return top[:,gate],pick[:,gate]
+             try:
+-                for start in range(0,len(plans),self.batch_size):
+-                    n=min(self.batch_size,len(plans)-start)
+-                    b={k:v[None].expand(n,*v.shape) for k,v in x.items()};b['ego_plan']=gpu_plans[start:start+n]
+-                    y=self.model(b);mu=y['new'].index_select(1,sel);prob=y['probability'].index_select(1,sel);pick=prob.argmax(-1)
+-                    top=mu.gather(2,pick[...,None,None,None].expand(-1,-1,1,80,2)).squeeze(2)
+-                    result[start:start+n,gate]=top[:,gate];choices[start:start+n,gate]=pick[:,gate]
++                size=self.batch_size
++                memo=getattr(self,'memo',None)
++                if memo is not None:
++                    take,inv=memo
++                    keys=torch.as_tensor(take,device='cuda')
++                    restore=torch.as_tensor(inv,device='cuda')
++                    assert torch.equal(gpu_plans,gpu_plans[keys][restore])
++                else:
++                    keys=restore=torch.arange(len(plans),device='cuda')
++                def batched(width):
++                    compact=[]
++                    tail=len(plans)%width if memo is not None and width==self.batch_size else 0
++                    full=len(keys)-tail
++                    for start in range(0,full,width):
++                        idx=keys[start:min(start+width,full)]
++                        # Full-width batches preserve the original kernel shapes.
++                        n=len(idx)
++                        if memo is not None and n<width:
++                            idx=torch.cat([idx,idx[-1:].expand(width-n)])
++                        top,pick=chunk(0,len(idx),idx)
++                        compact.append((top[:n],pick[:n]))
++                    if tail:
++                        compact.append(chunk(len(plans)-tail,tail))
++                    return tuple(torch.cat(rows)[restore] for rows in zip(*compact))
++                while True:
++                    try:
++                        top,pick=batched(size)
++                        break
++                    except torch.cuda.OutOfMemoryError:
++                        if size<=1:raise
++                        size//=2
++                        self.retries+=1
++                    torch.cuda.empty_cache()
++                result[:,gate]=top
++                choices[:,gate]=pick
++                self.actual_batch=size
++                if os.getenv('AUDIT')=='1' and self.calls==0 and memo is not None:
++                    err=0.
++                    for start in range(0,len(plans),size):
++                        n=min(size,len(plans)-start)
++                        expected,mode=chunk(start,n)
++                        assert torch.equal(pick[start:start+n],mode)
++                        err=max(err,(expected-top[start:start+n]).abs().max().item())
++                    (Path(os.environ['VE_OUTPUT'])/'prediction.json').write_text(json.dumps(dict(rows=len(plans),memo=len(keys),max_difference=err)))
++                    assert err<.002,err
++                if os.getenv('PROFILE_BATCH') and not getattr(self,'profiled',False) and len(plans)>=128:
++                    self.profiled=True
++                    records=[]
++                    for size in (16,32,64,128,1):
++                        count=128 if size!=1 else 4
++                        torch.cuda.synchronize()
++                        torch.cuda.reset_peak_memory_stats()
++                        t=time.perf_counter()
++                        try:
++                            rows=[chunk(i,size) for i in range(0,count,size)]
++                            torch.cuda.synchronize()
++                            dt=time.perf_counter()-t
++                            error=(torch.cat([r[0] for r in rows])-result[:count,gate]).abs().max().item()
++                            same=torch.equal(torch.cat([r[1] for r in rows]),choices[:count,gate])
++                            records.append(dict(batch=size,plans=count,ms_per_plan=dt*1000/count,peak_mib=torch.cuda.max_memory_allocated()/2**20,max_error=error,modes_equal=same))
++                        except torch.cuda.OutOfMemoryError:
++                            records.append(dict(batch=size,oom=True))
++                    (Path(os.environ['VE_OUTPUT'])/'batches.json').write_text(json.dumps(records,indent=2))
++                    assert records[-1]['modes_equal'] and records[-1]['max_error']<0.002,records
+             finally:self.model.context.forward=original
++        if os.getenv('AUDIT')=='1':
++            assert torch.equal(result[:,~gate],native_top[None,~gate].expand(len(plans),-1,-1,-1))
++            assert torch.isfinite(result).all()
+         result=result.cpu().numpy();choices=choices.cpu().tolist()
+         if self.verify and self.calls<5:
+             reference,reference_choices=super().predict(f,plans,ctx,target_ids)
+@@ -46,5 +119,6 @@ class BatchedForecast(EForecast):
+             np.testing.assert_allclose(reference,result,rtol=2e-5,atol=2e-4)
+             assert agree,'Batching changed per-agent mode selections'
+         else:self.reference_result=None
++        self.seconds=time.perf_counter()-began
+         self.calls+=1
+         return result,choices
+diff --git a/research/research_planner.py b/research/research_planner.py
+index 408dd3f..26e043b 100644
+--- a/research/research_planner.py
++++ b/research/research_planner.py
+@@ -117,7 +117,7 @@ class ResearchPlanner(AbstractPlanner):
+                 del self.forecast.relation
+                 self.forecast.relation=BatchedRelation(os.environ['M2I_CHECKPOINT'],self.config['relation_batch_size'],self.config.get('verify_relation',False))
+             if self.config.get('fast_relation'):
+-                from fast_relation import FastRelation
++                from local_router import LocalRouter as FastRelation
+                 del self.forecast.relation
+                 self.forecast.relation=FastRelation(os.environ['M2I_CHECKPOINT'],self.config.get('verify_relation',False),self.config.get('skip_unused_raster',False),self.config.get('packed_relation',False),self.config.get('skip_raster_preprocessing',False))
+     def sync(self):
+@@ -170,6 +170,7 @@ class ResearchPlanner(AbstractPlanner):
+                 b._generator.generate_trajectory(i)
+         raw=b._generator._state_array.copy()
+         assert np.array_equal(raw[:,:41],prefix[:,:41])
++        self.pdm_count=len(raw)
+         stopping = self.config.get('stopping_candidates')
+         if fast and stopping:
+             from rule_candidates import stopping_references
+@@ -393,19 +394,21 @@ class ResearchPlanner(AbstractPlanner):
+                 rotation=np.stack([c,s,-s,c],-1).reshape(-1,2,2)
+                 world=np.einsum('bnti,nij->bntj',local,rotation)+features['origin'].numpy()[None,:,None]+origin
+                 current=np.array([[objects[u].center.x,objects[u].center.y] for u in ids]);angles=np.array([objects[u].center.heading for u in ids])
+-                predictions=[]
+-                for trajectory in world:
+-                    angle=headings(trajectory,current,angles)
+-                    xy=np.concatenate([current[:,None],trajectory],1)
+-                    angle=np.concatenate([angles[:,None],angle],1)
+-                    predictions.append(np.concatenate([xy,angle[...,None]],-1))
+-                predictions=np.asarray(predictions)
++                if hasattr(self,'stages'):self.stages['conditional_erd']=self.forecast.seconds
++                angle=headings(world,current,angles)
++                predictions=np.empty((*world.shape[:2],81,3))
++                predictions[:,:,0,:2]=current
++                predictions[:,:,0,2]=angles
++                predictions[:,:,1:,:2]=world
++                predictions[:,:,1:,2]=angle
+             self.sync();t=time.perf_counter();times['conditional_inference']=t-stamp;stamp=t
+         if predictions is not None:
+             scores=self.conditional_scores(states,ego,predictions,ids,objects,cv_scorer=self.scorer)
+         else:scores=cv_scores.copy()
+         self.sync();t=time.perf_counter();times['scoring']=t-stamp;stamp=t
+         assert np.isfinite(scores).all(), 'Non-finite candidate score'
++        before_safety=scores.copy()
++        initial_choice=self.choose(scores)
+         nearfield_seconds=float(self.config.get('nearfield_cv_collision_s',0.))
+         if ttc_consensus and predictions is not None:
+             scores *= 1. - ttc_consensus * (1. - cv_ttc)
+@@ -502,6 +505,7 @@ class ResearchPlanner(AbstractPlanner):
+             assert selected==int(np.argmax(reference_scores))
+             self.forecast.agreement[-1].update(same_winning_candidate=True,max_score_difference=float(abs(scores-reference_scores).max()))
+             (self.output/'prediction_agreement.json').write_text(json.dumps(self.forecast.agreement,indent=2))
++        times['safety']=time.perf_counter()-stamp;stamp=time.perf_counter()
+         mm=self.scorer._multi_metrics.copy();ww=self.scorer._weighted_metrics.copy()
+         brake=None
+         if self.config.get('emergency_brake',True):brake=self.base._emergency_brake.brake_if_emergency(ego,scores,self.scorer)
+@@ -537,11 +541,14 @@ class ResearchPlanner(AbstractPlanner):
+         record['added_lanes']=getattr(self,'added_lanes',[])
+         record['collision_times_s']=[float(x*.1) if np.isfinite(x) else None for x in self.scorer._collision_time_idcs]
+         record['ttc_times_s']=[float(x*.1) if np.isfinite(x) else None for x in self.scorer._ttc_time_idcs]
++        if hasattr(self,'report'):self.report(record,raw,tracked8,trajectory,initial_choice,before_safety)
+         with (self.output/'steps.jsonl').open('a') as f:f.write(json.dumps(record)+'\n')
+         if self.iteration in self.config.get('capture_iterations',[]):
+             np.savez_compressed(self.output/f'replay_step_{self.iteration}.npz',raw=raw,tracked4=tracked4,tracked8=tracked8,predictions=predictions,ids=np.array(ids),scores=scores,cv_scores=cv_scores)
+-        if self.iteration==0:
++        if self.iteration==0 and (not self.config.get('all576') or getattr(self,'check',False)):
+             np.savez_compressed(self.output/'first_step.npz',raw=raw,tracked4=tracked4,tracked8=tracked8,predictions=predictions,ids=np.array(ids),scores=scores,cv_scores=cv_scores)
++            if os.getenv('INTERVENTION') and predictions is not None and not self.lattice_indices:
++                self.controlled_check(states,ego,predictions,ids,objects,cv_scores)
+             if self.config.get('verify_integration') and predictions is not None:
+                 self.controlled_check(states,ego,predictions,ids,objects,cv_scores)
+             if self.config['prediction']=='cv' and self.config['horizon']==4 and not self.config.get('refresh_topology') and not self.config.get('stopping_candidates') and not self.config.get('consistent_tracking') and 'lateral_offsets' not in self.config:
+@@ -571,7 +578,7 @@ class ResearchPlanner(AbstractPlanner):
+         outcomes=[]
+         for prediction in (far,hit):
+             score=self.conditional_scores(states[index:index+1],ego,prediction[None],ids,objects)
+-            outcomes.append({'score':float(score[0]),'collision_compliance':float(self.scorer._multi_metrics[0,0]),'weighted':self.scorer._weighted_metrics[:,0].tolist()})
++            outcomes.append({'ttc':float(self.scorer._weighted_metrics[1,0]),'score':float(score[0]),'collision_compliance':float(self.scorer._multi_metrics[0,0]),'weighted':self.scorer._weighted_metrics[:,0].tolist()})
+         result={'candidate':index,'token':token,'far':outcomes[0],'crossing':outcomes[1]}
+         result['passed']=outcomes[0]['collision_compliance']>outcomes[1]['collision_compliance'] and outcomes[0]['score']>outcomes[1]['score']
+         (self.output/'controlled_integration.json').write_text(json.dumps(result,indent=2))
+diff --git a/third_party/tuplan_garage/tuplan_garage/planning/simulation/planner/pdm_planner/scoring/pdm_scorer.py b/third_party/tuplan_garage/tuplan_garage/planning/simulation/planner/pdm_planner/scoring/pdm_scorer.py
+index 3cf8560..bfe330e 100644
+--- a/third_party/tuplan_garage/tuplan_garage/planning/simulation/planner/pdm_planner/scoring/pdm_scorer.py
++++ b/third_party/tuplan_garage/tuplan_garage/planning/simulation/planner/pdm_planner/scoring/pdm_scorer.py
+@@ -356,7 +356,7 @@ class PDMScorer:
+                     self._states[proposal_idx, time_idx],
+                     self._ego_polygons[proposal_idx, time_idx],
+                     tracked_object,
+-                    self._observation[time_idx][token],
++                    self._observation[time_idx].geometry_for(proposal_idx,token) if hasattr(self._observation[time_idx],"geometry_for") else self._observation[time_idx][token],
+                 )
+                 collisions_at_stopped_track_or_active_front: bool = collision_type in [
+                     CollisionType.ACTIVE_FRONT_COLLISION,
+@@ -465,7 +465,8 @@ class PDMScorer:
+                         *self._states[proposal_idx, time_idx, StateIndex.STATE_SE2]
+                     )
+ 
+-                    centroid = self._observation[current_time_idx][token].centroid
++                    layer = self._observation[current_time_idx]
++                    centroid = (layer.geometry_for(proposal_idx,token) if hasattr(layer,"geometry_for") else layer[token]).centroid
+                     track_heading = self._observation.unique_objects[
+                         token
+                     ].box.center.heading

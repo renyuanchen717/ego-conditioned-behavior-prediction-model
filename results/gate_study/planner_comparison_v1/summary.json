@@ -1,0 +1,258 @@
+{
+  "interplan80": {
+    "A6_vs_primary": {
+      "n": 80,
+      "complete": true,
+      "delta": -2.196678953173733,
+      "new_zero": 4,
+      "recovered": 1,
+      "zero_transition_points": -2.8356006675903456,
+      "other_points": 0.6389217144166126,
+      "new_fault": 4,
+      "resolved_fault": 1,
+      "groups": 13,
+      "primary": {
+        "score": 72.42828154110126,
+        "no_ego_at_fault_collisions": 93.75,
+        "time_to_collision_within_bound": 87.5,
+        "ego_progress_along_expert_route": 70.87520197203303,
+        "ego_is_comfortable": 92.5,
+        "routing_and_prediction": 171.44840792419987,
+        "elapsed": 798.8303845853346,
+        "VRUs": 3,
+        "vehicles": 2,
+        "objects": 0,
+        "fault": 5
+      },
+      "A6": {
+        "score": 70.23160258792753,
+        "no_ego_at_fault_collisions": 90.0,
+        "time_to_collision_within_bound": 87.5,
+        "ego_progress_along_expert_route": 71.90125269580335,
+        "ego_is_comfortable": 91.25,
+        "routing_and_prediction": 17.82262648854349,
+        "elapsed": 644.8463004669497,
+        "VRUs": 6,
+        "vehicles": 3,
+        "objects": 0,
+        "fault": 8
+      },
+      "cluster_ci95": [
+        -10.471306178094336,
+        3.1657816558939844
+      ]
+    },
+    "A2_vs_primary": {
+      "n": 80,
+      "complete": true,
+      "delta": 2.966331722278009,
+      "new_zero": 0,
+      "recovered": 3,
+      "zero_transition_points": 2.7946746259271578,
+      "other_points": 0.1716570963508511,
+      "new_fault": 0,
+      "resolved_fault": 2,
+      "groups": 13,
+      "primary": {
+        "score": 72.42828154110126,
+        "no_ego_at_fault_collisions": 93.75,
+        "time_to_collision_within_bound": 87.5,
+        "ego_progress_along_expert_route": 70.87520197203303,
+        "ego_is_comfortable": 92.5,
+        "routing_and_prediction": 171.44840792419987,
+        "elapsed": 798.8303845853346,
+        "VRUs": 3,
+        "vehicles": 2,
+        "objects": 0,
+        "fault": 5
+      },
+      "A2": {
+        "score": 75.39461326337926,
+        "no_ego_at_fault_collisions": 96.25,
+        "time_to_collision_within_bound": 87.5,
+        "ego_progress_along_expert_route": 73.02741283787721,
+        "ego_is_comfortable": 87.5,
+        "routing_and_prediction": 20.27405913817127,
+        "elapsed": 652.72333491134,
+        "VRUs": 1,
+        "vehicles": 2,
+        "objects": 0,
+        "fault": 3
+      },
+      "cluster_ci95": [
+        -1.1937804935065741,
+        8.108515327128014
+      ]
+    },
+    "A6_vs_A2": {
+      "n": 80,
+      "complete": true,
+      "delta": -5.1630106754517415,
+      "new_zero": 6,
+      "recovered": 0,
+      "zero_transition_points": -5.76830435428586,
+      "other_points": 0.6052936788341177,
+      "new_fault": 5,
+      "resolved_fault": 0,
+      "groups": 13,
+      "A2": {
+        "score": 75.39461326337926,
+        "no_ego_at_fault_collisions": 96.25,
+        "time_to_collision_within_bound": 87.5,
+        "ego_progress_along_expert_route": 73.02741283787721,
+        "ego_is_comfortable": 87.5,
+        "routing_and_prediction": 20.27405913817127,
+        "elapsed": 652.72333491134,
+        "VRUs": 1,
+        "vehicles": 2,
+        "objects": 0,
+        "fault": 3
+      },
+      "A6": {
+        "score": 70.23160258792753,
+        "no_ego_at_fault_collisions": 90.0,
+        "time_to_collision_within_bound": 87.5,
+        "ego_progress_along_expert_route": 71.90125269580335,
+        "ego_is_comfortable": 91.25,
+        "routing_and_prediction": 17.82262648854349,
+        "elapsed": 644.8463004669497,
+        "VRUs": 6,
+        "vehicles": 3,
+        "objects": 0,
+        "fault": 8
+      },
+      "cluster_ci95": [
+        -10.845716792127899,
+        0.06179158671609643
+      ]
+    }
+  },
+  "test14hard_reactive": {
+    "A6_vs_primary": {
+      "n": 272,
+      "complete": true,
+      "delta": -2.118108607306185,
+      "new_zero": 8,
+      "recovered": 2,
+      "zero_transition_points": -1.5345941487519001,
+      "other_points": -0.583514458554285,
+      "new_fault": 8,
+      "resolved_fault": 2,
+      "groups": 160,
+      "primary": {
+        "score": 82.64602188184854,
+        "no_ego_at_fault_collisions": 95.40441176470588,
+        "time_to_collision_within_bound": 86.3970588235294,
+        "ego_progress_along_expert_route": 85.7413386363748,
+        "ego_is_comfortable": 86.02941176470588,
+        "routing_and_prediction": 487.90759922786737,
+        "elapsed": 1452.9624331324576,
+        "VRUs": 4,
+        "vehicles": 8,
+        "objects": 5,
+        "fault": 14
+      },
+      "A6": {
+        "score": 80.52791327454236,
+        "no_ego_at_fault_collisions": 93.01470588235294,
+        "time_to_collision_within_bound": 83.45588235294117,
+        "ego_progress_along_expert_route": 85.38738739741481,
+        "ego_is_comfortable": 86.02941176470588,
+        "routing_and_prediction": 55.17018636377843,
+        "elapsed": 1016.1318132848726,
+        "VRUs": 10,
+        "vehicles": 10,
+        "objects": 4,
+        "fault": 20
+      },
+      "cluster_ci95": [
+        -4.081845951661382,
+        -0.31561490906788026
+      ]
+    },
+    "A2_vs_primary": {
+      "n": 272,
+      "complete": true,
+      "delta": -1.475963872533432,
+      "new_zero": 7,
+      "recovered": 2,
+      "zero_transition_points": -1.19534278504816,
+      "other_points": -0.28062108748527176,
+      "new_fault": 6,
+      "resolved_fault": 1,
+      "groups": 160,
+      "primary": {
+        "score": 82.64602188184854,
+        "no_ego_at_fault_collisions": 95.40441176470588,
+        "time_to_collision_within_bound": 86.3970588235294,
+        "ego_progress_along_expert_route": 85.7413386363748,
+        "ego_is_comfortable": 86.02941176470588,
+        "routing_and_prediction": 487.90759922786737,
+        "elapsed": 1452.9624331324576,
+        "VRUs": 4,
+        "vehicles": 8,
+        "objects": 5,
+        "fault": 14
+      },
+      "A2": {
+        "score": 81.1700580093151,
+        "no_ego_at_fault_collisions": 93.75,
+        "time_to_collision_within_bound": 85.29411764705883,
+        "ego_progress_along_expert_route": 85.40163683216325,
+        "ego_is_comfortable": 86.02941176470588,
+        "routing_and_prediction": 57.65102349730991,
+        "elapsed": 998.7908911995366,
+        "VRUs": 8,
+        "vehicles": 8,
+        "objects": 6,
+        "fault": 19
+      },
+      "cluster_ci95": [
+        -3.338327565363098,
+        0.3090558318930942
+      ]
+    },
+    "A6_vs_A2": {
+      "n": 272,
+      "complete": true,
+      "delta": -0.6421447347727536,
+      "new_zero": 1,
+      "recovered": 0,
+      "zero_transition_points": -0.35119113064491014,
+      "other_points": -0.2909536041278433,
+      "new_fault": 3,
+      "resolved_fault": 2,
+      "groups": 160,
+      "A2": {
+        "score": 81.1700580093151,
+        "no_ego_at_fault_collisions": 93.75,
+        "time_to_collision_within_bound": 85.29411764705883,
+        "ego_progress_along_expert_route": 85.40163683216325,
+        "ego_is_comfortable": 86.02941176470588,
+        "routing_and_prediction": 57.65102349730991,
+        "elapsed": 998.7908911995366,
+        "VRUs": 8,
+        "vehicles": 8,
+        "objects": 6,
+        "fault": 19
+      },
+      "A6": {
+        "score": 80.52791327454236,
+        "no_ego_at_fault_collisions": 93.01470588235294,
+        "time_to_collision_within_bound": 83.45588235294117,
+        "ego_progress_along_expert_route": 85.38738739741481,
+        "ego_is_comfortable": 86.02941176470588,
+        "routing_and_prediction": 55.17018636377843,
+        "elapsed": 1016.1318132848726,
+        "VRUs": 10,
+        "vehicles": 10,
+        "objects": 4,
+        "fault": 20
+      },
+      "cluster_ci95": [
+        -1.877208269231458,
+        0.5126291096982133
+      ]
+    }
+  }
+}

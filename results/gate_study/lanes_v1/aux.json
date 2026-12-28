@@ -1,0 +1,68 @@
+{
+  "full": 37858,
+  "base": [
+    37107,
+    34711,
+    33794
+  ],
+  "all_pool": {
+    "targets": 36224,
+    "added": 152592,
+    "gains": [
+      330,
+      130,
+      258
+    ],
+    "close_recovery": 52
+  },
+  "all_one": {
+    "targets": 36224,
+    "added": 36224,
+    "gains": [
+      30,
+      57,
+      137
+    ],
+    "close_recovery": 12
+  },
+  "novel_pool": {
+    "targets": 20095,
+    "added": 46086,
+    "gains": [
+      330,
+      21,
+      52
+    ],
+    "close_recovery": 52
+  },
+  "novel_one": {
+    "targets": 20095,
+    "added": 20095,
+    "gains": [
+      308,
+      18,
+      48
+    ],
+    "close_recovery": 48
+  },
+  "novel03_pool": {
+    "targets": 12328,
+    "added": 20670,
+    "gains": [
+      295,
+      18,
+      49
+    ],
+    "close_recovery": 49
+  },
+  "novel03_one": {
+    "targets": 12328,
+    "added": 12328,
+    "gains": [
+      278,
+      15,
+      45
+    ],
+    "close_recovery": 45
+  }
+}

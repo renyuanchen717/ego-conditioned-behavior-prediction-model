@@ -1,0 +1,134 @@
+{
+  "fully_visible": 38352,
+  "scenes": 29586,
+  "late_3m": {
+    "positive": 80,
+    "negative": 38272,
+    "native": {
+      "misses": 45,
+      "false_positives": 909,
+      "miss_rate": 0.5625,
+      "fpr": 0.023751044645905495
+    },
+    "M2I_ERD6": {
+      "misses": 60,
+      "false_positives": 194,
+      "miss_rate": 0.75,
+      "fpr": 0.005068980157375336
+    },
+    "A2_all": {
+      "misses": 51,
+      "false_positives": 239,
+      "miss_rate": 0.637499988079071,
+      "fpr": 0.00624477444216609
+    },
+    "miss_delta_quantiles_025_95_975": [
+      -0.20000000298023224,
+      -0.03750000149011612,
+      -0.02500000037252903
+    ]
+  },
+  "first_late_3m": {
+    "positive": 72,
+    "negative": 38211,
+    "native": {
+      "misses": 39,
+      "false_positives": 904,
+      "miss_rate": 0.5416666865348816,
+      "fpr": 0.023658109828829765
+    },
+    "M2I_ERD6": {
+      "misses": 54,
+      "false_positives": 191,
+      "miss_rate": 0.75,
+      "fpr": 0.004998560529202223
+    },
+    "A2_all": {
+      "misses": 45,
+      "false_positives": 233,
+      "miss_rate": 0.625,
+      "fpr": 0.006097720470279455
+    },
+    "miss_delta_quantiles_025_95_975": [
+      -0.2361111044883728,
+      -0.0416666679084301,
+      -0.02777777798473835
+    ]
+  },
+  "late_5m": {
+    "positive": 1226,
+    "negative": 37126,
+    "native": {
+      "misses": 489,
+      "false_positives": 1556,
+      "miss_rate": 0.39885807037353516,
+      "fpr": 0.041911330074071884
+    },
+    "M2I_ERD6": {
+      "misses": 632,
+      "false_positives": 314,
+      "miss_rate": 0.5154975652694702,
+      "fpr": 0.008457684889435768
+    },
+    "A2_all": {
+      "misses": 578,
+      "false_positives": 394,
+      "miss_rate": 0.47145187854766846,
+      "fpr": 0.010612509213387966
+    },
+    "miss_delta_quantiles_025_95_975": [
+      -0.06596091389656067,
+      -0.026013098657131195,
+      -0.02276284247636795
+    ]
+  },
+  "first_late_5m": {
+    "positive": 846,
+    "negative": 36061,
+    "native": {
+      "misses": 379,
+      "false_positives": 1440,
+      "miss_rate": 0.4479905366897583,
+      "fpr": 0.039932336658239365
+    },
+    "M2I_ERD6": {
+      "misses": 500,
+      "false_positives": 208,
+      "miss_rate": 0.5910165309906006,
+      "fpr": 0.005768004339188337
+    },
+    "A2_all": {
+      "misses": 460,
+      "false_positives": 297,
+      "miss_rate": 0.5437352061271667,
+      "fpr": 0.008236044086515903
+    },
+    "miss_delta_quantiles_025_95_975": [
+      -0.07193608582019806,
+      -0.025974025949835777,
+      -0.02248520776629448
+    ]
+  },
+  "first_late_5m_matched_fp": {
+    "ERD6_top1": {
+      "misses": 500,
+      "false_positives": 208,
+      "miss_rate": 0.5910165309906006
+    },
+    "A2_top1": {
+      "misses": 523,
+      "false_positives": 208,
+      "miss_rate": 0.6182032823562622
+    },
+    "ERD6_modes": {
+      "misses": 497,
+      "false_positives": 208,
+      "miss_rate": 0.5874704718589783
+    },
+    "A2_modes": {
+      "misses": 493,
+      "false_positives": 208,
+      "miss_rate": 0.5827423334121704
+    }
+  }
+}

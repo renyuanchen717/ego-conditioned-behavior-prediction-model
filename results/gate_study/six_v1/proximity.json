@@ -1,0 +1,131 @@
+{
+  "3": {
+    "native_top": {
+      "missed": 34,
+      "positive": 55,
+      "fp": 899,
+      "negative": 37741
+    },
+    "native_any": {
+      "missed": 8,
+      "positive": 55,
+      "fp": 6212,
+      "negative": 37741
+    },
+    "A4_top": {
+      "missed": 45,
+      "positive": 55,
+      "fp": 125,
+      "negative": 37741
+    },
+    "A4_any": {
+      "missed": 12,
+      "positive": 55,
+      "fp": 4323,
+      "negative": 37741
+    },
+    "six_top": {
+      "missed": 45,
+      "positive": 55,
+      "fp": 122,
+      "negative": 37741
+    },
+    "six_any": {
+      "missed": 12,
+      "positive": 55,
+      "fp": 4098,
+      "negative": 37741
+    },
+    "miss_change_pp": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "4": {
+    "native_top": {
+      "missed": 312,
+      "positive": 632,
+      "fp": 1155,
+      "negative": 36264
+    },
+    "native_any": {
+      "missed": 55,
+      "positive": 632,
+      "fp": 8021,
+      "negative": 36264
+    },
+    "A4_top": {
+      "missed": 351,
+      "positive": 632,
+      "fp": 157,
+      "negative": 36264
+    },
+    "A4_any": {
+      "missed": 75,
+      "positive": 632,
+      "fp": 5728,
+      "negative": 36264
+    },
+    "six_top": {
+      "missed": 354,
+      "positive": 632,
+      "fp": 151,
+      "negative": 36264
+    },
+    "six_any": {
+      "missed": 77,
+      "positive": 632,
+      "fp": 5440,
+      "negative": 36264
+    },
+    "miss_change_pp": [
+      -0.47171668399940575,
+      1.2679294644429349,
+      1.4263640479963775
+    ]
+  },
+  "5": {
+    "native_top": {
+      "missed": 344,
+      "positive": 766,
+      "fp": 1408,
+      "negative": 35627
+    },
+    "native_any": {
+      "missed": 42,
+      "positive": 766,
+      "fp": 9195,
+      "negative": 35627
+    },
+    "A4_top": {
+      "missed": 392,
+      "positive": 766,
+      "fp": 196,
+      "negative": 35627
+    },
+    "A4_any": {
+      "missed": 63,
+      "positive": 766,
+      "fp": 6530,
+      "negative": 35627
+    },
+    "six_top": {
+      "missed": 395,
+      "positive": 766,
+      "fp": 193,
+      "negative": 35627
+    },
+    "six_any": {
+      "missed": 64,
+      "positive": 766,
+      "fp": 6242,
+      "negative": 35627
+    },
+    "miss_change_pp": [
+      -0.13089005235602094,
+      0.9162303664921466,
+      1.0444205532517619
+    ]
+  }
+}
