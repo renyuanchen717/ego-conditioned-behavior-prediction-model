@@ -55,6 +55,7 @@ top, indices = net(x, plans, chunk=2, top_only=True)
 闭环固定种子 3407，使用 Top-1 和 4 秒评分，TTC 额外前视 0.9 秒。并发和运行负载不同，计时为实测描述。两个快速版本都未超过 Test14-Hard 原版。离线误差降低不能证明闭环安全性。A6.1 与第二候选提示仅为实验。
 
 - [两套基准最终配对结果](../../results/gate_study/planner_comparison_v1/summary.json) · [Test14-Hard 完整报告](online/TEST14_FINAL.md) · [逐场景](../../results/gate_study/planner_comparison_v1/test14_final/scenarios.csv) · [InterPlan80](online/INTERPLAN80.md)
+- [M2I 与 G5 路由的 28 次诊断仿真及第二模态排序检查](online/ROUTING_DIAGNOSTICS.md)
 - [训练与门控实验](README.md) · [道路和运动学审计](FEASIBILITY.md) · [A6.1](A61_AND_PLANNER.md) · [第二候选离线分析与中期快照](online/PLANNER_COMPARISON.md)
 
 ## 复现实验环境

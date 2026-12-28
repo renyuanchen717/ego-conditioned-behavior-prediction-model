@@ -35,10 +35,14 @@ def main():
                 return next((j for j,(p,q) in enumerate(zip(v,w)) if
                     (p['selected_id'],p['brake'])!=(q['selected_id'],q['brake'])),None)
             assert sum(len(v['reactors']) for v in t)<=sum(v['targets'] for v in t)
+            for v in t:
+                assert len(v['reactors'])<=v['targets']
+            first=divergence(s,t)
+            cv=next((j for j,(p,q) in enumerate(zip(s,t)) if p['cv_selected']!=q['cv_selected']),None)
             rows.append(dict(arm=arm,token=token,kind=x.kind,primary=x.primary_score,all_score=a['score'],
                 routed_score=b['score'],fault_before=before,fault_routed=after,ttc_before=a['time_to_collision_within_bound'],
                 ttc_routed=b['time_to_collision_within_bound'],targets=sum(v['targets'] for v in t),
-                active=sum(len(v['reactors']) for v in t),first_vs_all=divergence(s,t),first_vs_primary=divergence(u,t),
+                active=sum(len(v['reactors']) for v in t),first_vs_all=first,first_cv_vs_all=cv,first_vs_primary=divergence(u,t),
                 primary_vs_all=divergence(u,s),early_gate_mismatch=sum(set(v['reactors'])!=set(w['reactors'])
                     for v,w in list(zip(u,t))[:divergence(u,t)])))
     table=pd.DataFrame(rows)
