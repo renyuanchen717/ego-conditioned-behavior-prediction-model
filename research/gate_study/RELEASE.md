@@ -59,7 +59,7 @@ top, indices = net(x, plans, chunk=2, top_only=True)
 
 ## 复现实验环境
 
-历史命令使用 Vista 的目录结构。原始 WOMD、nuPlan、地图、冻结主干、外部关系模型、样本缓存、仿真日志与编译产物需在本地准备。A2_all 和 A6 学习头已包含，独立推理无需加载辅助实验权重。训练从 [候选特征代码](candidate_study/) 和 [训练说明](README.md) 开始。下列示例从仓库根目录运行，使用新实验目录以免覆盖已有结果。
+历史命令使用 Vista 的目录结构。原始 WOMD、nuPlan、地图、冻结主干、外部关系模型、样本缓存、仿真日志与编译产物需在本地准备。A2_all 和 A6 学习头已包含，独立推理无需加载辅助实验权重。训练从 [WOMD 缓存构建](womd_cache/README.md)、[候选特征代码](candidate_study/) 和 [训练说明](README.md) 开始。下列示例从仓库根目录运行，使用新实验目录以免覆盖已有结果。
 
 ```bash
 export RAD_OUTPUT="$PWD/../WOMD_interaction"
